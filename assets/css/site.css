@@ -23652,6 +23652,7 @@ body[data-project="cypherock-x0"] .tools { display: none !important; }
 .fg-steps__f:nth-child(2) { z-index: 2; }
 .fg-steps__f:nth-child(3) { z-index: 3; }
 .fg-steps__f:nth-child(4) { z-index: 4; }
+.fg-steps__f:nth-child(5) { z-index: 5; }
 
 /* ==== steps v5: the 67% and the first frame arrive together; the steps
    are disclosed only once you start scrolling ==== */
@@ -25081,6 +25082,38 @@ body[data-page='notfound'] #main { min-height: 100svh; }
 .fg-steps__f:nth-child(1) { opacity: var(--wout); }
 @media (max-width: 46rem) {
   #x0-ai .fg-steps__f:nth-child(1) { opacity: min(var(--w), var(--wout)); }
+}
+
+/* THE STEP STILL UNDER WAY: a small tag beside its title, and three reasons
+   set under its picture, which is wider than the others and leaves the room. */
+.fg-steps__now {
+  display: inline-block; margin-left: 0.6rem; padding: 0.22rem 0.5rem;
+  border-radius: 999px; background: var(--fg-fill); color: var(--fg-dim);
+  font-style: normal; font-size: 0.6875rem; font-weight: 560; line-height: 1;
+  white-space: nowrap; vertical-align: 0.1em;
+}
+.fg-steps__f--why { align-content: start; gap: clamp(1rem, 2.4vh, 1.6rem); }
+.fg-steps__why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); width: 100%; }
+.fg-steps__why b { display: block; font-weight: 560; font-size: 0.875rem; color: var(--fg-ink); }
+.fg-steps__why p { margin: 0.3rem 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--fg-dim); text-wrap: pretty; }
+/* five steps on a short laptop screen: the list closes up so the last one fits */
+@media (min-width: 46.01rem) and (max-height: 44rem) {
+  #x0-ai .fg-steps { padding-top: 2rem; }
+  #x0-ai .fg-steps__i { padding: 0.7rem 0; }
+  #x0-ai .fg-steps__h { margin-block: 1rem 1.4rem; }
+}
+/* and on a short phone */
+@media (max-width: 46rem) and (max-height: 44rem) {
+  #x0-ai .fg-steps { gap: 1.25rem; align-content: start; padding-top: 0; margin-top: -1.25rem; }
+  #x0-ai .fg-steps__n { font-size: 3.25rem; }
+  #x0-ai .fg-steps__h { margin: 0.6rem 0 0.7rem; }
+  #x0-ai .fg-steps__i { padding: 0.45rem 0; }
+}
+@media (max-width: 46rem) {
+  .fg-steps__f--why { gap: 0.75rem; }
+  .fg-steps__why { gap: 0.75rem; }
+  .fg-steps__why b { font-size: 0.75rem; line-height: 1.3; }
+  .fg-steps__why p { display: none; }
 }
 
 /* THE X1 VAULT SITS WITH ITS NOTE. It floated in the upper right, far from

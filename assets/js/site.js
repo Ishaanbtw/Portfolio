@@ -7054,8 +7054,8 @@
       return `<div class="scn__in fg-steps">` +
         `<div class="fg-steps__side">` +
           /* THE NUMBER IS SET A CHARACTER AT A TIME, which is only so it can
-             be touched. `67%` as one text node is one box and one transform;
-             split, the 6 can lift while the 7 drops and the mark follows them
+             be touched. `87%` as one text node is one box and one transform;
+             split, the 8 can lift while the 7 drops and the mark follows them
              a beat later. Nothing about how it reads changes — the spans are
              inline, the tracking and the leading are the paragraph's — and if
              the stylesheet's hover rule never applies, a phone or a reader who
@@ -7088,10 +7088,14 @@
             `</h2>` : '') +
           `<ol class="fg-steps__list">` + S.map((x, i) =>
             `<li class="fg-steps__i"${win(i)}><i>${String(i + 1).padStart(2, '0')}</i>` +
-            `<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></li>`).join('') + `</ol>` +
+            `<div><b>${esc(x.t)}${x.now ? `<em class="fg-steps__now">${esc(x.now)}</em>` : ''}</b><span>${esc(x.d)}</span></div></li>`).join('') + `</ol>` +
         `</div>` +
         `<div class="fg-steps__stage">` + S.map((x, i) =>
-          `<figure class="fg-steps__f"${win(i)}><img src="${url(x.src)}" alt="${esc(x.alt || x.t)}" loading="eager"></figure>`).join('') +
+          `<figure class="fg-steps__f${x.why ? ' fg-steps__f--why' : ''}"${win(i)}><img src="${url(x.src)}" alt="${esc(x.alt || x.t)}" loading="eager">` +
+            /* the reasons sit under the picture they explain */
+            (x.why ? `<figcaption class="fg-steps__why">` + x.why.map((y) =>
+              `<div><b>${esc(y.t)}</b><p>${esc(y.d)}</p></div>`).join('') + `</figcaption>` : '') +
+          `</figure>`).join('') +
         `</div>` +
       `</div>`;
     },

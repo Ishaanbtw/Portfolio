@@ -2070,12 +2070,13 @@ window.SITE = {
                 p: 'X0 is live today, but the product will keep evolving. New releases, refinements and improvements will continue to shape the experience as more people use it.',
               } },
 
-            /* HOW THE 67% IS MADE: the real files, in the order the work
+            /* HOW THE 87% IS MADE: the real files, in the order the work
                happens. The system is documented and tokenised in Figma, an
                AI reads it through MCP, and a plain prompt gives a usable
-               screen to argue over; the final pass is still by hand. */
-            { id: 'x0-ai', nav: 'Outcomes', kind: 'steps', dur: 280,
-              n: '67%',
+               screen to argue over; the final pass is still by hand. The last
+               step is the one still under way: the same components in code. */
+            { id: 'x0-ai', nav: 'Outcomes', kind: 'steps', dur: 340,
+              n: '87%',
               sub: 'Accuracy when AI designs with N45.',
               h: 'A design system AI can actually use.',
               ais: [
@@ -2092,6 +2093,14 @@ window.SITE = {
                   d: 'Connected as a library, the AI searches N45\u2019s components, styles and variables. A plain prompt like \u201cbuild the next step\u201d is enough.' },
                 { t: 'Iterate, then polish by hand', src: 'assets/img/x0/ai/04-polish.webp',
                   d: 'The output is a usable screen to discuss and iterate on. Once decisions are final, I polish it manually.' },
+                { t: 'Bring N45 into Storybook', now: 'In progress', src: 'assets/img/x0/ai/05-storybook.webp',
+                  alt: 'The N45 text field in Storybook, with its list of states and its React Native code',
+                  d: 'I\u2019m currently setting up N45 in Storybook on our existing React Native stack, so the system lives in code as well as in Figma.',
+                  why: [
+                    { t: 'One shared reference', d: 'Designers and developers look at the same live component, not a picture of it.' },
+                    { t: 'Every state in one place', d: 'Error, loading, disabled: each one is listed, so none gets forgotten.' },
+                    { t: 'Checked on its own', d: 'A component can be tested and reviewed before it reaches a screen.' },
+                  ] },
               ] },
 
             /* THE ONLY REFLECTIVE SCENE, at reading size rather than poster
