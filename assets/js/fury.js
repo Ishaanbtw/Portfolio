@@ -1430,15 +1430,17 @@
     var lenT = arcT.getTotalLength(), lenB = arcB.getTotalLength();
     var flatMQ = matchMedia('(max-width: 1px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* screen i of n is shown between its cut points, with a short crossfade */
+    /* screen i of n is shown between its cut points. The scroll only picks
+       which one; the change is a CSS transition that always finishes, so
+       stopping mid-scroll never leaves two screens mixed. */
     function cross(shots, p, cuts, back) {
-      back = back || 0;
+      var n = shots.now || 0, k = 0;
+      if (!back) cuts.forEach(function (c, i) { if (i && p >= c - (i <= n ? 0.006 : 0)) k = i; });
+      if (shots.now === k) return;
+      shots.now = k;
       shots.forEach(function (im, i) {
-        var a = i === 0 ? -1 : cuts[i], b = cuts[i + 1] == null ? 2 : cuts[i + 1], f = 0.022;
-        var o = Math.min(P(p, a - f, a + f), 1 - P(p, b - f, b + f));
-        o = i === 0 ? Math.max(o, back) : o * (1 - back);
-        im.style.opacity = o.toFixed(3);
-        im.style.transform = 'scale(' + (1.05 - 0.05 * o).toFixed(4) + ')';
+        im.classList.toggle('is-now', i % cuts.length === k);
+        im.style.opacity = ''; im.style.transform = '';
       });
     }
     function write(li, q) { li.style.setProperty('--q', q.toFixed(3)); li.classList.toggle('is-on', q > 0.02); }
@@ -1450,8 +1452,7 @@
       rail.forEach(function (el, i) { el.classList.toggle('is-on', i <= s); });
 
       /* 01: the phone, its screens and its notes */
-      var back = P(p, 0.93, 0.97);
-      cross(pShots, p, [0, 0.2, 0.33], back);
+      cross(pShots, p, [0, 0.2, 0.33], p > 0.95);
       notesL.forEach(function (li, i) { var q = P(p, 0.04 + i * 0.075, 0.11 + i * 0.075); write(li, q); pens[i].style.strokeDashoffset = String(1 - q); dashes[i].style.opacity = Math.min(1, q * 4).toFixed(2); });
       host.style.setProperty('--spot', (P(p, 0.37, 0.41) * (1 - P(p, 0.52, 0.56))).toFixed(3));
 
@@ -1468,7 +1469,7 @@
       host.style.setProperty('--iris', (iris * 80).toFixed(2) + '%');
       host.style.setProperty('--off', (1 - P(p, 0.6, 0.64)).toFixed(3));
       cross(vShots, p, [0, 0.72, 0.8]);
-      eyes.forEach(function (im, i) { im.style.opacity = vShots[i % 3].style.opacity; });
+      cross(eyes, p, [0, 0.72, 0.8]);
       notesR.forEach(function (li, i) { var q = P(p, 0.64 + i * 0.055, 0.7 + i * 0.055); write(li, q); pens[4 + i].style.strokeDashoffset = String(1 - q); dashes[4 + i].style.opacity = Math.min(1, q * 4).toFixed(2); });
 
       /* which device is lit */
@@ -1482,6 +1483,7 @@
     var timer = 0, tick = 0, seen = false;
     function flat(on) {
       host.classList.toggle('is-flat', on);
+      pShots.now = vShots.now = eyes.now = null;
       clearInterval(timer);
       if (!on) return;
       notesL.concat(notesR).forEach(function (li) { write(li, 1); });

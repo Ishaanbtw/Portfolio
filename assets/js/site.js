@@ -6471,7 +6471,7 @@
           `src="${url(c)}" alt="X0 card ${i + 1}" width="600" height="955" loading="lazy" decoding="async">`).join('') +
         `<div class="fg-show__phone">` +
           `<div class="fg-show__screen">` +
-            H.map((n, i) => `<img style="--a:${hb[i].toFixed(3)};--b:${(hb[i + 1] || 2).toFixed(3)}" ` +
+            H.map((n, i) => `<img${i ? '' : ' class="is-now"'} style="--a:${hb[i].toFixed(3)};--b:${(hb[i + 1] || 2).toFixed(3)}" ` +
               `src="${url(s.base + n + '-l.webp')}" alt="${esc((s.alts || [])[i] || '')}" loading="lazy" decoding="async">`).join('') +
           `</div>` +
           `<img class="fg-show__frame" src="${url(s.frame)}" alt="" width="1292" height="2658">` +
@@ -7087,11 +7087,11 @@
               `<span class="fg-ai" data-t="${esc(x.t)}" data-k="${esc(x.k || '')}" tabindex="0"><img src="${url(x.src)}" alt="${esc(x.t)}"></span>`).join('') + `</span>` : '') +
             `</h2>` : '') +
           `<ol class="fg-steps__list">` + S.map((x, i) =>
-            `<li class="fg-steps__i"${win(i)}><i>${String(i + 1).padStart(2, '0')}</i>` +
+            `<li class="fg-steps__i${i ? '' : ' is-now'}"${win(i)}><i>${String(i + 1).padStart(2, '0')}</i>` +
             `<div><b>${esc(x.t)}${x.now ? `<em class="fg-steps__now">${esc(x.now)}</em>` : ''}</b><span>${esc(x.d)}</span></div></li>`).join('') + `</ol>` +
         `</div>` +
         `<div class="fg-steps__stage">` + S.map((x, i) =>
-          `<figure class="fg-steps__f${x.why ? ' fg-steps__f--why' : ''}"${win(i)}><img src="${url(x.src)}" alt="${esc(x.alt || x.t)}" loading="eager">` +
+          `<figure class="fg-steps__f${x.why ? ' fg-steps__f--why' : ''}${i ? '' : ' is-now'}"${win(i)}><img src="${url(x.src)}" alt="${esc(x.alt || x.t)}" loading="eager">` +
             /* the reasons sit under the picture they explain */
             (x.why ? `<figcaption class="fg-steps__why">` + x.why.map((y) =>
               `<div><b>${esc(y.t)}</b><p>${esc(y.d)}</p></div>`).join('') + `</figcaption>` : '') +
@@ -7310,14 +7310,14 @@
       const win = (i) => `--at:${(a0 + i * w).toFixed(3)};--to:${(i === S.length - 1 ? 2 : a0 + (i + 1) * w).toFixed(3)}`;
       const lead = (i) => (i === 0 ? ' beat--lead' : '');
       return `<div class="fg-reel">` + S.map((x, i) =>
-          `<div class="fg-reel__f beat beat--win${lead(i)}" style="${win(i)}">` +
+          `<div class="fg-reel__f beat beat--win${lead(i)}${i ? '' : ' is-now'}" style="${win(i)}">` +
             FSHOT(Object.assign({ ratio: 1.778 }, x)) +
           `</div>`).join('') +
         `</div>` +
         `<div class="scn__in scn__in--foot fg-reel__copy">` +
           (s.kicker ? `<span${AT(0)} class="fg-kick beat beat--lead">${esc(s.kicker)}</span>` : '') +
           `<div class="fg-reel__lines">` + S.map((x, i) =>
-            `<p class="fg-reel__t beat beat--win${lead(i)}" style="${win(i)}">` +
+            `<p class="fg-reel__t beat beat--win${lead(i)}${i ? '' : ' is-now'}" style="${win(i)}">` +
               `<i>${pad(i + 1)} / ${pad(S.length)}</i>${esc(x.t)}</p>`).join('') +
           `</div>` +
         `</div>`;
@@ -7624,6 +7624,24 @@
            little over a second on any display. That is the number to change if
            it wants longer. */
         slow: n.classList.contains('scn--showcase') ? { from: 0.18, to: 0.40, rate: 0.19 } : null,
+        /* ONE PICTURE OR THE NEXT, NEVER HALF OF EACH. Where a scene swaps one
+           picture for another in place, the scroll only decides WHICH is
+           current; the change itself is a CSS transition that always runs to
+           the end, so stopping mid-scroll can never leave two mixed. Each
+           entry is a set of elements and the progress each one starts at. */
+        sw: [
+          ['.fg-steps__f', '--at', 0], ['.fg-steps__i', '--at', 0],
+          ['.fg-show__screen img', '--a', -0.0175],
+          ['.fg-reel__f', '--at', 0], ['.fg-reel__t', '--at', 0],
+        ].map(([q, v, off]) => {
+          const els = $$(q, n);
+          return { els, i: 0, at: els.map((x) => (parseFloat(x.style.getPropertyValue(v)) || 0) + off) };
+        }).filter((x) => x.els.length > 1),
+        /* THE X1 PHOTOGRAPH'S FLIGHT INTO THE LADDER is one move, so it plays
+           as one: past `at` it runs from `lo` to `hi` by itself, and back
+           again on the way up. On a phone the views are stacked and there is
+           no flight. */
+        auto: n.classList.contains('scn--context') ? { lo: 0.37, hi: 0.93, at: 0.5, rate: 0.48, on: false, run: false, t: 0 } : null,
         sT: 0,
         gT: 0,
         gDone: false,
@@ -7772,6 +7790,34 @@
             const step = sl.rate * dt;
             if (p - s.p > step) { p = s.p + step; this.kick(); }
           } else s.sT = 0;
+        }
+        if (s.auto && !this.still && matchMedia('(min-width: 46.01rem)').matches) {
+          const a = s.auto;
+          const on = a.on ? p > a.at - 0.03 : p > a.at;
+          const goal = on ? Math.max(p, a.hi) : Math.min(p, a.lo);
+          if (on !== a.on) { a.on = on; a.run = s.p >= 0; a.t = 0; }
+          if (a.run) {
+            const now = performance.now();
+            const step = Math.max(0.0021, a.rate * (a.t ? Math.min(0.05, (now - a.t) / 1000) : 1 / 60));
+            a.t = now;
+            if (Math.abs(goal - s.p) <= step) { a.run = false; p = goal; }
+            else { p = s.p + Math.sign(goal - s.p) * step; this.kick(); }
+          } else p = goal;
+        }
+        if (s.sw.length && !this.still) {
+          s.sw.forEach((w) => {
+            let i = 0;
+            for (let j = 1; j < w.at.length; j++) {
+              /* a hair of slack, so resting on the line cannot flicker */
+              if (p >= w.at[j] - (j <= w.i ? 0.006 : 0)) i = j;
+            }
+            if (i === w.i) return;
+            w.els[w.i].classList.remove('is-now');
+            w.els[i].classList.add('is-now');
+            w.i = i;
+          });
+          const begun = p > 0.015;
+          if (begun !== s.begun) { s.begun = begun; s.n.classList.toggle('is-begun', begun); }
         }
         /* AND ONCE IT IS FULLY BUILT AND THE READER IS PAST IT, THE PIN GOES.
            Holding a finished scene for its whole length again on the way back

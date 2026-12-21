@@ -29690,3 +29690,70 @@ body[data-project="cypherock-x0"] .onward__k, body[data-project="cypherock-x0"] 
   .pnav .pnav__step button { transition: opacity .25s ease, width .35s cubic-bezier(.2, .8, .2, 1); }
   .pnav.is-end .pnav__step button[data-d='1'] { width: 0; opacity: 0; pointer-events: none; }
 }
+
+/* ==== PICTURES THAT SWAP IN PLACE FINISH THE SWAP ========================
+   These used to crossfade against the scroll position, so stopping halfway
+   left two pictures mixed on screen. Now the scroll only picks which one is
+   current (`.is-now`, written by Film in site.js and by fury.js) and the
+   change plays on its own clock: the new picture fades in on top, and the old
+   one stays underneath until it is covered, so there is no dip between them. */
+.fg-steps .fg-steps__f.fg-steps__f,
+.fg-reel .fg-reel__f.beat {
+  opacity: 0; translate: 0 0.6rem; scale: 1; filter: none; z-index: 1;
+  transition: opacity 220ms ease 200ms, translate 0s 420ms;
+}
+.fg-steps .fg-steps__f.fg-steps__f.is-now,
+.fg-reel .fg-reel__f.beat.is-now {
+  opacity: 1; translate: 0 0; z-index: 2;
+  transition: opacity 360ms ease-out, translate 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fg-steps .fg-steps__i { --w: 0; }
+.fg-steps .fg-steps__i.is-now { --w: 1; }
+.fg-steps .fg-steps__i span {
+  transition: max-height 380ms cubic-bezier(0.22, 1, 0.36, 1), margin-top 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+}
+/* the reel's line shares one cell, so the old one leaves before the new one
+   is read rather than sitting under it */
+.fg-reel__lines .fg-reel__t.beat { opacity: 0; transition: opacity 140ms ease; }
+.fg-reel__lines .fg-reel__t.beat.is-now { opacity: 1; transition: opacity 300ms ease 120ms; }
+
+.fg-show__screen img, .fg-show__screen img:first-child, .fg-show__screen img:last-child {
+  --v: 0; z-index: 1;
+  transition: opacity 0s 420ms, scale 0s 420ms;
+}
+.fg-show__screen img.is-now, .fg-show__screen img.is-now:first-child, .fg-show__screen img.is-now:last-child {
+  --v: 1; z-index: 2;
+  transition: opacity 380ms ease-out, scale 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-project="fury"] .fy-eco:not(.is-flat) .fy-eco__shot.fy-eco__shot,
+body[data-project="fury"] .fy-eco:not(.is-flat) .fy-eco__eye img {
+  opacity: 0; transform: scale(1.05); z-index: 0;
+  transition: opacity 0s 420ms, transform 0s 420ms;
+}
+body[data-project="fury"] .fy-eco:not(.is-flat) .fy-eco__shot.fy-eco__shot.is-now,
+body[data-project="fury"] .fy-eco:not(.is-flat) .fy-eco__eye img.is-now {
+  opacity: 1; transform: none; z-index: 1;
+  transition: opacity 380ms ease-out, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* phone: the first picture of the steps still arrives with the section, but
+   once it starts it completes */
+@media (max-width: 46rem) {
+  .scn--steps:not(.is-begun) .fg-steps .fg-steps__f.fg-steps__f.is-now { opacity: 0; translate: 0 1.5rem; }
+  /* these two carry an id in the older rules, so they are answered with one */
+  #x0-ai .fg-steps .fg-steps__f:nth-child(1) { opacity: 0; translate: 0 0.6rem; scale: 1; filter: none; }
+  #x0-ai.is-begun .fg-steps .fg-steps__f:nth-child(1).is-now { opacity: 1; translate: 0 0; }
+}
+
+/* motion off: the film shows every scene finished, so the last one is current */
+@media (prefers-reduced-motion: reduce) {
+  .film .fg-steps .fg-steps__f.fg-steps__f, .film .fg-reel .fg-reel__f.beat { opacity: 0; translate: 0; transition: none; }
+  .film .fg-steps .fg-steps__f.fg-steps__f:last-child, .film .fg-reel .fg-reel__f.beat:last-child { opacity: 1; z-index: 3; }
+  .film .fg-steps .fg-steps__i { --w: 0; }
+  .film .fg-steps .fg-steps__i:last-child { --w: 1; }
+  .film .fg-show__screen img { --v: 0; transition: none; }
+  .film .fg-show__screen img:last-child { --v: 1; z-index: 3; }
+  .film .fg-reel__lines .fg-reel__t.beat { opacity: 0; transition: none; }
+  .film .fg-reel__lines .fg-reel__t.beat:last-child { opacity: 1; }
+}
