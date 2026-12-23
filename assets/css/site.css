@@ -1128,6 +1128,19 @@ body.pile-hold * { cursor: grabbing; }
    at 35px between the last row's ink and the next label's. */
 .mast__set + .mast__set { margin-top: 1.65rem; }
 
+/* THE GITHUB ICON IS THE PHONE'S ONLY. Everywhere else the Links list is on
+   screen and already carries the same address as a row. */
+.mast__cta .btn--icon { display: none; }
+:root.is-phone .mast__cta .btn--icon {
+  display: inline-flex;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  justify-content: center;
+}
+.mast__cta .btn--icon svg { display: block; width: 1rem; height: 1rem; }
+
 .mast__label {
   margin: 0 0 0.2rem;
   font-size: inherit;

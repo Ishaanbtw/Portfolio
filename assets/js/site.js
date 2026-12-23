@@ -20300,6 +20300,16 @@
       cta.appendChild(el('a', {
         class: 'btn btn--sm btn--ghost', href: S.person.resumeUrl, 'data-action': 'resume',
       }, `<span class="btn__label">＋ ${esc(S.hero.secondary.label)}</span>`));
+      /* THE GITHUB PROFILE, AS AN ICON, ON PHONES ONLY (see `.btn--icon`): the
+         ghost pill closed to a circle. The address is the Links list's own
+         row, so the two cannot point at different places. */
+      const gh = (c.links || []).find((l) => /github\.com/.test(l.href || ''));
+      if (gh) {
+        cta.appendChild(el('a', {
+          class: 'btn btn--sm btn--ghost btn--icon', href: gh.href,
+          target: '_blank', rel: 'noopener', 'aria-label': 'GitHub profile',
+        }, ICON.github));
+      }
       keep.appendChild(cta);
 
       /* --- the two lists -------------------------------------------------- */

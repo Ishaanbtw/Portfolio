@@ -77,7 +77,7 @@ window.SITE = {
     metaDescription:
       'Product designer working on self-custody, hardware and onchain interfaces.',
     socials: [
-      { label: 'GitHub', href: 'https://github.com/', icon: 'github' },
+      { label: 'GitHub', href: 'https://github.com/Ishaanbtw', icon: 'github' },
       { label: 'X', href: 'https://x.com/', icon: 'x' },
       { label: 'Email', href: 'mailto:product@cypherock.com', icon: 'mail' },
     ],
@@ -170,7 +170,7 @@ window.SITE = {
        The grid it sat under is the archive now, so the row said "here" and
        has been removed rather than pointed at the page it is already on. */
     links: [
-      { label: 'Github', href: 'https://github.com/' },
+      { label: 'Github', href: 'https://github.com/Ishaanbtw' },
       { label: 'Email', kind: 'email' },
       { label: 'Linkedin', href: 'https://www.linkedin.com/in/ishaangupta24' },
       { label: 'Twitter', href: 'https://x.com/' },
@@ -3719,7 +3719,7 @@ window.SITE = {
     links: [
       { label: 'Twitter', href: 'https://x.com/' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'GitHub', href: 'https://github.com/' },
+      { label: 'GitHub', href: 'https://github.com/Ishaanbtw' },
       { label: 'Email', href: 'mailto:ishaangupta.888@gmail.com' },
     ],
   },
