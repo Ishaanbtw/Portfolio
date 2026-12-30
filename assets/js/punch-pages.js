@@ -236,6 +236,13 @@
       var go = function () { if (busy) { setTimeout(go, 60); return; } if (ids[cur] !== id) open(id, { how: 'fade', at: y }); };
       go();
     });
+    /* kept as you go: a reload throws away anything saved while the page is closing */
+    var keep = 0;
+    function save() {
+      if (busy) { keep = setTimeout(save, 200); return; }
+      try { history.replaceState(Object.assign({}, history.state, { ppY: scrollY }), ''); } catch (e) { /* file:// */ }
+    }
+    addEventListener('scroll', function () { clearTimeout(keep); keep = setTimeout(save, 200); }, { passive: true });
     addEventListener('pagehide', function () { try { history.replaceState(Object.assign({}, history.state, { ppY: scrollY }), ''); } catch (e) { /* file:// */ } });
     window.PunchPages = { open: open, get now() { return ids[cur]; } };
 
@@ -245,6 +252,13 @@
     lay(i < 0 ? 0 : i); mark();
     var land = function () { scrollTo({ top: Math.min(y, max()), behavior: 'instant' }); mark(); };
     requestAnimationFrame(function () { requestAnimationFrame(land); });
+    /* pictures still loading make the page short: follow it down until the place exists, or the reader moves */
+    if (y > 0) {
+      var grow = new ResizeObserver(function () { if (scrollY < y - 1 && !busy) scrollTo({ top: Math.min(y, max()), behavior: 'instant' }); if (max() >= y) done(); });
+      var hands = ['wheel', 'touchstart', 'keydown', 'pointerdown'], done = function () { grow.disconnect(); hands.forEach(function (n) { removeEventListener(n, done, true); }); };
+      hands.forEach(function (n) { addEventListener(n, done, { capture: true, passive: true }); });
+      grow.observe(col); setTimeout(done, 5000);
+    }
     if (a) { cur = i; setTimeout(function () { open(id, {}); }, 700); }
     paint();
   }

@@ -609,9 +609,11 @@ const settle = (root) => {
     const el = e.target, now = performance.now(); io.unobserve(el);
     row = now - at < 60 ? row + 1 : 0; at = now;
     const board = el.matches('.boards figure'), big = board || el.matches('.flow, .map');
-    el.animate([{ opacity: 0, transform: board ? 'translateY(26px) scale(.975)' : 'translateY(' + (big ? 26 : 14) + 'px)' }, { opacity: 1, transform: 'none' }],
-      { duration: big ? 700 : 520, delay: Math.min(row, 7) * 55, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-    const n = el.matches('.stat > div') && el.querySelector('b'); if (n) count(n, Math.min(row, 7) * 55);
+    const wait = Math.min(row, 7) * 55, a = el.animate([{ opacity: 0, transform: board ? 'translateY(26px) scale(.975)' : 'translateY(' + (big ? 26 : 14) + 'px)' }, { opacity: 1, transform: 'none' }],
+      { duration: big ? 700 : 520, delay: wait, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    /* a page that is short of frames holds an animation at its start, which is blank */
+    setTimeout(() => a.finish(), wait + 900);
+    const n = el.matches('.stat > div') && el.querySelector('b'); if (n) count(n, wait);
   }));
   root.querySelectorAll('h1, h2, .hero .sub, .meta, .card, .stat > div, .boards figure, .flow, .mapbar, .map').forEach((el) => io.observe(el));
 };

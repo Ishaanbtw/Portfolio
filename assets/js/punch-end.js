@@ -96,16 +96,26 @@
         ], { duration: 1900 + Math.random() * 900, fill: 'both' }).onfinish = (function (n) { return function () { n.remove(); }; })(e);
       }
     }
+    function words() { card.classList.add('pe-in'); }
+    /* whatever happened to the frames, the scene ends up finished */
+    function finish() {
+      if (document.hidden || (act && !act.first)) return;   // hidden: the hop picks up again when the tab is back
+      if (act && !act.land) confetti();
+      act = null; busy = false; face('joy'); hatEl.style.opacity = 1;
+      hatEl.style.transform = hop.style.transform = sq.style.transform = '';
+    }
+    function begin() { if (seen) return; seen = true; jump(true); setTimeout(words, 2600); setTimeout(finish, 4200); }
     /* one hop. `first` starts with only the top of the head showing. */
     function jump(first) { if (busy) return; busy = true; act = { t: 0, first: first, hat: hatEl.style.opacity === '0', pop: false, land: false, squish: false }; }
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      var dt = Math.min((now - last) / 1000 || 0, .05); last = now; clock += dt;
+      var gone = Math.max(0, (now - last) / 1000 || 0), dt = Math.min(gone, .05); last = now; clock += dt;
       var s = 1 + .014 * Math.sin(clock * 1.75), y = 0, rot = .7 * Math.sin(clock * .62);
       if (!seen) { y = 58; }
       if (act) {
-        var t = (act.t += dt), PEEK = act.first ? .95 : 0, CR = PEEK + .2, UP = CR + .3, DN = UP + .27, from = act.first ? 58 - 27 * back(act.t / .45) : 0, top = act.first ? -21 : -17;
+        /* the hop keeps real time, so a slow page skips frames instead of stopping halfway */
+        var t = (act.t += Math.min(gone, 1)), PEEK = act.first ? .95 : 0, CR = PEEK + .2, UP = CR + .3, DN = UP + .27, from = act.first ? 58 - 27 * back(act.t / .45) : 0, top = act.first ? -21 : -17;
         if (t < PEEK) { y = from; }
         else if (t < CR) { y = from; s -= .2 * ease((t - PEEK) / .2); }
         else if (t < UP) { var u = (t - CR) / .3; y = from + (top - from) * ease(u); s += .13 * Math.sin(Math.PI * clamp(u * 1.15, 0, 1)) - .2 * (1 - ease(u * 4)); }
@@ -116,7 +126,7 @@
           var h = back((t - CR - .16) / .42); hatEl.style.opacity = 1;
           hatEl.style.transform = 'translateY(' + (-6 * (1 - h)) + '%) scale(' + Math.max(h, .01) + ')';
         }
-        if (!act.land && t >= DN) { act.land = true; confetti(); if (act.first) card.classList.add('pe-in'); }
+        if (!act.land && t >= DN) { act.land = true; confetti(); if (act.first) words(); }
         if (t > DN + 1.5) { act = null; busy = false; hatEl.style.transform = ''; }
       }
       var sx = Math.pow(s, -.62);
@@ -146,11 +156,15 @@
       if (go === on) return; on = go; card.classList.toggle('pe-run', go);
       if (go) { last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
     }
-    var inView = false;
+    var inView = false, wait = 0;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         inView = e.isIntersecting; run(inView);
-        if (!seen && e.intersectionRect.height > innerHeight * .55) { seen = true; jump(true); }
+        /* a low window may never show more than half of it: the bottom of the page counts too */
+        var foot = scrollY > 0 && scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
+        if (inView && (e.intersectionRect.height > innerHeight * .55 || foot)) begin();
+        /* stopping partway still gets the words; Punch waits to be seen */
+        clearTimeout(wait); if (!seen && e.intersectionRatio >= .2) wait = setTimeout(words, 1200);
       });
     }, { threshold: [0, .2, .4, .5, .55, .6, .7, .8, .9, 1] }).observe(card);
     document.addEventListener('visibilitychange', function () { run(inView); });
