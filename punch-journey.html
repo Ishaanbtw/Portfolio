@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punch · UI journey map</title>
+<link rel="canonical" href="https://ishaan-gupta.in/punch">
+<script>if(self!==top)document.documentElement.classList.add('emb');</script>
+<meta name="claude:search" content="Punch UI journey map: every screen and state of the Punch iOS app, onboarding, payday plan, SIP, Uber, Netflix, Ambient Punch, Pay someone">
+<style>
+:root{--bg:#fff;--ink:#111;--sub:#8b8b8b;--line:#cdcdcd;--lab:#5c5c5c;--err:#ec9a9a;--errlab:#cf5c5c;--panel:#f4f4f4;--frame:#d9d9d9;--chip:#f1f1f1;--card:#fff;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06)}
+html.dark{--bg:#111;--ink:#f2f2f2;--sub:#8d8d8d;--line:#474747;--lab:#b5b5b5;--err:#8a4848;--errlab:#e08a8a;--panel:#1b1b1b;--frame:#3a3a3a;--chip:#222;--card:#191919;--shadow:0 1px 2px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:16px;padding:0 16px;z-index:5;background:linear-gradient(var(--bg) 70%,transparent)}
+header{height:60px!important;padding:0!important}header .in{max-width:960px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;width:100%}header .links{margin-left:auto!important}header .home img{height:16px;display:block}header .links{display:flex;gap:4px;margin-left:8px}header .links a{text-decoration:none;color:var(--sub);height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:15px}header .links a:hover{color:var(--ink)}header .links a.on{color:var(--ink);background:var(--chip)}header .grow{flex:1}
+header p{margin:0;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+header select{height:30px;border-radius:15px;border:1px solid var(--frame);background:var(--card);color:var(--ink);padding:0 10px;font:inherit}
+.iconbtn{width:30px;height:30px;border-radius:15px;border:0;background:transparent;display:grid;place-items:center;color:var(--sub)}
+.iconbtn.on{color:var(--ink)}
+#vp{position:fixed;inset:0;cursor:grab;touch-action:none}
+#vp.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+svg.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.e{fill:none;stroke:var(--line);stroke-width:1.2}
+.e.err{stroke:var(--err)}
+.e.dash{stroke-dasharray:4 4}
+.lab{position:absolute;transform:translate(-50%,-50%);background:var(--bg);color:var(--lab);font-size:12px;padding:1px 6px;white-space:nowrap;pointer-events:none}
+.lab.err{color:var(--errlab)}
+.scr{position:absolute;width:180px}
+.scr .t{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr .s{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:15px}
+.phone{margin-top:12px;width:180px;height:391px;border-radius:28px;border:1px solid var(--frame);overflow:hidden;background:#fff;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.phone:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.1)}
+.phone img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;user-select:none}
+.scr.mini{width:140px}.scr.mini .phone{width:140px;height:304px;border-radius:22px}
+.flag{position:absolute;right:-6px;top:52px;width:12px;height:12px;border-radius:6px;background:var(--errlab);box-shadow:0 0 0 3px var(--bg)}
+.chipb{margin-top:12px;height:28px;padding:0 12px;border-radius:14px;border:0;background:var(--chip);color:var(--ink);font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.hex{position:absolute;width:150px;height:72px;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.25;padding:0 26px}
+.hex svg{position:absolute;inset:0;overflow:visible}
+.hex polygon{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.hex span{position:relative}
+.note{position:absolute;width:230px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.note b{display:block;font-weight:500;margin-bottom:6px}
+.note div{color:var(--sub);font-size:12px;line-height:1.5}
+.note.small{width:190px;text-align:left;padding:10px 12px;border:0;border-radius:12px;background:var(--panel)}
+.note.small b{margin-bottom:2px;font-size:12px}
+.note.small.err b{color:var(--errlab)}
+.panel{position:absolute;border-radius:18px;background:var(--panel);padding:16px 20px}
+.panel .ph{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500}
+.panel .ph span{color:var(--sub);font-weight:400}
+.panel .ph button{margin-left:auto;border:0;background:none;color:var(--sub);font-size:14px}
+.rowt{position:absolute;font-size:20px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
+.rowt small{display:block;font-size:12px;font-weight:400;color:var(--sub);letter-spacing:0;margin-top:4px;white-space:normal;width:560px}
+.tag{display:inline-block;vertical-align:3px;margin-left:8px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.tag.re{background:var(--chip);color:var(--ink)}
+#mini{position:fixed;left:24px;bottom:24px;width:160px;height:96px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--frame);z-index:4;cursor:pointer}
+#mini canvas{width:100%;height:100%;display:block;border-radius:14px}
+#zoom{position:fixed;right:24px;bottom:24px;display:flex;gap:8px;z-index:4}
+#zoom .pill{display:flex;align-items:center;height:40px;border-radius:20px;background:var(--card);border:1px solid var(--frame);box-shadow:var(--shadow)}
+#zoom .pill button{border:0;background:none;width:36px;height:40px;font-size:16px;color:var(--sub)}
+#zoom .pill span{font-size:13px;min-width:44px;text-align:center}
+#zoom .sq{width:40px;height:40px;border-radius:12px;border:1px solid var(--frame);background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center}
+/* focus view */
+#focus{position:fixed;inset:0;z-index:10;display:none;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(3px)}
+#focus.on{display:block}
+#outline{position:absolute;left:28px;top:70px;bottom:70px;width:230px;overflow:auto;scrollbar-width:none}
+#outline .g{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 6px}
+#outline .g:first-child{margin-top:0}
+#outline a{display:block;color:var(--ink);opacity:.38;text-decoration:none;padding:5px 0 5px 12px;border-left:1.5px solid transparent;font-size:13px;cursor:pointer;transition:opacity .15s}
+#outline a.sub{padding-left:28px;font-size:12.5px}
+#outline a:hover{opacity:.75}
+#outline a.cur{opacity:1;border-left-color:var(--ink);font-size:15px;font-weight:500}
+#stage{position:absolute;left:280px;right:340px;top:40px;bottom:100px;display:flex;align-items:center;justify-content:center}
+#bigphone{height:min(100%,800px);aspect-ratio:414/900;border-radius:44px;border:1px solid var(--frame);overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05),0 20px 60px rgba(0,0,0,.12)}
+#bigphone img{width:100%;height:100%;display:block}
+#nav{position:absolute;left:280px;right:340px;bottom:36px;display:flex;justify-content:center;gap:60px}
+#nav button{border:0;background:none;font-size:14px;display:flex;gap:8px;align-items:center}
+#nav button:disabled{opacity:.3;cursor:default}
+#side{position:absolute;right:28px;top:70px;bottom:40px;width:290px;overflow:auto;scrollbar-width:none}
+#side .fl{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.6px}
+#side h2{font-size:22px;font-weight:500;margin:6px 0 4px;letter-spacing:-.3px;line-height:1.15}
+#side .sb{color:var(--sub);font-size:13px}
+#side h3{font-size:11px;font-weight:500;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin:22px 0 8px}
+#side .go{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:var(--panel);margin-bottom:6px;cursor:pointer;font-size:13px}
+#side .go span{color:var(--sub);font-size:12px;text-align:right}
+#side .go.err span{color:var(--errlab)}
+#side .go:hover{outline:1px solid var(--frame)}
+#side ul{list-style:none;margin:0;padding:0}
+#side li{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:9px;line-height:1.4}
+#side li i{flex:none;font-style:normal;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:9px;margin-top:1px;background:var(--chip)}
+#side li i.x{background:var(--errlab);color:#fff}
+#side li i.u{background:none;border:1px dashed var(--line);color:var(--sub)}
+#close{position:absolute;right:28px;top:18px;width:36px;height:36px;border-radius:18px;border:0;background:var(--chip);font-size:16px}
+#side{top:70px}
+@media(max-width:1000px){#side{display:none}#stage,#nav{right:20px}}
+@media(max-width:720px){#outline{display:none}#stage,#nav{left:20px}}
+#zoom button,.iconbtn{display:inline-flex;align-items:center;justify-content:center}
+#tools{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:4px;height:40px;padding:0 6px 0 4px;border-radius:20px;background:var(--card);border:1px solid var(--frame);box-shadow:var(--shadow)}
+#tools select{height:32px;border:0;background:transparent;color:var(--ink);font:inherit;padding:0 8px;max-width:220px}
+@media (max-width:640px){#mini{display:none}#tools{left:16px;right:16px;transform:none;bottom:auto;top:64px;justify-content:space-between}#zoom{right:16px;bottom:16px}#tools select{max-width:none;flex:1}header .in{padding:0 16px}header .links a{padding:0 8px;font-size:12px}}
+#vp{background-image:radial-gradient(circle,var(--dot) .6px,transparent .9px);background-size:14px 14px}
+:root{--dot:rgba(0,0,0,.09)}html.dark{--dot:rgba(255,255,255,.07)}
+.tback{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:16px;color:var(--ink);text-decoration:none;font-size:13px}
+.tback:hover{background:var(--chip)}
+.tback svg{transition:transform .25s cubic-bezier(.16,1,.3,1)}.tback:hover svg{transform:translateX(-2px)}
+.tsep{width:1px;height:18px;background:var(--frame);margin:0 2px}
+/* Inside the case study: no header or Home, a plain wheel or a vertical swipe belongs to the page */
+.emb header,.emb .tback,.emb .tsep{display:none}
+.emb #vp{touch-action:pan-y}
+.emb #outline,.emb #side{top:40px}
+@media (max-width:640px){.emb #tools{top:14px}}
+@media (max-width:340px){#tools{left:12px;right:12px}#tools select{min-width:0;width:0}}
+</style>
+<link rel="icon" type="image/png" href="assets/img/punch/favicon.png"><link rel="apple-touch-icon" href="assets/img/punch/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="in">
+  <a href="/punch" class="home"><img src="assets/img/punch/punch-logo.svg" alt="Punch"></a>
+  <nav class="links"><a href="/punch#summary">Summary</a><a href="/punch#research">Research</a><a class="on" href="/punch-journey">Journey map</a><a href="/punch#figma">Figma</a></nav>
+</div></header>
+<div id="tools"><a class="tback" href="/punch" aria-label="Back to home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Home</a><span class="tsep"></span><select id="jump" aria-label="Jump to a flow"></select><button class="iconbtn on" id="light" aria-label="Light"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="iconbtn" id="dark" aria-label="Dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+<div id="vp"><div id="world"><svg class="edges" id="edges"></svg></div></div>
+<div id="mini" title="Minimap: click to move there"><canvas id="mc"></canvas></div>
+<div id="zoom"><div class="pill"><button id="zo" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><span id="zl">Zoom</span><button id="zi" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div><button class="sq" id="fit" aria-label="Fit all"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+<div id="focus" role="dialog" aria-modal="true">
+  <nav id="outline"></nav>
+  <div id="stage"><div id="bigphone"><img id="bigimg" alt=""></div></div>
+  <div id="nav"><button id="prev">← Prev</button><button id="next">Next →</button></div>
+  <aside id="side"></aside>
+  <button id="close" aria-label="Close">×</button>
+</div>
+<script>
+// ---------- data ----------
+const NOTES={
+ h1:[['ok','Opens on what Punch found overnight: "Read 312 payments · 7:02 am".'],['ok','Payday leads the list (Ishaan, 18 Dec), then SIP, Uber, Netflix.'],['ok','Each row: icon, what happened, the key number, one verb pill, × to hide.'],['u','Widgets below the list are not mapped here.']],
+ p1:[['ok','Shows what she did before asking anything: 31 Oct and 30 Nov, each transfer and how it was sent (UPI, net banking).'],['ok','History is an outlined box (quiet); the plan is the grey box (what she acts on).'],['ok','"Review and edit the plan" goes to the editor; "Not now" dismisses for the month.'],['u','The plan box sits below the fold on an iPhone 18 Pro; the buttons are fixed, so it is reachable by scroll.']],
+ p2:[['ok','Type or step any amount (±₹500), × removes a transfer, "Add a transfer" adds a Goa trip pot in Kotak.'],['ok','When: the day salary lands, or a fixed date (1st to 31st chips) because salary can be late.'],['ok','How you approve: ask each time, or on its own up to the total.'],['ok','Save the plan sits at the end of the scroll; from the review it returns to the review.'],['x','An added Kotak transfer reads "KOTAK" in caps on the review rows. Expected "Kotak".']],
+ p3:[['ok','Lock Screen at 9:12: "Salary ₹85,000 landed in HDFC", both moves drafted.'],['ok','Shows the fixed date when one is chosen.'],['u','An in-app mock. A real notification or Live Activity is not built.']],
+ p5:[['ok','Transfer 1 of N, real card art, account names first.'],['ok','Punch peeks with its eyes shut while you type: "Eyes shut. Only you see your PIN."'],['ok','Any 6 digits works in the demo; 000000 shows the error. Nothing typed is stored.'],['x','In a recorded run the first key press after the sheet opened was lost once. Worth checking on a phone.']],
+ p6:[['ok','Punch in the party hat, a short confetti burst, success haptic.'],['ok','Receipt rows and "Next payday · 31 Jan" with "Do it on its own".'],['u','The WhatsApp confirmation (bank and Punch) is not in the flow yet.']],
+ s1:[['ok','Heading names the problem, not the fix.'],['ok','My plan: top up HDFC by ₹500, − / + by ₹100 or ₹500 / ₹1,000 / ₹2,000 chips.'],['ok','"HDFC after · SIP on 5 Jan: ₹5,051 · covered" updates live.']],
+ s2:[['ok','SBI savings → HDFC salary.']],
+ s3:[['ok','Confetti, receipt, "Next time" with "Do it on its own".'],['x','Opened straight from a deep link, the HDFC balance line can read ₹4,551. Through the flow it is right.']],
+ u1:[['ok','What I saw: both charges. My plan: a UPI complaint for the 9:41 am one.'],['ok','"It was 2 trips" is the way out (Punch can be wrong).']],
+ u2:[['ok','Back in 3 to 5 days; Punch says when it lands.'],['u','The refund-landed follow-up is not built.']],
+ n1:[['ok','What changes: now ₹499, from 12 Jan ₹649. My plan: stop the AutoPay.'],['ok','"Keep it at ₹649" is the way out.']],
+ n2:[['ok','UPI asks for the PIN to stop a mandate.']],
+ n3:[['ok','Next time: tell her before any AutoPay goes up.']],
+ a1:[['ok','Punch big with lime rings; "Looking at: Home" chip shows what Punch reads, × stops it.'],['u','Demo: three questions to tap. Real speech input is not built.']],
+ a2:[['ok','Ticks of what it reads (food spent this week, this order, rent covered) so the wait looks like work.'],['ok','Same sheet; it only grows.']],
+ a3:[['ok','₹1,760 left till Sunday, a ring of the week\u2019s ₹4,000. Go ahead / Skip it tonight.']],
+ a4:[['ok','₹2,700 safe: Sat ₹1,500, Sun ₹1,200. Set it aside as a pot; nothing moves, so no PIN.']],
+ a5:[['ok','Daily number before and after for 3 months; Goa trip slips March → May.'],['ok','"Plan it with me" opens chat.']],
+ y1:[['ok','Punch\u2019s draft on top: rent to Mr Sharma ₹22,000, due 7 Jan, from ICICI.'],['ok','Recent faces with what you last paid, search, everyone.'],['u','The amount step and its PIN are not captured here.']],
+ o0a:[['ok','The iOS launch screen is plain Cash green, so the app never flashes white.']],
+ o0b:[['ok','PUNCH flies up from below like a 90s title, settles once, one band of light, then shrinks into the header logo. About 2 s.'],['ok','Tap anywhere skips. Reduce Motion: a plain crossfade.']],
+ o6b:[['ok','Asked once, after payday alerts. Copy is about her money, not about Punch.'],['ok','The preview is a real Live Activity card (the Uber refund), not marketing art.'],['ok','Turn on sets all four switches; each can change in Settings, Lock Screen.']],
+ l1:[['ok','Why unasked: money taken twice is a real loss, and today she would find it only by reading SMS.'],['ok','Two answers on the alert: Get ₹214 back, or It was 2 rides (Punch can be wrong).'],['ok','No money moves, so no PIN and no Face ID.']],
+ l2:[['ok','The alert becomes a Live Activity: the job and its 3 steps, warm green bars as on the home widgets.'],['ok','Demo speeds up time: 2 to 3 days play in a few seconds.']],
+ l3:[['ok','Each step arrives on its own, when Uber replies. She never chases it.']],
+ l4:[['ok','Done: Punch with a small, faint lime halo, the account it landed in, and Open Punch.'],['ok','The activity leaves the Lock Screen once she opens it.']],
+ l5:[['ok','Why unasked: salary-day transfers are a monthly by-hand task. She approved with her UPI PIN in the app; the Lock Screen only shows progress.']],
+ l6:[['ok','One step per transfer, from her edited plan (a third Goa transfer shows 3 steps).']],
+ l7:[['ok','Payday plan done, what stays in HDFC, each bank confirmed.']],
+ l8:[['ok','Three widgets: what Punch noticed (tap opens the app), days to salary (ring), and Punch (hold to talk).'],['ok','Real numbers only; no marketing art. Ring is the widget, no disc behind it.']],
+ l9:[['ok','Hold Punch on the Lock Screen: Ambient Punch rises with "Looking at: Lock Screen". Same three questions as in the app.']],
+ o1:[['ok','Opening animation lands its PUNCH here; Get started or Skip to the app.'],['u','Splash animation itself is not captured as a still.']],
+ o2:[['ok','Number prefilled from the demo profile; Change turns it into an input.'],['ok','Finvu header and the trust footer from the first screen on.']],
+ o2b:[['ok','Says why: banks tie UPI to the SIM. One SMS, shown before it goes.'],['ok','"Use another number" closes the sheet and opens the number for editing.'],['u','iOS cannot read the SIM or carrier. A real build opens the Messages composer with the SMS filled in and the user taps Send; the demo mocks it.'],['ok','No green: the safe note is grey, the tick is black.']],
+ o2c:[['ok','Three steps tick: SMS sent, bank got it, number matches this phone.'],['ok','If the SMS never reaches the bank, the sheet turns into the failed state (demo: a number ending 0000).']],
+ o2d:[['ok','The Continue button turns into the Verifying bar (black to dark grey, white line), then the Finvu code.']],
+ o2f:[['ok','Black "!" on the step that failed; says why (no signal, SIM in another phone) and that nothing was linked or moved.'],['ok','Try again restarts the three steps; Use another number opens the number for editing.'],['ok','Dual SIM hint under the steps.']],
+ o3:[['ok','Six boxes, resend timer, DEMO CODE tag. Any 6 digits pass; nothing typed is stored.']],
+ o3e:[['ok','000000 shows the error: boxes outlined in black, the message in black medium, resend unlocks.']],
+ o4:[['ok','Banks are checked one by one with a black ring, each ticks, then Choose.']],
+ o5:[['ok','Before any Add, "Link accounts" stays disabled with a hint above it.']],
+ o5b:[['ok','The approved wallet: real bank marks, ** last four, Add flips to Added.'],['ok','The button counts: "Link 1 account", "Link 3 accounts".']],
+ o5c:[['ok','Tick boxes for each account (Kotak unticked), read-only through Finvu.'],['ok','"Go back" keeps the choices.']],
+ o6:[['ok','Says what is in and what stays out; "Add Kotak too" is one tap.']],
+ o7:[['ok','Payday alerts, mocked: no system prompt. Either button opens the home.']],
+ h2:[['ok','Payday card first, same order as home. Swipe for the other three.'],['ok','"Watching for you" lists the checks that are fine.'],['ok','Ask bar mic opens Ambient Punch.']],
+ c1:[['ok','Chat chip on the Punch tab: Punch large, the safe-to-spend bubble, two cards for today.'],['u','The older chat screen (route /chat) still exists but nothing opens it.']],
+ t1:[['ok','Banks with ** last four, what Punch can do, payday alerts, hide amounts.'],['ok','Switches are black when on, no iOS green.'],['ok','Name blurred on the image pixels for sharing.']],
+ p4:[['ok','"You make these transfers every payday (31 Oct, 30 Nov). I drafted today\u2019s from your plan."'],['ok','Tick boxes per transfer; Edit plan opens the editor and Save returns here.'],['ok','₹17,000 out of ₹85,000, stays in HDFC ₹68,000.']],
+ s2b:[['ok','Punch shuts its eyes while she types; the line changes to "Eyes shut. Only you see your PIN."']],
+ s2e:[['ok','000000: "That PIN didn\u2019t work. Try again." in black, nothing moved.'],['u','No limit on retries in the demo; a real bank locks after 3.']],
+ y2:[['ok','Face, big amount, From account (tap to switch), note chips, keypad.'],['ok','Warns when the From account is short.']],
+
+};
+// Screens: id -> [image, title, subtitle]
+const SCR={
+ o0a:['o0a-launch','Launch screen','Plain Cash green while the app loads'],
+ o0b:['o0b-opening','Opening animation','PUNCH flies up, settles, one shine, about 2 s'],
+ o1:['o1-welcome','Welcome','Opening animation lands here'],
+ o2:['o2-verify','Verify your number','Number prefilled, Change to edit'],
+ o2b:['o2b-sim','Confirm the SIM','Sheet · Send 1 SMS'],
+ o2c:['o2c-sms','Checking your SIM','Sheet · 3 steps tick'],
+ o2d:['o2d-verifying','Verifying','Continue becomes a progress bar'],
+ o2f:['o2f-sms-failed','SMS didn\u2019t reach the bank','Try again or use another number'],
+ o3:['o3-code','Code from Finvu','6 boxes · resend timer'],
+ o3e:['o3e-code-error','Wrong code','000000 · boxes outline, resend'],
+ o4:['o4-finding','Finding your banks','Banks tick one by one'],
+ o5:['o5-choose','Nothing added yet','Link accounts stays off'],
+ o5b:['o5b-choose-added','Choose accounts','Wallet · Add on each card'],
+ o5c:['o5c-confirm','Link these 3?','Sheet · tick boxes'],
+ o6:['o6-linked','3 accounts in','Kotak stays out'],
+ o7:['o7-alerts','Payday alerts','Turn on or Skip'],
+ o6b:['o6b-lockscreen','Lock Screen ask','Live preview · Turn on or Not now'],
+ l1:['l1-uber-alert','Rich alert','Uber charged twice · 2 answers'],
+ l2:['l2-uber-filed','Live: filed','Complaint filed, nothing to do'],
+ l3:['l3-uber-replied','Live: Uber replied','Refund in 1 to 2 days'],
+ l4:['l4-uber-back','Live: back in SBI','Small halo, Open Punch'],
+ l5:['l5-pay-moving','Live: moving the plan','After the PIN in the app'],
+ l6:['l6-pay-one','Live: 1 of 2','Ticks as each bank confirms'],
+ l7:['l7-pay-done','Live: payday done','₹68,000 stays in HDFC'],
+ l8:['l8-widgets','Lock Screen widgets','Noticed · days to salary · Punch'],
+ l9:['l9-talk','Hold to talk','Ambient Punch over the Lock Screen'],
+ h1:['h1-home','Home · Punch noticed','Payday first, then SIP, Uber, Netflix'],
+ h2:['h2-punch-tab','Punch tab · Suggestions','Swipe cards · same order as home'],
+ c1:['c1-chat','Punch tab · Chat','Immersive chat, two things today'],
+ t1:['t1-settings','Settings','Banks, what Punch can do, alerts'],
+ p1:['p1-learned','What you did → my plan','31 Oct and 30 Nov, then the plan'],
+ p2:['p2-setup','Review my plan','Amounts, add, when, how you approve'],
+ p3:['p3-lock','Salary lands','Lock Screen, 31 Dec 9:12 am'],
+ p4:['p4-approve','Today\u2019s plan','₹17,000 out · Edit plan · slide'],
+ p5:['p5-pin','UPI PIN, per transfer','Transfer 1 of 2'],
+ p6:['p6-done','Moved','Party hat, confetti, receipt'],
+ s1:['s1-review','Your SIP may bounce','₹4,551 in HDFC, ₹5,000 on 5 Jan'],
+ s2:['s2-pin','UPI PIN','SBI savings → HDFC salary'],
+ s2b:['s2b-pin-typing','Typing the PIN','Punch shuts its eyes'],
+ s2e:['s2e-pin-wrong','Wrong PIN','000000 · try again, nothing moved'],
+ s3:['s3-done','₹500 moved','SIP covered · next time'],
+ u1:['u1-review','Uber charged you twice','₹214 at 9:40 and 9:41'],
+ u2:['u2-done','Refund asked','UPI complaint, 3 to 5 days'],
+ n1:['n1-review','Netflix goes up','₹499 → ₹649 from 12 Jan'],
+ n2:['n2-pin','UPI PIN','Stop the AutoPay mandate'],
+ n3:['n3-done','AutoPay stopped','Next time: tell me first'],
+ a1:['a1-listen','Listening','Sheet over the current screen'],
+ a2:['a2-think','Checking','Ticks what it reads'],
+ a3:['a3-food','Food tonight?','₹1,760 left till Sunday'],
+ a4:['a4-weekend','This weekend?','₹2,700 safe · set it aside'],
+ a5:['a5-emi','Phone on EMI?','3 months before and after'],
+ y1:['y1-pay','Pay someone','Punch drafts rent · recent faces'],
+ y2:['y2-amount','How much','Keypad · from account · notes'],
+};
+const FLOWS=[
+ {k:'onb',name:'Onboarding',tag:'First run',re:1,desc:'Welcome to home in about a minute. The number is checked against the SIM with one SMS, Finvu confirms with a code, the user picks the accounts. Onboarding never explains Punch.',items:['o0a','o0b','o1','o2','o2b','o2c','-o2f','o2d','o3','-o3e','o4','o5b','-o5','o5c','o6','o7','o6b','h1']},
+ {k:'pay',name:'Payday plan',tag:'Proactive · learned habit',desc:'Riya sends ₹12,000 to ICICI and ₹5,000 to SBI by hand every salary day. Punch spots it after two months, drafts the plan, and on payday asks for one PIN per transfer.',items:['p1','p2','p3','p4','p5','p6']},
+ {k:'sip',name:'SIP may bounce',tag:'Proactive · alert',desc:'HDFC has ₹4,551; the 5 Jan SIP takes ₹5,000. Punch plans a ₹500 top-up from SBI that she can change before sliding.',items:['s1','s2','-s2b','-s2e','s3']},
+ {k:'uber',name:'Uber charged twice',tag:'Proactive · money back',desc:'Two ₹214 charges a minute apart. Punch files a UPI complaint. No money moves, so no PIN.',items:['u1','u2']},
+ {k:'net',name:'Netflix price rise',tag:'Proactive · heads-up',desc:'₹499 to ₹649 from 12 Jan, ₹1,800 more a year. Stop the AutoPay, or keep it.',items:['n1','n2','n3']},
+ {k:'amb',name:'Ambient Punch',tag:'Reactive · you ask',re:1,desc:'A sheet that rises over any screen and only grows: listening, checking, one clear answer. It plans and sets money aside; it never pays on its own.',items:['a1','a2','a3','a4','a5']},
+ {k:'pay2',name:'Pay someone',tag:'Reactive · Punch drafts',re:1,desc:'From People or Pay on home. Punch drafts the likely payment (rent, due 7 Jan) above recent faces and search.',items:['y1','y2']},
+ {k:'lockU',name:'Lock Screen · Uber refund',tag:'Proactive · no app open',desc:'Money taken twice is a loss she would chase by hand (check SMS, call support). Punch spots it, asks once on the Lock Screen, then keeps the refund live there until it lands.',items:['l1','l2','l3','l4']},
+ {k:'lockP',name:'Lock Screen · payday',tag:'Proactive · live',desc:'After she approves with her UPI PIN, she can lock the phone: the Live Activity ticks as each bank confirms. Nothing moves without the PIN.',items:['l5','l6','l7']},
+ {k:'lockW',name:'Lock Screen · widgets',tag:'Glance · hold to talk',re:1,desc:'What Punch noticed, days to salary, and Punch itself. Hold Punch to open Ambient Punch without opening the app.',items:['l8','l9']},
+ {k:'tab',name:'Punch tab and Settings',tag:'Navigation',re:1,desc:'Nav is Home · Punch · Settings. The Punch tab holds Suggestions and Chat.',items:['h2','c1','t1']},
+];
+// ---------- layout ----------
+const W=180,H=391,MW=140,MH=304,TOP=44; // title block above the phone
+const N={}; // id -> {kind,x,y,w,h}
+const rowsEl=[];
+const STEP=290, HSTEP=250;
+function scr(id,x,y,mini){N[id]={kind:'scr',x,y,w:mini?MW:W,h:TOP+(mini?MH:H)+12,mini};return x+(mini?MW:W);}
+function mid(id){const n=N[id];if(n.kind==='scr')return n.y+TOP+12+(n.mini?MH:H)/2;return n.y+n.h/2;}
+function hex(id,text,x,cy){N[id]={kind:'hex',x,y:cy-36,w:150,h:72,text};return x+150;}
+function note(id,title,lines,x,y,small,err){N[id]={kind:'note',x,y,w:small?190:230,h:small?70:120,title,lines,small,err};}
+function seq(y,x,list){ // list of ids or ['h',id,text]
+  const cy=y+TOP+12+H/2;
+  for(const it of list){
+    if(Array.isArray(it)){x=hex(it[1],it[2],x,cy)+100;}
+    else{x=scr(it,x,y)+110;}
+  }
+  return x;
+}
+const ROWT=[]; // titles
+let Y=150;
+// Row A: onboarding
+ROWT.push({f:0,x:330,y:Y-118});
+note('start','How to read this',['Every screen is a live capture of the Expo app','(iPhone 18 Pro sim, light, en-IN, demo data).','Grey lines: the happy path. Red: failures.','Click any screen to step through it.'],40,Y+TOP+12+H/2-60);
+let xEnd=seq(Y,330,['o0a','o0b','o1','o2','o2b','o2c','o2d','o3',['h','code','Code matches?'],'o4','o5b','o5c','o6','o7','o6b','h1']);
+const PA={id:'pA',title:'Onboarding states & errors',items:['o2f','o3e','o5'],x:N.o2c.x-40,y:Y+H+TOP+110};
+// panel A content
+function panel(P){const pad=20,gap=36;let x=P.x+pad;P.items.forEach(id=>{scr(id,x,P.y+50,true);x+=MW+gap;});P.w=x-gap+pad-P.x;P.h=50+TOP+MH+12+24;}
+panel(PA);
+Y=PA.y+PA.h+300;
+// Home hub
+const hubY=Y+TOP+12+H/2;
+hex('hub','What did Punch notice?',60,hubY);
+let X0=420;const XA=420;
+const R={};
+const COL={};function row(i,list,extraBelow){ROWT.push({f:i,x:X0,y:Y-118});R[i]=Y;COL[i]=X0;const e=seq(Y,X0,list);const y0=Y;Y+=TOP+H+12+(extraBelow||0)+230;return y0;}
+const ROWS0=Y;
+const yPay=row(1,['p1','p2','p3','p4','p5',['h','ppin','PIN ok, each transfer?'],'p6'],130);
+note('pNot','Not now',['Card leaves home for this month.'],N.p1.x-5,yPay+TOP+H+12+60,true);
+note('pLater','Later today',['Notification again at 6 pm.'],N.p3.x-5,yPay+TOP+H+12+60,true);
+note('pErr','Wrong PIN',['Same state as the SIP PIN. Nothing moved.'],N.ppin.x-20,yPay+TOP+H+12+60,true,true);
+const ySip=row(2,['s1','s2',['h','spin','PIN ok?'],'s3'],330);
+const PB={id:'pB',title:'UPI PIN states',items:['s2b','s2e'],x:N.s2.x-40,y:ySip+TOP+H+12+80};panel(PB);
+note('sChange','Change the top-up',['− / + in ₹100 steps or ₹500 · ₹1,000 · ₹2,000.'],N.s1.x-5,ySip+TOP+H+12+80,true);
+const yUb=row(3,['u1','u2'],130);
+note('uTrips','It was 2 trips',['Card closes, nothing filed.'],N.u1.x-5,yUb+TOP+H+12+60,true);
+const yNf=row(4,['n1','n2','n3'],130);
+note('nKeep','Keep it at ₹649',['AutoPay stays. Punch flags the next rise.'],N.n1.x-5,yNf+TOP+H+12+60,true);
+// right column: the flows you start
+const YA_END=Y;Y=ROWS0;X0=XA+2520;const XB=X0;
+// ambient row: entry note, then screens
+ROWT.push({f:5,x:X0,y:Y-118});R[5]=Y;
+const yAm=Y;
+note('aHow','How it opens',['Black mic on the home Ask bar','Mic on the Punch tab','Long-press Punch in the nav, any tab'],X0,Y+TOP+12+H/2-60);
+seq(Y,X0+340,['a1','a2',['h','aq','Which question?'],'a3','a4','a5']);
+note('aPot','Set it aside',['"Weekend pot set: ₹2,700". Nothing moved.'],N.a4.x-5,Y+TOP+H+12+60,true);
+note('aPlan','Plan it with me',['Opens chat with the EMI question.'],N.a5.x-5,Y+TOP+H+12+60,true);
+Y+=TOP+H+12+130+250;
+const yPy=row(6,['y1','y2'],130);
+note('yPin','Then the UPI PIN',['Same PIN sheet as the SIP flow.'],N.y2.x+W+110,yPy+TOP+12+H/2-35,true);
+const yTb=row(10,['h2','c1','t1'],0);
+// Lock Screen rows: Punch shows up without being asked
+Y+=60;
+ROWT.push({f:7,x:X0,y:Y-118});R[7]=Y;
+note('lWhy','Why it shows up unasked',['Only what she would chase by hand and','would hurt to miss: money taken twice,','salary-day moves. Turned on once after','onboarding; each surface has a switch.'],X0,Y+TOP+12+H/2-60);
+seq(Y,X0+340,['l1',['h','lq','Refund or 2 rides?'],'l2','l3','l4']);
+note('lRides','It was 2 rides',['Alert goes. Nothing filed.'],N.l1.x-5,Y+TOP+H+12+60,true);
+Y+=TOP+H+12+130+250;
+const yLp=row(8,['l5','l6','l7'],0);
+const yLw=row(9,['l8',['h','lh','Hold Punch'],'l9'],0);
+// ---------- edges ----------
+// [from,to,label,opts] opts: err, dash, route:'h'|'down'|'top'|'pts', pts
+const E=[
+ ['start','o0a','Open the app'],['o0a','o0b','App loads'],['o0b','o1','PUNCH lands'],['o1','o2','Get started'],['o7','o6b','Turn on or Skip'],['o6b','h1','Turn on or Not now'],['o2','o2b','Continue'],['o2b','o2c','Send 1 SMS'],['o2c','o2d','SIM matched'],['o2d','o3','Verified'],
+ ['o3','code','6 digits'],['code','o4','Yes'],['code','o3e','No · 000000',{err:1,route:'down'}],['o2c','o2f','SMS not delivered',{err:1,route:'down'}],['o4','o5b','Banks found'],['o5b','o5','Before any Add',{dash:1,route:'down'}],
+ ['o5b','o5c','Link 3 accounts'],['o5c','o6','Yes, link 3'],['o6','o7','Continue'],
+ ['o2b','o2','Use another number',{route:'top',dy:-40}],
+ ['h1','hub','',{route:'bus'}],
+ ['hub','p1','Payday card'],['hub','s1','SIP card'],['hub','u1','Uber card'],['hub','n1','Netflix card'],['hub','aHow','Ask bar mic'],['hub','y1','People · Pay'],['hub','h2','Punch tab'],
+ ['p1','p2','Review and edit the plan'],['p2','p3','Save the plan'],['p3','p4','Tap the notification'],['p4','p5','Slide to approve'],['p5','ppin','PIN entered'],['ppin','p6','Yes'],
+ ['p4','p2','Edit plan · Save returns here',{route:'top',dy:-54}],
+ ['p1','pNot','',{route:'down',dash:1}],['p3','pLater','',{route:'down',dash:1}],['ppin','pErr','No',{route:'down',err:1}],
+ ['s1','s2','Slide to move ₹500'],['s2','spin','PIN entered'],['spin','s3','Yes'],['s2','s2b','Typing',{route:'down',dash:1}],['spin','s2e','No · 000000',{route:'down',err:1}],['s1','sChange','',{route:'down',dash:1}],
+ ['u1','u2','Ask for the refund (no PIN)'],['u1','uTrips','',{route:'down',dash:1}],
+ ['n1','n2','Slide to stop'],['n2','n3','PIN ok'],['n1','nKeep','',{route:'down',dash:1}],
+ ['aHow','a1','Sheet rises'],['a1','a2','Ask a question'],['a2','aq',''],['aq','a3','Food tonight?'],['aq','a4','This weekend?',{route:'top',dy:-40}],['aq','a5','Phone on EMI?',{route:'top',dy:-72}],
+ ['a4','aPot','Set aside',{route:'down',dash:1}],['a5','aPlan','',{route:'down',dash:1}],
+ ['y1','y2','Tap a face'],['y2','yPin','Pay ₹640'],
+ ['hub','lWhy','Nothing opened'],['lWhy','l1','Needs her'],['l1','lq',''],['lq','l2','Get ₹214 back'],['l2','l3','Uber replies'],['l3','l4','Refund lands'],['l1','lRides','',{route:'down',dash:1}],
+ ['l5','l6','Bank confirms'],['l6','l7','Last one confirms'],
+ ['l8','lh',''],['lh','l9','Ambient sheet'],
+ ['h2','c1','Chat chip'],['c1','t1','Settings in the nav'],
+];
+// ---------- render ----------
+const world=document.getElementById('world'),svg=document.getElementById('edges');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let html='';
+ROWT.forEach(r=>{const f=FLOWS[r.f];html+=`<div class="rowt" style="left:${r.x}px;top:${r.y}px" id="t-${f.k}">${esc(f.name)}<span class="tag ${f.re?'re':''}">${esc(f.tag)}</span><small>${esc(f.desc)}</small></div>`;});
+[PA,PB].forEach(P=>{html+=`<div class="panel" style="left:${P.x}px;top:${P.y}px;width:${P.w}px;height:${P.h}px"><div class="ph">${esc(P.title)} <span>${P.items.length} screens</span></div></div>`;});
+const hasX=id=>(NOTES[id]||[]).some(n=>n[0]==='x');
+for(const [id,n] of Object.entries(N)){
+  if(n.kind==='scr'){const s=SCR[id];html+=`<div class="scr ${n.mini?'mini':''}" style="left:${n.x}px;top:${n.y}px"><div class="t">${esc(s[1])}</div><div class="s">${esc(s[2])}</div><div class="phone" data-k="${id}" role="button" tabindex="0" aria-label="Open ${esc(s[1])}"><img src="assets/img/punch/map/${s[0]}.jpg" alt="" loading="lazy" decoding="async"></div>${hasX(id)?'<i class="flag" title="Has a mismatch"></i>':''}</div>`;}
+  else if(n.kind==='hex'){html+=`<div class="hex" style="left:${n.x}px;top:${n.y}px"><svg viewBox="0 0 150 72"><polygon points="22,1 128,1 149,36 128,71 22,71 1,36"/></svg><span>${esc(n.text)}</span></div>`;}
+  else{html+=`<div class="note ${n.small?'small':''} ${n.err?'err':''}" style="left:${n.x}px;top:${n.y}px"><b>${esc(n.title)}</b><div>${n.lines.map(esc).join('<br>')}</div></div>`;}
+}
+world.insertAdjacentHTML('beforeend',html);
+// geometry helpers
+function box(id){const n=N[id];if(n.kind==='scr'){const ph=n.mini?MH:H,pw=n.mini?MW:W;return{l:n.x,r:n.x+pw,t:n.y+TOP+12,b:n.y+TOP+12+ph,cx:n.x+pw/2,cy:n.y+TOP+12+ph/2,top:n.y};}
+ if(n.kind==='note'){const h=n.small?70:120;return{l:n.x,r:n.x+n.w,t:n.y,b:n.y+h,cx:n.x+n.w/2,cy:n.y+h/2,top:n.y};}
+ return{l:n.x,r:n.x+n.w,t:n.y,b:n.y+n.h,cx:n.x+n.w/2,cy:n.y+n.h/2,top:n.y};}
+let paths='',labs='';
+const TRUNK=XA-120,TRUNKB=XB-120,BUSY=ROWS0-190;
+for(const [a,b,label,o={}] of E){
+  const A=box(a),B=box(b);let pts,lp;
+  if(o.route==='down'){const P=[PA,PB].find(q=>q.items.includes(b));const my=P?P.y-30:B.top-28;pts=[[A.cx,A.b],[A.cx,my],[B.cx,my],[B.cx,B.top-4]];lp=[B.cx,my];if(Math.abs(A.cx-B.cx)<4){pts=[[A.cx,A.b],[B.cx,B.top-4]];lp=[A.cx,(A.b+B.top)/2];}}
+  else if(o.route==='top'){const y=Math.min(A.top,B.top)+(o.dy||-40);pts=[[A.cx,A.top-4>A.t?A.t:A.t],[A.cx,y],[B.cx,y],[B.cx,B.t-2]];if(N[a].kind==='scr')pts[0]=[A.cx,A.top-6];if(N[b].kind==='scr')pts[3]=[B.cx,B.top-6];lp=[(A.cx+B.cx)/2,y];}
+  else if(o.route==='bus'){const y=PA.y+PA.h+150;pts=[[A.cx,A.b],[A.cx,y],[B.cx,y],[B.cx,B.t]];lp=null;}
+  else if(a==='hub'&&B.l>XB-50){pts=[[A.r,A.cy],[TRUNK,A.cy],[TRUNK,BUSY],[TRUNKB,BUSY],[TRUNKB,B.cy],[B.l-2,B.cy]];lp=[(TRUNKB+B.l)/2+10,B.cy];}
+  else if(a==='hub'){pts=[[A.r,A.cy],[TRUNK,A.cy],[TRUNK,B.cy],[B.l-2,B.cy]];lp=[(TRUNK+B.l)/2+10,B.cy];}
+  else if(Math.abs(A.cy-B.cy)<2){pts=[[A.r,A.cy],[B.l-2,B.cy]];lp=[(A.r+B.l)/2,A.cy];}
+  else{const mx=(A.r+B.l)/2;pts=[[A.r,A.cy],[mx,A.cy],[mx,B.cy],[B.l-2,B.cy]];lp=[mx,(A.cy+B.cy)/2];}
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+  paths+=`<path class="e ${o.err?'err':''} ${o.dash?'dash':''}" d="${d}" marker-end="url(#${o.err?'ae':'a'})"/>`;
+  if(label&&lp)labs+=`<div class="lab ${o.err?'err':''}" style="left:${lp[0]}px;top:${lp[1]}px">${esc(label)}</div>`;
+}
+svg.innerHTML=`<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--line)" stroke-width="1.4"/></marker><marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--err)" stroke-width="1.4"/></marker></defs>`+paths;
+world.insertAdjacentHTML('beforeend',labs);
+// bounds
+let BX=[1e9,1e9,-1e9,-1e9];
+for(const n of Object.values(N)){BX[0]=Math.min(BX[0],n.x);BX[1]=Math.min(BX[1],n.y-130);BX[2]=Math.max(BX[2],n.x+(n.w||W));BX[3]=Math.max(BX[3],n.y+(n.h||500));}
+[PA,PB].forEach(P=>{BX[2]=Math.max(BX[2],P.x+P.w);BX[3]=Math.max(BX[3],P.y+P.h);});
+BX[2]+=60;BX[3]+=60;
+svg.setAttribute('width',BX[2]);svg.setAttribute('height',BX[3]);
+// ---------- pan / zoom ----------
+const EMB=document.documentElement.classList.contains('emb'),HEAD=EMB?0:60;
+const vp=document.getElementById('vp');let k=1,tx=0,ty=0;
+function apply(anim){world.style.transition=anim===2?'transform 1.8s cubic-bezier(.45,0,.15,1)':anim?'transform .45s cubic-bezier(.2,.7,.2,1)':'none';world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;{let g=14*k;while(g<10)g*=2;while(g>20)g/=2;const vs=document.getElementById('vp').style;vs.transition=world.style.transition.replace('transform','background-position');vs.backgroundSize=g+'px '+g+'px';vs.backgroundPosition=tx+'px '+ty+'px';}document.getElementById('zl').textContent=Math.round(k*100)+'%';drawMini();}
+function fitBox(x0,y0,w,h,anim){const vw=innerWidth,vh=innerHeight-HEAD;k=Math.min(vw/w,vh/h,1.6)*0.94;tx=(vw-w*k)/2-x0*k;ty=HEAD+(vh-h*k)/2-y0*k;apply(anim);}
+function fitAll(anim){fitBox(BX[0],BX[1],BX[2]-BX[0],BX[3]-BX[1],anim);}
+function zoomAt(f,cx,cy){const nk=Math.min(3,Math.max(.06,k*f));tx=cx-(cx-tx)*(nk/k);ty=cy-(cy-ty)*(nk/k);k=nk;apply();}
+vp.addEventListener('wheel',e=>{if(EMB&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();if(e.ctrlKey||e.metaKey){zoomAt(Math.exp(-e.deltaY*0.01),e.clientX,e.clientY);}else{tx-=e.deltaX;ty-=e.deltaY;apply();}},{passive:false});
+let drag=null,moved=false;
+const pts=new Map();let pinch=null;
+vp.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.setPointerCapture(e.pointerId);
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};drag=null;moved=true;}
+  else if(pts.size===1){drag={x:e.clientX,y:e.clientY,tx,ty};moved=false;}});
+vp.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    tx+=mx-pinch.mx;ty+=my-pinch.my;zoomAt(d/pinch.d,mx,my);pinch={d,mx,my};return;}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;vp.classList.add('drag');}tx=drag.tx+dx;ty=drag.ty+dy;apply();});
+const endPt=e=>{const had=pts.has(e.pointerId);pts.delete(e.pointerId);vp.classList.remove('drag');
+  if(pinch){if(pts.size<2)pinch=null;if(pts.size===1){const [a]=[...pts.values()];drag={x:a.x,y:a.y,tx,ty};}else drag=null;return;}
+  const was=drag;drag=null;if(had&&was&&!moved&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const p=el&&el.closest('.phone');if(p)openFocus(p.dataset.k);}};
+vp.addEventListener('pointerup',endPt);vp.addEventListener('pointercancel',endPt);
+let gs=1;vp.addEventListener('gesturestart',e=>{e.preventDefault();gs=1;});
+vp.addEventListener('gesturechange',e=>{e.preventDefault();zoomAt(e.scale/gs,e.clientX,e.clientY);gs=e.scale;});
+vp.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k)openFocus(e.target.dataset.k);});
+document.getElementById('zi').onclick=()=>zoomAt(1.25,innerWidth/2,innerHeight/2);
+document.getElementById('zo').onclick=()=>zoomAt(0.8,innerWidth/2,innerHeight/2);
+document.getElementById('fit').onclick=()=>fitAll(true);
+// minimap
+const mc=document.getElementById('mc'),mx=mc.getContext('2d');
+function drawMini(){const r=devicePixelRatio||1,cw=160,ch=96;mc.width=cw*r;mc.height=ch*r;mx.setTransform(r,0,0,r,0,0);mx.clearRect(0,0,cw,ch);
+ const s=Math.min((cw-16)/(BX[2]-BX[0]),(ch-16)/(BX[3]-BX[1])),ox=(cw-(BX[2]-BX[0])*s)/2,oy=(ch-(BX[3]-BX[1])*s)/2;
+ const dark=document.documentElement.classList.contains('dark');
+ mx.fillStyle=dark?'#2a2a2a':'#f0f0f0';[PA,PB].forEach(P=>mx.fillRect(ox+(P.x-BX[0])*s,oy+(P.y-BX[1])*s,P.w*s,P.h*s));
+ mx.fillStyle=dark?'#555':'#c9c9c9';
+ for(const n of Object.values(N)){if(n.kind!=='scr')continue;const b=box(Object.keys(N).find(q=>N[q]===n));mx.fillRect(ox+(b.l-BX[0])*s,oy+(b.t-BX[1])*s,Math.max(1.5,(b.r-b.l)*s),Math.max(2,(b.b-b.t)*s));}
+ const vx=(-tx/k-BX[0])*s+ox,vy=((HEAD-ty)/k-BX[1])*s+oy,vw=innerWidth/k*s,vh=(innerHeight-HEAD)/k*s;
+ mx.strokeStyle=dark?'#ddd':'#222';mx.lineWidth=1.2;mx.beginPath();mx.roundRect(Math.max(1,vx),Math.max(1,vy),Math.min(vw,cw-2),Math.min(vh,ch-2),3);mx.stroke();
+ drawMini.s={s,ox,oy};}
+mc.addEventListener('click',e=>{const {s,ox,oy}=drawMini.s,r=mc.getBoundingClientRect();const wx=(e.clientX-r.left-ox)/s+BX[0],wy=(e.clientY-r.top-oy)/s+BX[1];tx=innerWidth/2-wx*k;ty=innerHeight/2-wy*k;apply(true);});
+// jump
+const jump=document.getElementById('jump');
+jump.innerHTML='<option value="">All flows</option>'+FLOWS.map(f=>`<option value="${f.k}">${esc(f.name)}</option>`).join('');
+function fitFlow(key){const f=FLOWS.find(q=>q.k===key);if(!f){fitAll(true);return;}const ids=f.items.map(i=>i.replace('-',''));const extra={onb:['start'],amb:['aHow'],pay:['pNot','pErr'],sip:['sChange'],uber:['uTrips'],net:['nKeep'],pay2:['yPin'],lockU:['lWhy','lRides']}[key]||[];let b=[1e9,1e9,-1e9,-1e9];[...ids,...extra].forEach(id=>{const q=box(id);b=[Math.min(b[0],q.l),Math.min(b[1],q.top),Math.max(b[2],q.r),Math.max(b[3],q.b)];});const t=document.getElementById('t-'+key);if(t){b[1]=Math.min(b[1],parseFloat(t.style.top));}fitBox(b[0]-40,b[1]-30,b[2]-b[0]+80,b[3]-b[1]+80,true);}
+jump.onchange=()=>{fitFlow(jump.value);history.replaceState(null,'',jump.value?'#flow='+jump.value:'#');};
+// theme
+document.getElementById('dark').onclick=()=>{document.documentElement.classList.add('dark');dark.classList.add('on');light.classList.remove('on');drawMini();};
+document.getElementById('light').onclick=()=>{document.documentElement.classList.remove('dark');light.classList.add('on');dark.classList.remove('on');drawMini();};
+// ---------- focus view ----------
+const ORDER=[];FLOWS.forEach(f=>f.items.forEach(i=>{const id=i.replace('-','');if(!ORDER.some(o=>o.id===id))ORDER.push({id,sub:i[0]==='-',f});}));
+const outline=document.getElementById('outline');
+outline.innerHTML=FLOWS.map(f=>`<div class="g">${esc(f.name)}</div>`+f.items.map(i=>{const id=i.replace('-','');const own=ORDER.find(o=>o.id===id).f===f;return own?`<a data-k="${id}" class="${i[0]==='-'?'sub':''}">${esc(SCR[id][1])}</a>`:'';}).join('')).join('');
+outline.addEventListener('click',e=>{const a=e.target.closest('a');if(a)show(a.dataset.k);});
+const focus=document.getElementById('focus');let cur=null;
+// resolve edges through hexes and notes into readable "where it goes"
+const nameOf=id=>SCR[id]?SCR[id][1]:(N[id].text||N[id].title);
+function outs(id){const r=[];for(const [a,b,l,o={}] of E){if(a!==id)continue;if(N[b].kind==='hex'){for(const [a2,b2,l2,o2={}] of E)if(a2===b)r.push({to:b2,label:[l,N[b].text+' '+l2].filter(Boolean).join(' → '),err:o2.err});}else r.push({to:b,label:l,err:o.err});}return r;}
+function ins(id){const r=[];for(const [a,b,l,o={}] of E){if(b!==id)continue;if(N[a].kind==='hex'){for(const [a2,b2,l2] of E)if(b2===a)r.push({to:a2,label:`${l2?l2+' → ':''}${N[a].text} ${l}`,err:o.err});}else if(a!=='hub')r.push({to:a,label:l,err:o.err});else r.push({to:'h1',label:'From home: '+l});}return r;}
+function goRow(x){const isScr=!!SCR[x.to];return `<div class="go ${x.err?'err':''}" ${isScr?`data-k="${x.to}"`:''}><b style="font-weight:500">${esc(nameOf(x.to))}</b><span>${esc(x.label||'')}</span></div>`;}
+function show(id){cur=id;const s=SCR[id],o=ORDER.find(q=>q.id===id),i=ORDER.indexOf(o);
+ const th=document.querySelector(`.phone[data-k="${id}"] img`);document.getElementById('bigimg').src=th?th.src:'assets/img/punch/map/'+s[0]+'.jpg';document.getElementById('bigimg').alt=s[1];
+ outline.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.dataset.k===id));
+ const c=outline.querySelector('a.cur');if(c)outline.scrollTo({top:outline.scrollTop+c.getBoundingClientRect().top-outline.getBoundingClientRect().top-outline.clientHeight/2,behavior:'smooth'});
+ document.getElementById('prev').disabled=i<=0;document.getElementById('next').disabled=i>=ORDER.length-1;
+ const notes=NOTES[id]||[];const lens={ok:'Checked',x:'Mismatch',u:'Unverified'};
+ const O=outs(id),I=ins(id);
+ document.getElementById('side').innerHTML=`<div class="fl">${esc(o.f.name)} · ${esc(o.f.tag)}</div><h2>${esc(s[1])}</h2><div class="sb">${esc(s[2])}</div>`+
+  (I.length?`<h3>How you get here</h3>${I.map(goRow).join('')}`:'')+
+  (O.length?`<h3>Where it goes</h3>${O.map(goRow).join('')}`:'')+
+  (notes.length?`<h3>Review</h3><ul>${notes.map(n=>`<li><i class="${n[0]}">${lens[n[0]]}</i><span>${esc(n[1])}</span></li>`).join('')}</ul>`:'')+
+  `<h3>Captured</h3><div class="sb">iPhone 18 Pro simulator · light · en-IN · demo data (Riya) · 18 Dec</div>`;
+ history.replaceState(null,'','#s='+id);}
+document.getElementById('side').addEventListener('click',e=>{const g=e.target.closest('.go[data-k]');if(g)show(g.dataset.k);});
+function openFocus(id){focus.classList.add('on');show(id);}
+function closeFocus(){focus.classList.remove('on');history.replaceState(null,'','#');const n=N[cur];if(n){const b=box(cur);tx=innerWidth/2-b.cx*k;ty=innerHeight/2-b.cy*k;apply(true);}}
+const step=d=>{const i=ORDER.findIndex(q=>q.id===cur)+d;if(ORDER[i])show(ORDER[i].id);};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+document.getElementById('close').onclick=closeFocus;
+focus.addEventListener('click',e=>{if(e.target===focus||e.target.id==='stage')closeFocus();});
+addEventListener('keydown',e=>{if(focus.classList.contains('on')){if(e.key==='Escape')closeFocus();if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();step(-1);}}else if(e.key==='0')fitAll(true);});
+// ---------- start ----------
+fitAll();
+const h=location.hash;
+if(h.startsWith('#s=')&&SCR[h.slice(3)])openFocus(h.slice(3));
+else if(h.startsWith('#flow=')){jump.value=h.slice(6);setTimeout(()=>fitFlow(h.slice(6)),50);}
+else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  // Intro (Ishaan): show the whole map for a beat, then glide in to the top left, where the app starts.
+  let touched=false;const stop=()=>{touched=true;};
+  ['wheel','pointerdown','keydown','gesturestart'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
+  const glide=()=>{if(touched)return;const f=FLOWS.find(q=>q.k==='onb');if(!f)return;
+    const ids=['start',...f.items.slice(0,4).map(i=>i.replace('-',''))];let b=[1e9,1e9,-1e9,-1e9];
+    ids.forEach(id=>{const q=N[id]?box(id):null;if(!q)return;b=[Math.min(b[0],q.l),Math.min(b[1],q.top),Math.max(b[2],q.r),Math.max(b[3],q.b)];});
+    const t=document.getElementById('t-onb');if(t)b[1]=Math.min(b[1],parseFloat(t.style.top));
+    fitBox(b[0]-170,b[1]-50,b[2]-b[0]+230,b[3]-b[1]+110,2);};
+  // In the case study the glide waits until the frame is on screen.
+  if(EMB){const io=new IntersectionObserver(q=>{if(q.some(x=>x.isIntersecting)){io.disconnect();setTimeout(glide,900);}},{threshold:.35});io.observe(vp);}
+  else setTimeout(glide,900);
+}
+addEventListener('resize',()=>drawMini());
+</script>
+</body>
+</html>

@@ -73,6 +73,12 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/punch-app/:path*",
+      "destination": "/punch-app"
+    }
+  ],
   "redirects": [
     {
       "source": "/work/:slug.html",
