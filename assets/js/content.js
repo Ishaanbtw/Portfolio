@@ -2993,6 +2993,120 @@ window.SITE = {
         thumb: 'assets/media/x1/x1-vault-thumb.mp4?v=2',
         thumbPoster: 'assets/media/x1/x1-vault-thumb.webp?v=2',
         preview: 'bloom' },
+      /* ---------------------------------------------------------------- Punch
+         A five day exploration: an AI money agent for India that plans ahead
+         and asks first. Last in the right column.
+
+         THE THUMBNAIL is a 20.7s, 60fps seamless loop drawn from the app's
+         own screens and the Rive character: PUNCH on green, Punch knocks the
+         letters off, the bento plays the flows, and it gathers back into
+         PUNCH. First frame and last frame are the same picture.
+
+         THE STUDY is a portfolio page on the outside (film, overview, rail) and
+         the original Punch site on the inside: punch-study.js, punch.css and
+         punch-journey.html. The live app is the Expo web build in /punch-app. */
+      { title: 'Punch', meta: 'Agentic personal finance app, 2026',
+        href: '#punch',
+        col: 'b', ratio: 1.7778,
+        thumb: 'assets/media/punch/punch-loop-thumb.mp4',
+        thumbPoster: 'assets/media/punch/punch-loop-thumb.webp',
+        preview: 'words', line: 'Asks first',
+        brief: {
+          tagline: 'An AI money agent that plans ahead, and always asks first.',
+          summary: 'A five day exploration of agentic personal finance for India. '
+            + 'Punch watches the accounts you link, spots what is about to go '
+            + 'wrong, drafts the fix and waits for your yes.',
+          facts: [
+            { k: 'Role', v: 'Research, design, motion and build' },
+            { k: 'Timeline', v: '5 days · December 2026' },
+            { k: 'Type', v: 'Exploration' },
+            { k: 'Platform', v: 'iOS · Built in Expo' },
+          ],
+          does: [
+            'Research and synthesis',
+            'Agent behaviour and trust model',
+            'Interaction and visual design',
+            'Character and motion in Rive',
+            'Working app in Expo',
+          ],
+          cta: 'View the complete case study',
+          anchor: false,
+          spread: [
+            { at: 'a', src: 'assets/img/punch/screens/h1-home.webp', w: 414, h: 900, alt: 'Home, opening on what Punch noticed overnight.' },
+            { at: 'a', src: 'assets/img/punch/screens/p1-learned.webp', w: 414, h: 900, alt: 'What Punch learned about payday, before it suggests a plan.' },
+            { at: 'a', src: 'assets/img/punch/screens/p4-approve.webp', w: 414, h: 900, alt: 'Today\u2019s payday plan, waiting for a slide to approve.' },
+            { at: 'a', src: 'assets/img/punch/screens/s1-review.webp', w: 414, h: 900, alt: 'A SIP that is about to bounce, with a top-up drafted.' },
+            { at: 'a', src: 'assets/img/punch/screens/a3-food.webp', w: 414, h: 900, alt: 'Ask Punch, answering a food budget question.' },
+            { at: 'a', src: 'assets/img/punch/screens/l3-uber-replied.webp', w: 414, h: 900, alt: 'A refund followed live on the Lock Screen.' },
+          ],
+        },
+        study: {
+          slug: 'punch',
+          end: {
+            h: 'Glad you made it here.',
+            meta: 'That\u2019s Punch: five days from a question about trust to a working app. Research figures are real and publicly sourced. Account details in the app are sample data.',
+          },
+          company: 'Exploration',
+          category: 'Agentic personal finance',
+          year: '2026',
+          place: '5 days',
+          role: 'Design and build',
+          lede: 'An AI money agent for India that plans ahead, and always asks first.',
+          eyebrow: 'Exploration \u00b7 Product Design',
+          title: 'Punch',
+          hero: {
+            kind: 'film',
+            tone: 'light',
+            film: 'assets/media/punch/punch-loop.mp4',
+            poster: 'assets/media/punch/punch-loop.webp',
+            phoneFilm: 'assets/media/punch/punch-loop-phone.mp4',
+            phonePoster: 'assets/media/punch/punch-loop-phone.webp',
+            ground: '#f0f0f0',
+            caption: {
+              name: 'Punch',
+              facts: ['Agentic personal finance', '5 day exploration', '2026'],
+              line: 'It plans ahead, shows its work, and waits for your yes.',
+            },
+            prog: false,
+          },
+          reading: false,
+          dock: false,
+          back: { label: 'BACK', href: 'index.html' },
+          sections: [
+            { id: 'overview', nav: 'Overview', eyebrow: 'Overview', tone: 'dark',
+              heading: 'A money agent that asks first',
+              body: [
+                'AI can already explain your money. Few people trust it to move that money. Punch is my answer to the space in between: an agent for India that <b>watches, plans ahead, shows its work, and only acts after your yes</b>.',
+                'It took five days to get from a blank page to a working app: the research, the behaviour, the character, the interface and the build.',
+              ],
+              blocks: [
+                { type: 'facts', items: [
+                  { label: 'Type', values: ['Exploration'] },
+                  { label: 'Timeline', values: ['5 days', 'Dec 2026'] },
+                  { label: 'Role', values: ['Research', 'Design', 'Motion', 'Build'] },
+                  { label: 'Surfaces', values: ['iOS app', 'Lock Screen', 'Widgets'] },
+                  { label: 'Data', values: ['Sample accounts'] },
+                ] },
+                { type: 'ticker', path: 'assets/img/punch/screens/', card: 190, speed: 60,
+                  caption: 'Screens from the working app.',
+                  rows: [[
+                    'h1-home.webp', 'p1-learned.webp', 'p2-setup.webp', 'p4-approve.webp', 'p6-done.webp',
+                    's1-review.webp', 's3-done.webp', 'u1-review.webp', 'n1-review.webp', 'a2-think.webp',
+                    'a3-food.webp', 'a5-emi.webp', 'o5b-choose-added.webp', 'o6-linked.webp', 'l3-uber-replied.webp',
+                    'l8-widgets.webp',
+                  ]] },
+              ] },
+
+            /* From here down is the original Punch site, in its own look. Each
+               part's markup is in punch-study.js; its styles in punch.css. They are
+               shown one at a time, see punch-pages.js. */
+            { id: 'the-app', nav: 'The app', blocks: [ { type: 'raw', key: 'punch-app' }, { type: 'raw', key: 'punch-try' } ] },
+            { id: 'summary', nav: 'Summary', blocks: [ { type: 'raw', key: 'punch-summary' }, { type: 'raw', key: 'punch-tools' } ] },
+            { id: 'research', nav: 'Research', blocks: [ { type: 'raw', key: 'punch-research' } ] },
+            { id: 'journey', nav: 'Journey map', blocks: [ { type: 'raw', key: 'punch-journey' } ] },
+            { id: 'figma', nav: 'Figma', blocks: [ { type: 'raw', key: 'punch-figma' } ] },
+          ],
+        } },
       /* ------------------------------------------------------------- X0 Cards
          THE SECOND CHAPTER OF X0, not a new project. The X0 study ends on
          "I also designed the X0 hardware cards, the packaging and everything

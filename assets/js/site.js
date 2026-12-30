@@ -26223,6 +26223,8 @@
   }
   function cur() { const ls = links(); const i = ls.findIndex((a) => a.classList.contains('is-active')); return i < 0 ? 0 : i; }
   function past() {
+    /* Punch shows one page at a time, and only its first has the film (punch-pages.js) */
+    if (document.documentElement.classList.contains('pp-in')) return true;
     const hero = $('.fhero') || $('.phero') || $('.film .scn');
     const h = hero ? hero.getBoundingClientRect().height : innerHeight;
     return scrollY > Math.min(h, innerHeight) * 0.6;
@@ -26251,7 +26253,7 @@
     /* THE END: once the closing block (a spacer on phones) comes into view,
        the pill turns into its large line: Next, Previous or the index */
     const ow = $('.onward'), bg = $('.onward__big');
-    const end = !!(ow && bg && ow.getBoundingClientRect().top < innerHeight - 8);
+    const end = !!(ow && bg && ow.getClientRects().length && ow.getBoundingClientRect().top < innerHeight - 8);
     if (bg) {
       const g = $('.pnav__go', bar), k = $('.onward__k', bg).textContent, t = bg.dataset.title;
       if (g.getAttribute('href') !== bg.getAttribute('href')) {
