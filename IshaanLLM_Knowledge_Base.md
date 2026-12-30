@@ -517,6 +517,47 @@ ask: What was the hardest part?
 
 ---
 
+## Punch
+
+where: work, project:punch
+tags: punch, agentic, ai agent, personal finance, fintech, upi, india, exploration, case study
+ask: Tell me about Punch
+see: Cypherock X0, Skills & Expertise
+
+Punch is an agentic personal finance app for India, a five day exploration by Ishaan from December 2026. It is an AI money agent that plans ahead and always asks first. It covers research, agent behaviour, interface, character, motion and a working app.
+
+### Problem
+
+ask: What problem did this solve?
+
+AI already explains money, but few people trust it to move money. In India, about 2 crore AutoPays fail every month (NPCI), and only about 20% of people trust AI with payments (FIS, 2026). The question was how an agent earns a yes.
+
+### My role
+
+ask: What was your role?
+
+Ishaan did the research, design, motion and build.
+
+### Important design decisions
+
+ask: What were the key design decisions?
+
+- Every flow has three beats: what Punch saw, a plan you can edit, then your yes.
+- Trust is a ladder: watch, suggest, act with approval, then act alone up to a limit. The first three are built.
+- One loud thing per screen, real and dense data, and a character instead of a chatbot.
+
+### Tools
+
+ask: What tools did you use for Punch?
+
+Claude, Google Scholar, Mobbin, Pinterest, Cosmos, Awwwards, Figma, Higgsfield, Rive, Remotion, an AI voice, Expo (React Native), Xcode and GitHub.
+
+### Results
+
+It is an exploration, so there are no launch metrics, and it has not been tested with users yet. All account data in the app is sample data, and the bank, UPI and SMS steps are simulated. Next would be testing the payday plan with 5 to 8 salaried people.
+
+---
+
 ## Other projects
 
 where: work
