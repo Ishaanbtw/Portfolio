@@ -29945,8 +29945,8 @@ body[data-project="punch"] .ps-k { font: 500 .9rem/1.2 'Satoshi', 'Geist', syste
 body[data-project="punch"] .ps-h { margin: 0; font-family: 'Satoshi', 'Geist', ui-sans-serif, system-ui, sans-serif; font-weight: 560; font-size: min(clamp(2rem, 3.6vw, 3.5rem), 7.6svh); line-height: .98; letter-spacing: -.05em; max-width: 11ch; text-wrap: balance; }
 body[data-project="punch"] .ps-p { margin: 0; font: 400 clamp(.9rem, 1vw, .97rem)/1.5 'Satoshi', 'Geist', system-ui, sans-serif; max-width: 25rem; opacity: .8; }
 body[data-project="punch"] .ps-w { display: inline-block; }
-body[data-project="punch"] .is-armed :is(.ps-w, .ps-k, .ps-p) { opacity: 0; transform: translateY(.45em); }
-body[data-project="punch"] .is-armed.is-in :is(.ps-w, .ps-k, .ps-p) { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 35ms); }
+body[data-project="punch"] .is-armed :is(.ps-w, .ps-k, .ps-p, .ps-beats li) { opacity: 0; transform: translateY(.45em); }
+body[data-project="punch"] .is-armed.is-in :is(.ps-w, .ps-k, .ps-p, .ps-beats li) { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 35ms); }
 body[data-project="punch"] .is-armed.is-in .ps-k { opacity: .62; }
 body[data-project="punch"] .is-armed.is-in .ps-p { opacity: .8; transition-delay: .2s; }
 
@@ -29964,10 +29964,26 @@ body[data-project="punch"] .ps-ic { position: absolute; display: block; width: 6
 body[data-project="punch"] .ps-ic img { display: block; width: 100%; height: auto; }
 body[data-project="punch"] .is-armed .ps-ic img { animation: peDrift 11s ease-in-out infinite alternate; }
 body[data-project="punch"] .is-armed .ps-ic:nth-of-type(2n) img { animation-name: peDrift2; animation-duration: 14s; }
-body[data-project="punch"] .ps:not(.is-on) * { animation-play-state: paused !important; }
+body[data-project="punch"] .ps:not(.is-on) * { animation-play-state: paused !important; } body[data-project="punch"] .ps:not(.is-on) *::after { animation-play-state: paused !important; }
 @keyframes psBreathe { from { transform: scale(1.006, .99); } to { transform: scale(.994, 1.014); } }
 
-/* summary: a warm morning, and a question */
+/* summary: a warm morning, and the whole project in three lines */
+body[data-project="punch"] .ps--summary .ps-h { max-width: none; }
+/* the light changes with the story: a grey morning, a warm one, and Punch's green */
+body[data-project="punch"] .ps-tint { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; } body[data-project="punch"] .ps-tint0 { background: linear-gradient(180deg, #f6f7f3 0, #e3e8e3 45%, #bccac6 100%); } body[data-project="punch"] .ps-tint2 { background: linear-gradient(180deg, #fbfde6 0, #eef8a8 40%, #c3ea6a 78%, #8fdc55 100%); }
+body[data-project="punch"] [data-beat="0"] .ps-tint0, body[data-project="punch"] [data-beat="2"] .ps-tint2 { opacity: 1; }
+body[data-project="punch"] .ps-hat { transform-origin: 53% 33%; opacity: 0; transform: translateY(-9%) scale(.3); transition: transform .55s cubic-bezier(.2, 1.6, .4, 1), opacity .2s; } body[data-project="punch"] [data-beat="2"] .ps-hat { opacity: 1; transform: none; }
+body[data-project="punch"] .ps-beats { list-style: none; margin: .4rem 0 0; padding: 0; width: min(27rem, 36vw); }
+body[data-project="punch"] .is-armed.is-in .ps-beats li { transition-delay: calc(.12s + var(--i) * 60ms); }
+body[data-project="punch"] .ps-beats button { position: relative; display: grid; gap: .3rem; width: 100%; padding: .95rem 0 1.1rem; border: 0; background: none; color: inherit; font: 400 .85rem/1.2 'Satoshi', 'Geist', system-ui, sans-serif; text-align: left; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+body[data-project="punch"] .ps-beats span { opacity: .62; } body[data-project="punch"] .ps-beats b { font-weight: 500; font-size: 1.28rem; line-height: 1.24; letter-spacing: -.02em; text-wrap: balance; }
+body[data-project="punch"] .ps-beats :is(span, b) { transition: opacity .3s; } body[data-project="punch"] .ps-beats li:not(.is-now) b { opacity: .62; } body[data-project="punch"] .ps-beats button:hover b { opacity: 1; }
+body[data-project="punch"] .ps-beats i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: rgba(70, 44, 0, .17); overflow: hidden; }
+body[data-project="punch"] .ps-beats i::after { content: ""; position: absolute; inset: 0; background: #2a1c02; transform: scaleX(0); transform-origin: 0 50%; } body[data-project="punch"] .ps-beats .is-past i::after { transform: none; }
+body[data-project="punch"] .is-in .ps-beats .is-now i::after { animation: psBeat 6.5s linear forwards; } body[data-project="punch"] .ps-beats.is-held i::after { animation-play-state: paused !important; }
+@keyframes psBeat { from { transform: scaleX(0); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { body[data-project="punch"] .ps .ps-beats .is-now i::after { animation: none; transform: none; } }
+body[data-project="punch"] .ps-beats button:focus-visible { outline: 2px solid #111; outline-offset: 4px; border-radius: .4rem; }
 body[data-project="punch"] .ps--summary { background: linear-gradient(180deg, #fff6d8 0, #ffe9a6 34%, #ffd873 68%, #ffc24d 100%); color: #2a1c02; }
 body[data-project="punch"] .ps-sun { position: absolute; right: -8vw; top: -4vh; width: 78vw; aspect-ratio: 1; background: radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 244, .95), rgba(255, 250, 214, .5) 45%, rgba(255, 250, 214, 0)); }
 body[data-project="punch"] .ps--summary .ps-ic1 { left: 47%; top: 20%; } body[data-project="punch"] .ps--summary .ps-ic2 { left: 62%; top: 15%; }
@@ -30105,6 +30121,7 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
 
 /* phones */
 @media (max-width: 46rem) {
+  body[data-project="punch"] .ps-beats { width: auto; margin-top: 0; } body[data-project="punch"] .ps-beats button { padding: .6rem 0 .7rem; gap: .15rem; font-size: .8rem; } body[data-project="punch"] .ps-beats b { font-size: .98rem; }
   body[data-project="punch"] .ps-sheet { border-radius: 2rem; padding-top: 4rem; padding-bottom: 5.5rem; }
   body[data-project="punch"] .ps { --pw: min(100vw, 52svh); }
   body[data-project="punch"] .ps-words { top: 4.5rem; gap: .9rem; }
@@ -30112,7 +30129,7 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
   body[data-project="punch"] .ps-p { font-size: .92rem; max-width: 20rem; }
   body[data-project="punch"] .ps-ic { width: 13vw; }
   body[data-project="punch"] .ps--summary .ps-punch { right: calc(50% - var(--pw) / 2); bottom: calc(var(--pw) * -.06); }
-  body[data-project="punch"] .ps--summary .ps-ic2 { left: 80%; top: 4%; } body[data-project="punch"] .ps--summary .ps-ic3 { left: 82%; top: 38%; } body[data-project="punch"] .ps--summary :is(.ps-ic1, .ps-ic4, .ps-ic5) { display: none; }
+  body[data-project="punch"] .ps--summary .ps-ic2 { left: 80%; top: 4%; } body[data-project="punch"] .ps--summary :is(.ps-ic1, .ps-ic3, .ps-ic4, .ps-ic5) { display: none; }
 
 
 
@@ -30136,7 +30153,7 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
 }
 /* a tablet held upright: words above, Punch below, like a phone */
 @media (min-width: 46.01rem) and (max-aspect-ratio: 1/1) {
-  body[data-project="punch"] .ps { --pw: 72vw; } body[data-project="punch"] .ps .ps-words { top: 12svh; } body[data-project="punch"] .ps .ps-h { font-size: 6vw; } body[data-project="punch"] .ps--summary .ps-punch { right: 14vw; }
+  body[data-project="punch"] .ps { --pw: 72vw; } body[data-project="punch"] .ps-beats { width: 27rem; } body[data-project="punch"] .ps .ps-words { top: 12svh; } body[data-project="punch"] .ps .ps-h { font-size: 6vw; } body[data-project="punch"] .ps--summary .ps-punch { right: 14vw; }
  body[data-project="punch"] .ps--summary .ps-ic { width: 10vw; } body[data-project="punch"] .ps--summary :is(.ps-ic1, .ps-ic4) { display: none; }
  body[data-project="punch"] .ps--journey .ps-words { top: 11svh; }
   body[data-project="punch"] .ps--figma { --pw: 60vw; } body[data-project="punch"] .ps-sel { right: 20vw; top: auto; bottom: 11svh; translate: none; }
@@ -30165,3 +30182,14 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
   body[data-project="punch"] .ps.ps--research { --pw: min(66vw, 34svh); --pb: 16svh; } body[data-project="punch"] .ps.ps--research .ps-words { top: 3.4rem; } body[data-project="punch"] .ps--research .ps-ic { display: none; } body[data-project="punch"] .ps-bits { font-size: .78rem; } body[data-project="punch"] .ps-bits u { padding: .55rem .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { body[data-project="punch"] .ps * { animation: none !important; transition: none !important; } body[data-project="punch"] .ps :is(.ps-art, .ps-words) { transform: none; opacity: 1; } }
+
+/* low screens: the three parts side by side, and only the one Punch is on spelled out */
+@media (max-width: 46rem) and (max-height: 760px), (max-height: 520px) {
+  body[data-project="punch"] .ps-beats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 .6rem; padding-bottom: 3.4rem; } body[data-project="punch"] .ps-beats button { position: static; padding: 0; }
+  body[data-project="punch"] .ps-beats i { position: relative; margin-top: .3rem; } body[data-project="punch"] .ps-beats b { position: absolute; left: 0; right: 0; top: 2.3rem; } body[data-project="punch"] .ps-beats li:not(.is-now) b { opacity: 0; }
+}
+@media (max-width: 46rem) { body[data-project="punch"] .ps.ps--summary .ps-h { font-size: min(8.3vw, 5.4svh); white-space: nowrap; } }
+@media (max-height: 520px) { body[data-project="punch"] .ps--summary .ps-ic3 { display: none; } }
+/* never change the question under someone's pointer */
+@media (hover: hover) { body[data-project="punch"] .ps--summary:has(.ps-ask:hover) .ps-beats i::after { animation-play-state: paused !important; } }
+body[data-project="punch"] .ps--summary:has(:focus-visible) .ps-beats i::after { animation-play-state: paused !important; }

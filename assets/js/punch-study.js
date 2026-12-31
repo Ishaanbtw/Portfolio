@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=14';
+const CSS = 'assets/css/punch.css?v=15';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>

@@ -21,7 +21,7 @@
   function words(t) { return t.split(' ').map(function (w, i) { return '<span class="ps-w" style="--i:' + i + '">' + w + '</span>'; }).join(' '); }
   function scene(id, o) {
     return '<div class="ps ps--' + id + '" data-scene="' + id + '">' + (o.back || '') + '<div class="ps-art"' + (o.live ? '' : ' aria-hidden="true"') + '>' + o.art + '</div>' +
-      '<div class="ps-words"><span class="ps-k">' + o.k + '</span><h2 class="ps-h">' + words(o.h) + '</h2><p class="ps-p">' + o.p + '</p></div></div>';
+      '<div class="ps-words"><span class="ps-k">' + o.k + '</span><h2 class="ps-h">' + words(o.h) + '</h2>' + (o.p ? '<p class="ps-p">' + o.p + '</p>' : '') + (o.more || '') + '</div></div>';
   }
   function part(k) { return '<punch-part data-part="' + k + '"></punch-part>'; }
   function sheet(html) { return '<div class="ps-sheet">' + html + '</div>'; }
@@ -29,10 +29,14 @@
   var H = window.STUDY_HTML = window.STUDY_HTML || {};
   H['punch-ch-app'] = sheet(part('app') + part('try'));
   H['punch-ch-summary'] = scene('summary', {
-    k: 'Summary', h: 'The hard part is trust, not technology.', live: true,
-    p: 'AI already explains money in India. Nobody plans ahead for you, then acts with your approval.',
+    k: 'Punch', h: 'The 30 second summary.', live: true,
+    /* the whole project in three lines. Punch takes them one at a time */
+    more: '<ol class="ps-beats">' + [['The problem', 'The hard part is trust, not technology.'], ['The idea', 'Punch plans ahead, shows its work and waits for your yes.'], ['The result', 'A working app, made in five days.']].map(function (b, i) {
+      return '<li style="--i:' + i + '"' + (i ? '' : ' class="is-now"') + '><button type="button"' + (i ? '' : ' aria-current="step"') + '><span>' + b[0] + '</span><b>' + b[1] + '</b><i></i></button></li>';
+    }).join('') + '</ol>',
+    back: '<div class="ps-tint ps-tint0"></div><div class="ps-tint ps-tint2"></div>',
     art: '<div class="ps-sun"></div>' + icons(['far-salary', 'far-bills', 'far-streaming', 'far-sip', 'far-food']) +
-      punch('pa', ['alert', 'joy', 'calm'], '<div class="ps-tether"><div class="ps-ask"><p aria-live="polite">Salary is in. Move ₹12,000 to savings?</p><div class="ps-btns"><button type="button" data-say="no">Not now</button><button type="button" data-say="yes">Yes</button></div></div></div>')
+      punch('pa', ['alert', 'joy', 'calm'], '<div class="ps-tether"><div class="ps-ask"><p>AI can explain your money. Would you let it move it?</p><div class="ps-btns"><button type="button" data-say="no">Not yet</button><button type="button" data-say="yes">Maybe</button></div></div></div>')
   }) + sheet(part('summary') + part('tools'));
   H['punch-ch-research'] = scene('research', {
     k: 'Research', h: 'The pieces exist. Nobody has joined them.',
@@ -177,7 +181,7 @@
         if (!s.on || document.hidden) { on = false; return; }
         var dt = clamp((now - last) / 1000, .001, .034), m = hop.getAnimations().length ? new DOMMatrix(getComputedStyle(hop).transform) : FLAT, was = head, mx = +s.el.style.getPropertyValue('--mx') || 0; last = now;
         head = m.f + (m === FLAT ? 0 : (1 - m.d) * .6 * hop.offsetHeight);
-        var ty = head * .5 + Math.sin(now / 900) * 4 - 4, tx = mx * 12 + Math.sin(now / 1400) * 5, ta = mx * 3 + Math.sin(now / 1700) * 1.2;
+        var ty = head * .5 - (s.lift || 0) + Math.sin(now / 900) * 4 - 4, tx = mx * 12 + Math.sin(now / 1400) * 5, ta = mx * 3 + Math.sin(now / 1700) * 1.2;
         for (var k = 0; k < 2; k++) { var h = dt / 2;
           vx += ((tx - x) * 120 - vx * 9) * h; vy += ((ty - y) * 130 - vy * 8) * h; va += ((ta - a) * 110 - va * 7) * h; x += vx * h; y += vy * h; a += va * h; }
         /* never through the head: it gets hit, and flies */
@@ -194,10 +198,16 @@
       ['SIP is ₹449 short on the 5th. Top it up?', 'Topped up. It will go through.', 'Okay. I’ll remind you later.'],
       ['Uber charged ₹214 twice. Get it back?', 'On it. Refund requested.', 'Okay. Leaving it as it is.'],
       ['Netflix goes up to ₹649. Stop it?', 'Stopped before the charge.', 'Okay. It stays.']
+    ];
+    /* what Punch says to each line of the summary */
+    var BEATS = [
+      { face: 'alert', say: function () { return ['AI can explain your money. Would you let it move it?', 'Then I should always ask first.', 'Fair. So I ask first, every time.', 'Not yet', 'Maybe']; } },
+      { face: 'alert', say: function (n) { return ASKS[n % ASKS.length].concat('Not now', 'Yes'); }, pays: true },
+      { face: 'joy', say: function () { return ['I’m a real app now. Want a go?', '', 'Okay. I’m just above, any time.', 'Later', 'Try the app']; }, go: 'try' }
     ], POKES = ['Hey! Still need your yes.', 'That tickles. Yes or no?', 'I don’t move money by myself.'];
     function talk(s) {
-      var box = s.el.querySelector('.ps-ask'), line = box.querySelector('p'), who = s.el.querySelector('.ps-punch'), n = 0, poke = 0, busy = false, back = 0, touched = 0;
-      tether(s);
+      var box = s.el.querySelector('.ps-ask'), line = box.querySelector('p'), who = s.el.querySelector('.ps-punch'), poke = 0, busy = false, back = 0, touched = 0;
+      tether(s); s.el.dataset.beat = 0; s.el.querySelector('.ps-breathe').insertAdjacentHTML('beforeend', P.svg('ps-hat', P.hat('ph')));
       var move = function (el, f, o) { return still.matches ? null : el.animate(f, o); };
       /* new words: the bubble stretches to them */
       function say(text, cls) {
@@ -220,28 +230,42 @@
           c.animate(f, { duration: 900, delay: i * 38, fill: 'both' }).onfinish = function () { c.remove(); };
         })(i);
       }
-      function next() {
-        busy = false; n = (n + 1) % ASKS.length; s.face('alert');
-        var out = move(box, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-1.4rem) scale(1.06)', opacity: 0 }], { duration: 220, easing: 'ease-in' });
-        var show = function () { box.classList.remove('is-done'); line.textContent = ASKS[n][0]; move(box, [{ transform: 'translateY(1.8rem) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2, 1.6, .4, 1)' }); };
+      var rows = [].slice.call(s.el.querySelectorAll('.ps-beats li')), list = rows[0].parentNode, k = 0, asked = 0, now = BEATS[0].say(0), btns = box.querySelectorAll('button'), turn = 0;
+      function hold(on) { list.classList.toggle('is-held', on); }
+      /* one line of the summary, and Punch's side of it */
+      function beat(to) {
+        clearTimeout(turn); clearTimeout(back); busy = false; k = to; now = BEATS[k].say(BEATS[k].pays ? asked++ : 0);
+        rows.forEach(function (r, i) { r.classList.toggle('is-now', i === k); r.classList.toggle('is-past', i < k); if (i === k) r.firstChild.setAttribute('aria-current', 'step'); else r.firstChild.removeAttribute('aria-current'); });
+        s.el.dataset.beat = k; s.lift = k === 2 ? s.el.querySelector('.ps-hop').offsetHeight * .135 : 0; /* room for the hat */
+        if (still.matches) s.el.querySelector('.ps-tether').style.transform = 'translateY(' + -s.lift + 'px)';
+        [].forEach.call(s.el.querySelectorAll('.ps-ic'), function (c, i) { move(c, [{ translate: '0 0', rotate: '0deg' }, { translate: '0 ' + (k === 2 ? -2.4 : -1.1) + 'rem', rotate: (i % 2 ? 11 : -11) + 'deg' }, { translate: '0 0', rotate: '0deg' }], { duration: 850, delay: i * 55, easing: 'cubic-bezier(.3, .7, .3, 1)' }); });
+        hold(false); s.face(BEATS[k].face); if (BEATS[k].face === 'joy') s.hop();
+        var out = move(box, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-1.2rem) scale(1.05)', opacity: 0 }], { duration: 160, easing: 'ease-in' });
+        var show = function () { box.classList.remove('is-done'); line.textContent = now[0]; btns[0].textContent = now[3]; btns[1].textContent = now[4]; move(box, [{ transform: 'translateY(1.8rem) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2, 1.5, .4, 1)' }); };
         if (out) out.onfinish = show; else show();
       }
+      /* the line under each part fills while Punch is on it; full means the next one */
+      list.addEventListener('animationend', function (e) { if (e.animationName === 'psBeat') beat((k + 1) % 3); });
+      rows.forEach(function (r, i) { r.firstChild.addEventListener('click', function () { touched = performance.now(); beat(i); }); });
       box.addEventListener('click', function (e) {
         e.stopPropagation();
         var b = e.target.closest('button'); if (!b || busy) return;
-        busy = true; touched = performance.now(); clearTimeout(back);
-        var yes = b.dataset.say === 'yes';
-        if (yes) {
-          pay(b); say(ASKS[n][1], 'done'); s.kick(0, -160, 0);
+        touched = performance.now(); clearTimeout(back);
+        var yes = b.dataset.say === 'yes', B = BEATS[k];
+        if (yes && B.go) { window.PunchPages.open(B.go, { push: true }); return; }
+        busy = true; hold(true);
+        if (yes && B.pays) {
+          pay(b); say(now[1], 'done'); s.kick(0, -160, 0);
           setTimeout(function () { s.face('joy'); s.hop(); move(s.el.querySelector('.ps-sun'), [{ transform: 'none' }, { transform: 'scale(1.22)' }, { transform: 'none' }], { duration: 1100, easing: 'ease-out' });
             [].forEach.call(s.el.querySelectorAll('.ps-ic'), function (c, i) { move(c, [{ translate: '0 0', rotate: '0deg' }, { translate: '0 -2.6rem', rotate: (i % 2 ? 16 : -16) + 'deg' }, { translate: '0 0', rotate: '0deg' }], { duration: 800, delay: i * 50, easing: 'cubic-bezier(.3, .7, .3, 1)' }); }); }, still.matches ? 0 : 860);
-        } else { say(ASKS[n][2], 'done'); s.face('calm'); s.kick(-240, 0, -70); setTimeout(function () { s.kick(300, 0, 80); }, 150); }
-        setTimeout(next, yes ? 4000 : 3000);
+        } else if (yes) { say(now[1], 'done'); s.face('joy'); s.hop(); }
+        else { say(now[2], 'done'); s.face('calm'); s.kick(-240, 0, -70); setTimeout(function () { s.kick(300, 0, 80); }, 150); }
+        turn = setTimeout(function () { beat((k + 1) % 3); }, yes && B.pays ? 3600 : 2600);
       });
       /* tapping Punch itself */
       s.poke = function () {
         touched = performance.now(); if (busy) return;
-        say(POKES[poke++ % POKES.length]); clearTimeout(back); back = setTimeout(function () { if (!busy) say(ASKS[n][0]); }, 2400);
+        say(POKES[poke++ % POKES.length]); clearTimeout(back); back = setTimeout(function () { if (!busy) say(now[0]); }, 2400);
       };
       later(s, still.matches ? 0 : 260, function () { box.classList.add('is-up'); s.kick(0, -120, 0); });
       /* left alone, it asks again with a nudge */
