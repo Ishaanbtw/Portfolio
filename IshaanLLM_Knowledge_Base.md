@@ -524,7 +524,7 @@ tags: punch, agentic, ai agent, personal finance, fintech, upi, india, explorati
 ask: Tell me about Punch
 see: Cypherock X0, Skills & Expertise
 
-Punch is an agentic personal finance app for India, a five day exploration by Ishaan from December 2026. It is an AI money agent that plans ahead and always asks first. It covers research, agent behaviour, interface, character, motion and a working app.
+Punch is an agentic personal finance app for India, a five day exploration by Ishaan from January 2027. It is an AI money agent that plans ahead and always asks first. It covers research, agent behaviour, interface, character, motion and a working app.
 
 ### Problem
 

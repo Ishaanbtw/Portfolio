@@ -3005,7 +3005,7 @@ window.SITE = {
          THE STUDY is a portfolio page on the outside (film, overview, rail) and
          the original Punch site on the inside: punch-study.js, punch.css and
          punch-journey.html. The live app is the Expo web build in /punch-app. */
-      { title: 'Punch', meta: 'Agentic personal finance app, 2026',
+      { title: 'Punch', meta: 'Agentic personal finance app, 2027',
         href: '#punch',
         col: 'a', ratio: 1.7778,
         thumb: 'assets/media/punch/punch-loop-thumb.mp4',
@@ -3018,7 +3018,7 @@ window.SITE = {
             + 'wrong, drafts the fix and waits for your yes.',
           facts: [
             { k: 'Role', v: 'Research, design, motion and build' },
-            { k: 'Timeline', v: '5 days · December 2026' },
+            { k: 'Timeline', v: '5 days · January 2027' },
             { k: 'Type', v: 'Exploration' },
             { k: 'Platform', v: 'iOS · Built in Expo' },
           ],
@@ -3048,7 +3048,7 @@ window.SITE = {
           },
           company: 'Exploration',
           category: 'Agentic personal finance',
-          year: '2026',
+          year: '2027',
           place: '5 days',
           role: 'Design and build',
           lede: 'An AI money agent for India that plans ahead, and always asks first.',
@@ -3064,7 +3064,7 @@ window.SITE = {
             ground: '#f0f0f0',
             caption: {
               name: 'Punch',
-              facts: ['Agentic personal finance', '5 day exploration', '2026'],
+              facts: ['Agentic personal finance', '5 day exploration', '2027'],
               line: 'It plans ahead, shows its work, and waits for your yes.',
             },
             prog: false,
@@ -3082,7 +3082,7 @@ window.SITE = {
               blocks: [
                 { type: 'facts', items: [
                   { label: 'Type', values: ['Exploration'] },
-                  { label: 'Timeline', values: ['5 days', 'Dec 2026'] },
+                  { label: 'Timeline', values: ['5 days', 'Jan 2027'] },
                   { label: 'Role', values: ['Research', 'Design', 'Motion', 'Build'] },
                   { label: 'Surfaces', values: ['iOS app', 'Lock Screen', 'Widgets'] },
                   { label: 'Tools', values: ['Figma', 'Rive', 'Expo', 'Xcode', 'Claude', 'MCPs'] },
