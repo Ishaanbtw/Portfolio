@@ -524,7 +524,7 @@ li a,p a{overflow-wrap:anywhere}
 /* sip: the bar falls short of the line, then does not */
 .gz{display:flex;justify-content:space-between;align-items:center;font-weight:500}.bt-sip .bx{display:flex;flex-direction:column;justify-content:center;gap:7px}.gz.dim{font-weight:400;color:#45463f}
 .sw{position:relative;display:block;width:76px;height:15px}.sw em{position:absolute;right:0;top:0;white-space:nowrap}.sw em:nth-child(1){opacity:0}
-.gg{position:relative;display:flex;height:22px;border-radius:11px;background:#dcdcd7;overflow:hidden}.gg u{background:#111;width:66%;border-radius:11px 0 0 11px}.gg .ad{width:20%;background:#38b52c;border-radius:0 11px 11px 0;transform-origin:0 50%}.gg i{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff}
+.gg{position:relative;display:flex;height:22px;border-radius:11px;background:#a9bb9b;overflow:hidden}.gg u{background:#111;width:78.3%;border-radius:11px 0 0 11px}.gg .ad{width:8.6%;background:#38b52c;border-radius:0 11px 11px 0;transform-origin:0 50%}.gg i{position:absolute;left:86%;top:0;bottom:0;width:2px;background:#fff}
 .play .ad{animation:bAdd var(--t) cubic-bezier(.3,1.3,.4,1) infinite}.play .sw em:nth-child(1){animation:bA var(--t) infinite}.play .sw em:nth-child(2){animation:bB var(--t) infinite}
 @keyframes bAdd{0%,36%{transform:scaleX(0)}46%,92%{transform:none}100%{transform:scaleX(0)}}
 @keyframes bA{0%,37%{opacity:1}40%,97%{opacity:0}100%{opacity:1}}@keyframes bB{0%,40%{opacity:0;transform:translateY(6px)}45%,94%{opacity:1;transform:none}97%,100%{opacity:0}}
@@ -571,3 +571,8 @@ li a,p a{overflow-wrap:anywhere}
 .co{display:flex;align-items:center;gap:11px}.co span{display:flex;flex:none}.co img{display:block;width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1px rgba(17,17,17,.08);filter:none}.co img + img{margin-left:5px}
 @media (min-width:761px){tr:has(.co) td{vertical-align:middle}}@media (min-width:1101px){.co b{white-space:nowrap}}
 @media (max-width:760px){.co{flex-direction:column;align-items:flex-start;gap:6px}.co img{width:24px;height:24px;border-radius:7px}.co img + img{margin-left:3px}}
+
+/* the dark sheet of numbers is lit like the tiles: moss from one corner, forest from the other, under the same still grain */
+.ch-night{position:relative;isolation:isolate;background:radial-gradient(70% 62% at 100% 0,#3c4f3a,rgba(60,79,58,0)),radial-gradient(64% 58% at 0 100%,#1f4a2a,rgba(31,74,42,0)),radial-gradient(46% 40% at 0 0,#1c2b20,rgba(28,43,32,0)),#0c130e}
+.ch-night::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:url("../img/punch/end/grain.webp") 0 0/84px;opacity:.3}
+.ch-night .stat span{color:#bccdbf}.ch-night .sub{color:#b2c4b5}
