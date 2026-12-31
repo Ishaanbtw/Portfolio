@@ -291,26 +291,29 @@
     /* and what being joined is for: light runs in, Punch turns it into a line of help */
     var NOTES = ['Salary landed. Plan is ready.', 'SIP is short by ₹449. Top up?', 'Uber charged twice. Get it back?', 'Netflix goes up next month. Keep it?'];
     function beat(s) {
-      var note = s.el.querySelector('.ps-note'), line = note.firstChild, i = 0;
-      note.classList.add('is-up');
-      setInterval(function () {
+      var note = s.el.querySelector('.ps-note'), line = note.firstChild, i = -1, n = 0, D = 620;
+      function pulse() {
         if (!s.on || document.hidden) return;
-        [].forEach.call(s.el.querySelectorAll('.ps-beam'), function (b, k) { b.animate([{ strokeDashoffset: .16, opacity: 1 }, { strokeDashoffset: -.8, opacity: 1 }], { duration: 1000, delay: k * 110, easing: 'cubic-bezier(.5, 0, .6, 1)' }); });
+        [].forEach.call(s.el.querySelectorAll('.ps-beam'), function (b, k) { b.animate([{ strokeDashoffset: .16, opacity: 1 }, { strokeDashoffset: -.8, opacity: 1 }], { duration: D, delay: k * 60, easing: 'cubic-bezier(.45, 0, .65, 1)' }); });
         setTimeout(function () {
-          i = (i + 1) % NOTES.length; line.textContent = NOTES[i];
-          note.animate([{ transform: 'translateY(1.6rem) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
-          var p = s.el.querySelector('.ps-hop'); p.animate([{ transform: 'none' }, { transform: 'scale(1.05, .94)', offset: .3 }, { transform: 'scale(.98, 1.03)', offset: .65 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
-        }, 1080);
-      }, 3600);
+          var p = s.el.querySelector('.ps-hop'); p.animate([{ transform: 'none' }, { transform: 'scale(1.05, .94)', offset: .3 }, { transform: 'scale(.98, 1.03)', offset: .65 }, { transform: 'none' }], { duration: 560, easing: 'ease-out' });
+          /* a new line on every second pulse, so there is time to read it */
+          if (n++ % 2) return;
+          i = (i + 1) % NOTES.length; line.textContent = NOTES[i]; note.classList.add('is-up');
+          note.animate([{ transform: 'translateY(1.6rem) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
+        }, D + 80);
+      }
+      pulse(); setInterval(pulse, 1700);
     }
 
     /* what each scene does once, as you arrive */
     var ARRIVE = {
       summary: function (s) { talk(s); },
       research: function (s) {
-        later(s, 350, function () { s.el.classList.add('is-joined'); });
-        later(s, 1150, function () { s.face('alert'); });
-        later(s, 1650, function () { s.face('joy'); s.hop(); beat(s); });
+        later(s, 150, function () { s.el.classList.add('is-joined'); });
+        later(s, 650, function () { s.face('alert'); });
+        later(s, 950, function () { beat(s); });
+        later(s, 1600, function () { s.face('joy'); });
       },
       journey: function (s) {
         var t0 = performance.now() + 120, D = 2900, host = s.el.querySelector('.ps-road');

@@ -30033,14 +30033,14 @@ body[data-project="punch"] .ps-net path { fill: none; stroke-linecap: round; }
 body[data-project="punch"] .ps-wire { stroke: rgba(221, 251, 82, .42); stroke-width: 2.5; stroke-dasharray: 1; }
 body[data-project="punch"] .ps-beam { stroke: #f4ffd0; stroke-width: 5; stroke-dasharray: .16 3; stroke-dashoffset: .16; opacity: 0; filter: drop-shadow(0 0 8px #ddfb52); }
 body[data-project="punch"] .is-armed .ps-wire { stroke-dashoffset: 1; }
-body[data-project="punch"] .is-armed.is-joined .ps-wire { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.5, 0, .2, 1) calc(.45s + var(--n) * 90ms); }
+body[data-project="punch"] .is-armed.is-joined .ps-wire { stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.5, 0, .2, 1) calc(.2s + var(--n) * 50ms); }
 body[data-project="punch"] .ps-bits { position: absolute; inset: 0; white-space: nowrap; font: 500 .92rem/1 'Satoshi', 'Geist', system-ui, sans-serif; }
 body[data-project="punch"] .ps-bits span { position: absolute; left: var(--x); top: var(--y); }
 body[data-project="punch"] .ps-bits u { display: block; translate: -50% -50%; text-decoration: none; padding: 1rem 1.4rem; border-radius: 99px; background: #e9ffd0; color: #0b2012; box-shadow: 0 16px 34px -16px rgba(0, 0, 0, .7); }
 body[data-project="punch"] .ps-bits span:nth-child(1) { --x: 19%; --y: 50%; --a: translate(-4vw, -16svh) rotate(-16deg); } body[data-project="punch"] .ps-bits span:nth-child(2) { --x: 25%; --y: 78%; --a: translate(-10vw, 10svh) rotate(12deg); }
 body[data-project="punch"] .ps-bits span:nth-child(3) { --x: 75%; --y: 78%; --a: translate(9vw, 11svh) rotate(-10deg); } body[data-project="punch"] .ps-bits span:nth-child(4) { --x: 81%; --y: 50%; --a: translate(5vw, -18svh) rotate(15deg); }
 body[data-project="punch"] .is-armed .ps-bits span { transform: var(--a); }
-body[data-project="punch"] .is-armed.is-joined .ps-bits span { transform: none; transition: transform 1.15s cubic-bezier(.3, 1.2, .4, 1) calc(var(--n) * 70ms); }
+body[data-project="punch"] .is-armed.is-joined .ps-bits span { transform: none; transition: transform .75s cubic-bezier(.3, 1.2, .4, 1) calc(var(--n) * 40ms); }
 body[data-project="punch"] .is-armed .ps-bits u { animation: psBob 4.6s ease-in-out calc(var(--n) * -1.3s) infinite alternate; }
 @keyframes psBob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
 body[data-project="punch"] .ps-note { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(var(--pb) + var(--pw) * .8); display: grid; justify-items: center; opacity: calc(1 - var(--c) * 5); font: 500 .95rem/1.2 'Satoshi', 'Geist', system-ui, sans-serif; }
