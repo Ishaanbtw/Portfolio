@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=12';
+const CSS = 'assets/css/punch.css?v=13';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
@@ -166,14 +166,14 @@ const PARTS = {
   <h2>The landscape</h2>
   <table>
     <tr><th>Product</th><th>What it does</th><th>Gap</th></tr>
-    <tr><td><b>Claude, ChatGPT, Gemini</b></td><td>Link accounts via Plaid; answer questions, chart spending, flag duplicate charges</td><td>Read-only, reacts only, US only</td></tr>
-    <tr><td><b>Ask Google Pay</b></td><td>Explains spending and SIPs, offers credit</td><td>Explains, can't act</td></tr>
-    <tr><td><b>PhonePe</b></td><td>AI voice payments</td><td>Acts only when told</td></tr>
-    <tr><td><b>CRED</b></td><td>AI credit coach, CIBIL alerts</td><td>Built around cards and rewards</td></tr>
-    <tr><td><b>JioFinance</b></td><td>AI agents behind a personalised home</td><td>Its AI mostly picks which product to show you</td></tr>
-    <tr><td><b>Cruise Money</b></td><td>Agentic prepaid card with a safe-to-spend figure</td><td>Waitlist, awaiting approval</td></tr>
-    <tr><td><b>Setu</b></td><td>Agentic bill payments inside Claude and ChatGPT</td><td>Bills only, inside a chatbot</td></tr>
-    <tr><td><b>Fi, Walnut</b></td><td>Smart money tracking</td><td>Fi wound down banking; Walnut became a lender. Insight alone doesn't keep users</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/claude.webp" alt="" loading="lazy" width="30" height="30"><img src="assets/img/punch/logos/chatgpt.webp" alt="" loading="lazy" width="30" height="30"><img src="assets/img/punch/logos/gemini.webp" alt="" loading="lazy" width="30" height="30"></span><b>Claude, ChatGPT, Gemini</b></div></td><td>Link accounts via Plaid; answer questions, chart spending, flag duplicate charges</td><td>Read-only, reacts only, US only</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/gpay.webp" alt="" loading="lazy" width="30" height="30"></span><b>Ask Google Pay</b></div></td><td>Explains spending and SIPs, offers credit</td><td>Explains, can't act</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/phonepe.webp" alt="" loading="lazy" width="30" height="30"></span><b>PhonePe</b></div></td><td>AI voice payments</td><td>Acts only when told</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/cred.webp" alt="" loading="lazy" width="30" height="30"></span><b>CRED</b></div></td><td>AI credit coach, CIBIL alerts</td><td>Built around cards and rewards</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/jio.webp" alt="" loading="lazy" width="30" height="30"></span><b>JioFinance</b></div></td><td>AI agents behind a personalised home</td><td>Its AI mostly picks which product to show you</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/cruise.webp" alt="" loading="lazy" width="30" height="30"></span><b>Cruise Money</b></div></td><td>Agentic prepaid card with a safe-to-spend figure</td><td>Waitlist, awaiting approval</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/setu.webp" alt="" loading="lazy" width="30" height="30"></span><b>Setu</b></div></td><td>Agentic bill payments inside Claude and ChatGPT</td><td>Bills only, inside a chatbot</td></tr>
+    <tr><td><div class="co"><span><img src="assets/img/punch/logos/fi.webp" alt="" loading="lazy" width="30" height="30"><img src="assets/img/punch/logos/axio.webp" alt="" loading="lazy" width="30" height="30"></span><b>Fi, Walnut</b></div></td><td>Smart money tracking</td><td>Fi wound down banking; Walnut became a lender. Insight alone doesn't keep users</td></tr>
   </table>
 
   <h2>The problem in numbers</h2>

@@ -564,3 +564,8 @@ li a,p a{overflow-wrap:anywhere}
   .bt-pay .bx{grid-template-columns:auto minmax(18px,1fr) auto}.sal{padding:11px 12px}.sal b{font-size:19px}.jar{padding:0 11px}.jar{gap:12px}.jar span{font-size:11.5px;letter-spacing:-.01em}.jar b{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.bt,.open{transition:none!important}}
+
+/* the landscape: each product by its own mark */
+.co{display:flex;align-items:center;gap:11px}.co span{display:flex;flex:none}.co img{display:block;width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1px rgba(17,17,17,.08);filter:none}.co img + img{margin-left:5px}
+@media (min-width:761px){tr:has(.co) td{vertical-align:middle}}@media (min-width:1101px){.co b{white-space:nowrap}}
+@media (max-width:760px){.co{flex-direction:column;align-items:flex-start;gap:6px}.co img{width:24px;height:24px;border-radius:7px}.co img + img{margin-left:3px}}
