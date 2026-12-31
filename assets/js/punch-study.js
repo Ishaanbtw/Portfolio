@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=5';
+const CSS = 'assets/css/punch.css?v=6';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
@@ -312,36 +312,13 @@ const PARTS = {
 'tools': `<div class="wrap narrow" data-k="tools">
   <h1 role="heading" aria-level="2">What I used, and what for</h1>
   <p>Five days only works if the tools carry the slow parts. AI sped up the reading and the building. The calls about trust, tone and what to leave out stayed with me.</p>
-  <h2>Research</h2>
-  <div class="grid tools">
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/claude.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Claude</span><span class="d">Sorting and questioning the research, then pair building the app</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/scholar.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Google Scholar</span><span class="d">Papers behind the numbers</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/mobbin.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Mobbin</span><span class="d">How real finance apps handle the same step</span></div>
-  </div>
-  <h2>Taste</h2>
-  <div class="grid tools">
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/pinterest.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Pinterest</span><span class="d">Mood and colour</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/cosmos.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Cosmos</span><span class="d">Mood and texture</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/awwwards.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Awwwards</span><span class="d">Craft references</span></div>
-  </div>
-  <h2>Design</h2>
-  <div class="grid tools">
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/figma.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Figma</span><span class="d">Research boards, every screen, the components and the widget grid</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/higgsfield.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Higgsfield</span><span class="d">Illustrations and the first look of Punch</span></div>
-  </div>
-  <h2>Motion</h2>
-  <div class="grid tools">
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/rive.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Rive</span><span class="d">Punch, its poses and its reactions</span></div>
-    <div class="card"><span class="tile"><i aria-hidden="true">R</i></span><span class="t">Remotion</span><span class="d">The reel and the loop at the top, made in code</span></div>
-    <div class="card"><span class="tile"><i aria-hidden="true">♪</i></span><span class="t">AI voice</span><span class="d">The reel’s voiceover</span></div>
-  </div>
-  <h2>Build</h2>
-  <div class="grid tools">
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/expo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Expo</span><span class="d">The app itself</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/reactnative.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">React Native</span><span class="d">One codebase for iOS and this page’s demo</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/xcode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">Xcode</span><span class="d">Running it on a real iPhone, with widgets and Live Activities</span></div>
-    <div class="card"><span class="tile"><img src="assets/img/punch/tools/github.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="t">GitHub</span><span class="d">Keeping every version</span></div>
-  </div>
+  <ol class="made">
+    <li><div><h3>Understand the problem</h3><p>Papers behind the numbers, how real finance apps handle each step, and Claude to sort and question it all.</p></div><ul><li><span class="tile"><img src="assets/img/punch/tools/claude.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Claude</li><li><span class="tile"><img src="assets/img/punch/tools/scholar.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Google Scholar</li><li><span class="tile"><img src="assets/img/punch/tools/mobbin.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Mobbin</li></ul></li>
+    <li><div><h3>Find the look</h3><p>Mood, colour, texture and craft references.</p></div><ul><li><span class="tile"><img src="assets/img/punch/tools/pinterest.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Pinterest</li><li><span class="tile"><img src="assets/img/punch/tools/cosmos.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Cosmos</li><li><span class="tile"><img src="assets/img/punch/tools/awwwards.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Awwwards</li></ul></li>
+    <li><div><h3>Design the app</h3><p>Boards, every screen and the components in Figma. Illustrations and the first look of Punch in Higgsfield.</p></div><ul><li><span class="tile"><img src="assets/img/punch/tools/figma.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Figma</li><li><span class="tile"><img src="assets/img/punch/tools/higgsfield.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Higgsfield</li></ul></li>
+    <li><div><h3>Bring Punch to life</h3><p>Its poses and reactions in Rive. The reel and the loop at the top are made in code with Remotion, with an AI voice.</p></div><ul><li><span class="tile"><img src="assets/img/punch/tools/rive.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Rive</li><li><span class="tile"><i aria-hidden="true">R</i></span>Remotion</li><li><span class="tile"><i aria-hidden="true">♪</i></span>AI voice</li></ul></li>
+    <li><div><h3>Build it for real</h3><p>One codebase for iOS and this page’s demo, built with Claude and run on a real iPhone with widgets and Live Activities.</p></div><ul><li><span class="tile"><img src="assets/img/punch/tools/expo.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Expo</li><li><span class="tile"><img src="assets/img/punch/tools/reactnative.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>React Native</li><li><span class="tile"><img src="assets/img/punch/tools/xcode.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Xcode</li><li><span class="tile"><img src="assets/img/punch/tools/claude.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>Claude</li><li><span class="tile"><img src="assets/img/punch/tools/github.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span>GitHub</li></ul></li>
+  </ol>
   <footer>© 2026 Ishaan Gupta. Punch is my design concept. Research figures are real and publicly sourced; account details in the app are sample data. Bank and product names belong to their owners.</footer>
 </div>`
 };
@@ -600,7 +577,7 @@ const settle = (root) => {
     setTimeout(() => a.finish(), wait + 900);
     const n = el.matches('.stat > div') && el.querySelector('b'); if (n) count(n, wait);
   }));
-  root.querySelectorAll('h1, h2, .hero .sub, .meta, .lead, .card, .stat > div, .ch-cards li, .ch-gaps li, .ch-flows tr, .ch-quote, .boards figure, .flow, .mapbar, .map').forEach((el) => io.observe(el));
+  root.querySelectorAll('h1, h2, .hero .sub, .meta, .lead, .card, .stat > div, .ch-cards li, .ch-gaps li, .made > li, .ch-flows tr, .ch-quote, .boards figure, .flow, .mapbar, .map').forEach((el) => io.observe(el));
 };
 /* "55.5 cr", "68%", "~20%": the number runs up once and ends on its own text */
 const count = (el, delay) => {
