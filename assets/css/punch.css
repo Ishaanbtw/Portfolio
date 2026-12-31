@@ -113,10 +113,11 @@ nav.top .links a .ic{width:13px;height:13px}
 .flow .vid.playing .pp .i-pause{display:block}
 .flow .fs{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.86);color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.04),0 6px 20px -6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.7);opacity:0;transition:opacity .25s}
 .flow .fs svg{width:12px;height:12px}
-.flow .bar{position:absolute;left:0;right:0;bottom:0;height:14px;cursor:pointer;opacity:0;transition:opacity .25s}
+/* the line has a strip of its own under the film, never on it */
+.flow .vid,.lbv{padding-bottom:3px}
+.flow .bar{position:absolute;left:0;right:0;bottom:0;height:12px;cursor:pointer;opacity:0;transition:opacity .25s}
 .flow .bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(17,17,17,.12)}
 .flow .bar i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#111}
-.flow .bar:hover::before,.flow .bar:hover i{height:5px}
 .flow .vid.on .bar,.flow .vid.on .fs{opacity:1}
 .flow .vid.playing .pp,.flow .vid.playing .fs{opacity:0}
 .flow .vid.playing:hover .pp,.flow .vid.playing:hover .fs{opacity:1}
@@ -142,18 +143,19 @@ a.card:hover,.flow:hover{background:linear-gradient(180deg,#F8F8F6 0%,#F1F1EE 10
 .phones{overflow:hidden;padding:30px 0 80px;margin-top:56px;margin-bottom:-40px;}
 .phones .track{display:flex;gap:28px;width:max-content;animation:drift 70s linear infinite}
 @keyframes drift{from{transform:translateX(calc(-1 * var(--h,50%)))}to{transform:translateX(0)}}
-.phones .ph{flex:none;width:200px;aspect-ratio:1206/2622;padding:7px;border-radius:38px;background:#0b0b0c;box-shadow:0 0 0 1.5px #3a3a3d,0 0 0 2.5px #6d6d72,0 30px 60px -24px rgba(20,20,10,.35),0 10px 24px -12px rgba(20,20,10,.2)}
+.phones .ph{flex:none;width:211px;aspect-ratio:1206/2622;padding:7px;border-radius:38px;background:#0b0b0c;box-shadow:0 0 0 1.5px #3a3a3d,0 0 0 2.5px #6d6d72,0 30px 60px -24px rgba(20,20,10,.35),0 10px 24px -12px rgba(20,20,10,.2)}
 .phones .ph video{width:100%;height:100%;object-fit:cover;border-radius:31px;display:block;background:#fff}
-@media (max-width:640px){.phones .ph{width:150px;border-radius:30px;padding:5px}.phones .ph video{border-radius:25px}.phones .track{gap:18px}}
+@media (max-width:640px){.phones .track{gap:18px}}
 @media (prefers-reduced-motion:reduce){.phones .track{animation:none}}
 .flow.wide{grid-column:1/-1}
 .flow .row .k.trust::before{background:#111;box-shadow:inset 0 0 0 1.5px #111,inset 0 0 0 2.5px #fff}
 
-/* Strip: real iPhone frames (titanium edge, side buttons, island) */
-.phones .ph{position:relative;padding:6px;border-radius:40px;background:linear-gradient(145deg,#2b2b2e,#0d0d0f 40%,#1a1a1c);box-shadow:inset 0 0 0 1px #4a4a4e,inset 0 0 0 2.5px #121214,0 0 0 1px #8d8d92,0 0 0 2px #c9c9ce,0 0 0 3px #77777c,0 30px 50px -24px rgba(20,20,10,.35),0 10px 20px -10px rgba(20,20,10,.18)}
-.phones .ph video{border-radius:34px}
-.phones .ph::before{content:"";position:absolute;left:-4px;top:22%;width:3px;height:9%;border-radius:2px 0 0 2px;background:linear-gradient(#9a9a9f,#6a6a6e);box-shadow:0 calc(200%) 0 #7d7d82}
-.phones .ph::after{content:"";position:absolute;right:-4px;top:28%;width:3px;height:14%;border-radius:0 2px 2px 0;background:linear-gradient(#9a9a9f,#6a6a6e)}
+/* Strip: every phone is Apple's iPhone 18 Pro mock-up with its screen off; the recording lies on
+   the screen, and the Dynamic Island on top of it. All sizes are parts of the phone (1318 x 2717) */
+.phones .ph{position:relative;padding:0;border-radius:0;aspect-ratio:1318/2717;background:url(../img/punch/phone/off.webp?v=1) 0 0/100% 100% no-repeat;box-shadow:none}
+.phones .ph::before{content:"";position:absolute;z-index:-1;inset:3% 5%;border-radius:16%/8%;box-shadow:0 26px 44px -10px rgba(0,0,0,.42),0 8px 18px -6px rgba(0,0,0,.25)}
+.phones .ph video{position:absolute;left:4.25%;top:1.77%;width:91.5%;height:96.5%;border-radius:15.4%/7.1%;object-fit:fill;background:#000}
+.isl{position:absolute;left:39.3%;top:3.35%;width:21.4%;height:3.98%;border-radius:99px;pointer-events:none;background:radial-gradient(circle at 81% 50%,#1a2a63 0 2.5%,#0b1030 6%,transparent 9%) #000}
 /* Soft blur at the bottom of the screen */
 .fadebot{position:fixed;left:0;right:0;bottom:-40px;height:130px;z-index:4;pointer-events:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.75) 60%,rgba(255,255,255,.85));-webkit-mask-image:linear-gradient(to bottom,transparent,#000 50%);mask-image:linear-gradient(to bottom,transparent,#000 50%)}
 .fadebot{transition:opacity .35s ease}.fadebot.gone{opacity:0}
@@ -168,8 +170,7 @@ a.card:hover,.flow:hover{background:linear-gradient(180deg,#F8F8F6 0%,#F1F1EE 10
 
 /* Flow cards: hover plays, click zooms into focus */
 .flow{cursor:zoom-in}
-.flow .vid .bar{opacity:0}
-.flow:hover .vid.on .bar{opacity:1}
+.flow .vid .bar,.flow .vid.on .bar{opacity:1}
 .lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(246,246,244,.6);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);cursor:zoom-out}
 .lbin{position:relative;width:min(1180px,calc(100vw - 160px),calc((100vh - 170px) * 16 / 9));border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 50px 120px -30px rgba(20,20,10,.35);transform-origin:0 0;cursor:default;will-change:transform,clip-path}
 .lbin.outl{opacity:0;transform:translateX(-40px)!important}.lbin.outr{opacity:0;transform:translateX(40px)!important}
@@ -177,8 +178,8 @@ a.card:hover,.flow:hover{background:linear-gradient(180deg,#F8F8F6 0%,#F1F1EE 10
 .lbv{position:relative}
 .lbin video{width:100%;aspect-ratio:16/9;display:block;cursor:pointer;background:#F3F4F1}
 .lbin .bar{position:absolute;left:0;right:0;bottom:0;height:16px;cursor:pointer}
-.lbin .bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(17,17,17,.1)}
-.lbin .bar i{position:absolute;left:0;bottom:0;height:4px;width:0;background:#111}
+.lbin .bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(17,17,17,.1)}
+.lbin .bar i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#111}
 .lbc{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:14px 20px 16px}
 .lbc b{display:block;font-size:15px;font-weight:500}
 .lbc p{margin:3px 0 0;font-size:13px;color:#7A7A75;max-width:640px}
@@ -233,25 +234,22 @@ a.card:hover,.flow:hover{background:linear-gradient(180deg,#F8F8F6 0%,#F1F1EE 10
 @media (max-width:640px){
   .phones{padding:20px 0 56px;margin-top:36px}
   .phones .track{gap:16px}
-  .phones .ph{width:140px;padding:4px;border-radius:28px;box-shadow:inset 0 0 0 1px #4a4a4e,inset 0 0 0 2px #121214,0 0 0 .75px #8d8d92,0 0 0 1.5px #c9c9ce,0 0 0 2px #77777c,0 18px 30px -16px rgba(20,20,10,.35)}
-  .phones .ph video{border-radius:24px}
-  .phones .ph::before{left:-3px;width:2px}
-  .phones .ph::after{right:-3px;width:2px}
+  .phones .ph{width:147.7px}
 }
 
 /* The live app page */
   .try{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;padding:28px 0 56px}
-  /* a real iPhone frame, its screen cut out: the app sits behind it, 393 points wide as on the device */
-  .phone{position:relative;flex:none;width:431px;height:886px;transform-origin:top center;color:#fff}
-  .phone::before{content:"";position:absolute;inset:14px;border-radius:62px;box-shadow:0 26px 54px 4px rgba(20,20,10,.26)}
-  .phone.on-light{color:#000}.is-still .bar,.is-still .home{display:none}
-  .scr{position:absolute;left:18px;top:15px;width:394px;height:856px;border-radius:56px;overflow:hidden;background:#000}
-  .scr iframe{width:100%;height:100%;border:0;display:block}
+  /* Apple's iPhone 18 Pro mock-up at one CSS pixel per point: the app runs on its 402 x 874 screen */
+  .phone{position:relative;flex:none;width:439px;height:906px;transform-origin:top center;color:#fff}
+  .phone::after{content:"";position:absolute;z-index:-1;inset:0;background:url(../img/punch/phone/off.webp?v=1) 0 0/100% 100% no-repeat}
+  .phone::before{content:"";position:absolute;z-index:-1;inset:20px;border-radius:66px;box-shadow:0 30px 56px 2px rgba(20,20,10,.28),0 6px 18px rgba(20,20,10,.16)}
+  .phone.on-light{color:#000}.phone.is-still .bar,.phone.is-still .home{display:none}
+  .scr{position:absolute;left:18.6px;top:16px;width:402px;height:874px;border-radius:62px;overflow:hidden;background:#000}
+  .scr iframe{width:100%;height:100%;border:0;border-radius:63px;display:block;background:#000}
   .scr iframe{transition:opacity .4s}.scr iframe.hid{opacity:0;transition:none}
-  .iph{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .bar{position:absolute;left:19px;right:19px;top:16px;height:54px;padding:4px 27px 0 46px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:color .3s}
-  .bar b{font:600 17px/1 -apple-system,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}.bar svg{width:78px;height:14px}
-  .home{position:absolute;left:50%;bottom:24px;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;background:currentColor;pointer-events:none;transition:color .3s}
+  .phone .bar{position:absolute;left:18.6px;width:402px;box-sizing:border-box;top:16px;height:54px;padding:8px 27px 0 46px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:color .3s}
+  .phone .bar b{font:600 17px/1 -apple-system,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}.phone .bar svg{width:78px;height:14px}
+  .phone .home{position:absolute;left:50%;bottom:24px;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:currentColor;pointer-events:none;transition:color .3s}
   .tips li{color:var(--sub)}
   .tips b{color:var(--ink)}
   @media (max-width:960px){.try{grid-template-columns:1fr;justify-items:center}.try .copy{max-width:560px}}
@@ -392,7 +390,7 @@ li a,p a{overflow-wrap:anywhere}
 .flows{gap:12px}.boards figure:not(.wide) img{aspect-ratio:1.75}
 @media (min-width:1101px){
   .flows{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .flow.wide{grid-column:span 2;grid-row:span 2;display:flex}.flow.wide .panel{flex:1;display:flex}.flow.wide .vid{flex:1;display:flex;align-items:center}.flow.wide .side{padding:10px 16px 14px}.flow.wide .side h3{margin:10px 0 4px;font-size:15px}
+  .flow.wide{grid-column:span 2;grid-row:span 2;display:flex}.flow.wide .panel{flex:none}.flow.wide .side{padding:10px 16px 14px}.flow.wide .side h3{margin:10px 0 4px;font-size:15px}
   .flow .row{padding:9px 12px}.flow .what{text-align:left;padding:8px 10px 6px;font-size:12px}
 }
 @media (max-width:760px){

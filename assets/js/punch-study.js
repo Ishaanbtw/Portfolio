@@ -11,10 +11,10 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=16';
+const CSS = 'assets/css/punch.css?v=17';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
-  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
+  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4?v=2" poster="assets/media/punch/flows/loop-payday.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4?v=2" poster="assets/media/punch/flows/loop-sip.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4?v=2" poster="assets/media/punch/flows/loop-ask.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4?v=2" poster="assets/media/punch/flows/loop-uber.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4?v=2" poster="assets/media/punch/flows/loop-onboard.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div></div>
 </section>
 <div class="wrap">
 
@@ -34,11 +34,11 @@ const PARTS = {
 <div class="wrap">
 
   <h2 id="flows">Five flows, recorded in the app</h2>
-  <p class="sub flows-intro">Onboarding first, because that is where trust starts. Then four features: three proactive, where Punch spots something and drafts the fix, and one user-initiated, where you hold the side button and ask. Nothing moves without a yes.</p>
+  <p class="sub flows-intro">Onboarding first, because that is where trust starts. Then four features: three proactive, where Punch spots something and drafts the fix, and one user-initiated, where you tap the mic and ask. Nothing moves without a yes.</p>
   <div class="flows">
     <article class="flow wide">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-onboard-flow.mp4" poster="assets/media/punch/flows/onboard-poster2.jpg" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-onboard-flow.mp4?v=2" poster="assets/media/punch/flows/onboard-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
       </div>
       <div class="side"><span class="k trust">Start here · why trust comes first</span><h3>Onboarding, built on trust</h3>
@@ -46,7 +46,7 @@ const PARTS = {
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-payday-flow.mp4" poster="assets/media/punch/flows/payday-poster2.jpg" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-payday-flow.mp4?v=2" poster="assets/media/punch/flows/payday-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>Payday plan</h3><span class="k pro">Proactive</span></div>
       </div>
@@ -54,7 +54,7 @@ const PARTS = {
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-sip-flow.mp4" poster="assets/media/punch/flows/sip-poster2.jpg" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-sip-flow.mp4?v=2" poster="assets/media/punch/flows/sip-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>SIP bounce guard</h3><span class="k pro">Proactive</span></div>
       </div>
@@ -62,15 +62,15 @@ const PARTS = {
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-ask-flow.mp4" poster="assets/media/punch/flows/ask-poster2.jpg" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-ask-flow.mp4?v=2" poster="assets/media/punch/flows/ask-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>Ask Punch</h3><span class="k usr">User-initiated</span></div>
       </div>
-      <p class="what">Hold the side button, ask about a spend, get the trade-off.</p>
+      <p class="what">Tap the mic, ask about a spend, get the trade-off.</p>
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-uber-flow.mp4" poster="assets/media/punch/flows/uber-poster2.jpg" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-uber-flow.mp4?v=2" poster="assets/media/punch/flows/uber-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>Money back</h3><span class="k pro">Proactive</span></div>
       </div>
@@ -80,7 +80,7 @@ const PARTS = {
 </div>`,
 
 'summary': `<div class="wrap narrow">
-  <p class="meta">Ishaan Gupta · Product design exploration, done in 5 days: AI-native personal finance · Dec 2026</p>
+  <p class="meta">Ishaan Gupta · Product design exploration, done in 5 days: AI-native personal finance · Jan 2027</p>
 
   <h2>The problem</h2>
   <p>AI already explains money in India. Ask Google Pay answers questions about your spending, and PhonePe pays when you tell it to. In the US, Claude, ChatGPT and Gemini all link bank accounts, but they are read-only and only answer when asked. Nobody plans ahead for you and then acts with your approval.</p>
@@ -153,7 +153,7 @@ const PARTS = {
 </div>`,
 
 'research': `<div class="wrap narrow">
-  <p class="meta">Desk research, Dec 2026: Claude and Google Scholar, news, and every competitor I could find. The full boards are in the Figma file.</p>
+  <p class="meta">Desk research, Jan 2027: Claude and Google Scholar, news, and every competitor I could find. The full boards are in the Figma file.</p>
 
   <h2>In short</h2>
   <ul>
@@ -304,7 +304,7 @@ const PARTS = {
     </div>
     <div class="phone" id="phone"><div class="scr"></div>
       <div class="bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 78 14" fill="currentColor"><path d="M0 9.6a1 1 0 0 1 1-1h1.2a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zM5 7.4a1 1 0 0 1 1-1h1.200a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM10 4.600a1 1 0 0 1 1-1h1.200a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1zM15 2a1 1 0 0 1 1-1h1.200a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1z"/><path d="M34 3.300c2.400 0 4.600.9 6.300 2.500l1.200-1.300A10.900 10.900 0 0 0 34 1.500c-2.900 0-5.500 1.100-7.500 3l1.200 1.300A9.200 9.200 0 0 1 34 3.300zm0 3.900c1.400 0 2.700.5 3.700 1.400l1.200-1.300A7.200 7.200 0 0 0 34 5.400c-1.900 0-3.600.7-4.900 1.900l1.200 1.300c1-.9 2.300-1.400 3.700-1.400zm2.300 3L34 12.700l-2.300-2.500a3.400 3.400 0 0 1 4.600 0z"/><rect x="49.500" y="1" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="51" y="2.500" width="20" height="9" rx="2.500"/><path d="M74 5v4c.8-.3 1.400-1.100 1.400-2S74.800 5.300 74 5z" opacity=".5"/></svg></div>
-      <i class="home" aria-hidden="true"></i><img class="iph" src="assets/img/x0/system/iphone.webp" alt=""></div>
+      <i class="home" aria-hidden="true"></i><i class="isl" aria-hidden="true"></i></div>
   </div>
 </div>`,
 
@@ -318,7 +318,7 @@ const PARTS = {
     <li><h3>Bring Punch to life</h3><div class="tools"><div class="card"><span class="tile"><img src="assets/img/punch/tools/rive.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span class="t">Rive</span><span class="d">Its poses and reactions</span></div><div class="card"><span class="tile"><i aria-hidden="true">R</i></span><span class="t">Remotion</span><span class="d">The reel and the loop at the top, in code</span></div><div class="card"><span class="tile"><i aria-hidden="true">♪</i></span><span class="t">AI voice</span><span class="d">The reel’s voiceover</span></div></div></li>
     <li><h3>Build it for real</h3><div class="tools"><div class="card"><span class="tile"><img src="assets/img/punch/tools/expo.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span class="t">Expo</span><span class="d">The app itself, pair built with Claude</span></div><div class="card"><span class="tile"><img src="assets/img/punch/tools/reactnative.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span class="t">React Native</span><span class="d">One codebase for iOS and this page’s demo</span></div><div class="card"><span class="tile"><img src="assets/img/punch/tools/xcode.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span class="t">Xcode</span><span class="d">A real iPhone, widgets and Live Activities</span></div><div class="card"><span class="tile"><img src="assets/img/punch/tools/github.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span class="t">GitHub</span><span class="d">Keeping every version</span></div></div></li>
   </ol>
-  <footer>© 2026 Ishaan Gupta. Punch is my design concept. Research figures are real and publicly sourced; account details in the app are sample data. Bank and product names belong to their owners.</footer>
+  <footer>© 2027 Ishaan Gupta. Punch is my design concept. Research figures are real and publicly sourced; account details in the app are sample data. Bank and product names belong to their owners.</footer>
 </div>`
 };
 const OVERLAY = `<div class="lb" id="lb" hidden><div class="lbin"><button class="lbx" aria-label="Close">×</button><div class="lbv"><video playsinline muted></video><div class="bar"><i></i></div></div><div class="lbc"><div><b class="lbt"></b><p class="lbd"></p></div><span class="lbn"></span></div></div><button class="lbp" aria-label="Previous flow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lbnx" aria-label="Next flow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -594,13 +594,13 @@ try(root) {
   const ph = root.getElementById('phone'), scr = ph.querySelector('.scr'), small = matchMedia('(max-width: 640px)');
   const fit = () => {
     if (!root.querySelector('.try').clientWidth) return;
-    const s = Math.min(1, (innerHeight - 72) / 886, root.querySelector('.try').clientWidth / 431);
-    ph.style.transform = 'scale(' + s + ')'; ph.style.marginBottom = (886 * (s - 1)) + 'px';
+    const s = Math.min(1, (innerHeight - 72) / 906, root.querySelector('.try').clientWidth / 439);
+    ph.style.transform = 'scale(' + s + ')'; ph.style.marginBottom = (906 * (s - 1)) + 'px';
   };
   fit(); addEventListener('resize', fit);
   if (small.matches) {
     ph.classList.add('is-still'); /* the still has its own clock */
-    scr.innerHTML = '<a class="still" href="/punch-app" target="_blank" rel="noopener"><img src="assets/img/punch/map/o1-welcome.jpg" alt="The Punch welcome screen"><span class="btn">Start the app</span></a>';
+    scr.innerHTML = '<a class="still" href="/punch-app" target="_blank" rel="noopener"><img src="assets/img/punch/phone/welcome-screen.webp" alt="The Punch welcome screen"><span class="btn">Start the app</span></a>';
     return;
   }
   /* the clock and the battery follow the app: light on its dark screens, dark on its light ones */
