@@ -93,21 +93,38 @@
     if (!scrim) return;
     scrim.innerHTML = [[1.5, 0, 22], [4, 14, 38], [9, 28, 54], [18, 42, 70], [34, 54, 84], [56, 66, 96]].map(function (l) { return '<i style="--b:' + l[0] + 'px;--f:' + l[1] + '%;--t:' + l[2] + '%"></i>'; }).join('');
     if (!v) return;
-    /* how light is the film behind each piece of the caption, a few times a second */
-    var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), seen = true; c.width = c.height = 8;
+    /* how light is the film behind each word of the caption, a few times a
+       second: one small picture of the whole strip, then a look under each word */
+    var cap = h.querySelector('.fhero__caption'), arrow = [].slice.call(document.querySelectorAll('.fhero__back')), W = 72, T = 16, seen = true;
+    (function split(n) { [].slice.call(n.childNodes).forEach(function (k) {
+      if (k.nodeType === 1 && k.tagName !== 'svg') return split(k);
+      if (k.nodeType !== 3 || !k.textContent.trim()) return;
+      var f = document.createDocumentFragment(); k.textContent.split(/(\s+)/).forEach(function (t) { if (!t.trim()) { f.append(t); return; } var e = document.createElement('span'); e.className = 'fw'; e.textContent = t; f.append(e); }); k.replaceWith(f);
+    }); })(cap);
+    var bits = [].slice.call(cap.querySelectorAll('.fw, svg')), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+    c.width = W; c.height = T;
     new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(h);
+    function look(top, height, els, reach) {
+      var b = v.getBoundingClientRect(), k = (getComputedStyle(v).objectFit === 'contain' ? Math.min : Math.max)(b.width / v.videoWidth, b.height / v.videoHeight), ox = b.left + (b.width - v.videoWidth * k) / 2, oy = b.top + (b.height - v.videoHeight * k) / 2, d;
+      x.fillStyle = '#f0f0f0'; x.fillRect(0, 0, W, T);
+      try { x.drawImage(v, -ox / k, (top - oy) / k, innerWidth / k, height / k, 0, 0, W, T); d = x.getImageData(0, 0, W, T).data; } catch (e) { return; }
+      els.map(function (el) {
+        var r = el.getBoundingClientRect(), i0 = clamp(Math.floor((r.left - reach) / innerWidth * W), 0, W - 1), i1 = clamp(Math.ceil((r.right + reach) / innerWidth * W), i0 + 1, W), j0 = clamp(Math.floor((r.top - reach - top) / height * T), 0, T - 1), j1 = clamp(Math.ceil((r.bottom + reach - top) / height * T), j0 + 1, T), n = 0, m = [0, 0, 0], i, j, q;
+        for (j = j0; j < j1; j++) for (i = i0; i < i1; i++) { q = (j * W + i) * 4; m[0] += d[q]; m[1] += d[q + 1]; m[2] += d[q + 2]; n++; }
+        /* averaged the way the browser blurs, on the raw values, and only then turned into light */
+        m = m.map(function (t) { return Math.pow(t / n / 255, 2.2); }); return .2126 * m[0] + .7152 * m[1] + .0722 * m[2];
+      }).forEach(function (l, i) { var lit = els[i].classList.contains('is-lit'); if (lit ? l > .2 : l < .16) els[i].classList.toggle('is-lit', !lit); });
+    }
     function read() {
       if (!seen || document.hidden || v.readyState < 2) return;
-      var b = v.getBoundingClientRect(), k = (getComputedStyle(v).objectFit === 'contain' ? Math.min : Math.max)(b.width / v.videoWidth, b.height / v.videoHeight), ox = b.left + (b.width - v.videoWidth * k) / 2, oy = b.top + (b.height - v.videoHeight * k) / 2;
-      [].concat([].slice.call(h.querySelectorAll('.fhero__caption > *')), [].slice.call(document.querySelectorAll('.fhero__back'))).forEach(function (el) {
-        var r = el.getBoundingClientRect(), pad = el.classList.contains('fhero__back') ? 4 : 40, w = Math.min(r.width, innerWidth * .5) + pad * 2, l = 0, i, d;
-        if (!r.width) return;
-        try { x.fillStyle = '#f0f0f0'; x.fillRect(0, 0, 8, 8); x.drawImage(v, (r.left - pad - ox) / k, (r.top - pad - oy) / k, w / k, (r.height + pad * 2) / k, 0, 0, 8, 8); d = x.getImageData(0, 0, 8, 8).data; } catch (e) { return; }
-        for (i = 0; i < 256; i += 4) l += (.2126 * Math.pow(d[i] / 255, 2.2) + .7152 * Math.pow(d[i + 1] / 255, 2.2) + .0722 * Math.pow(d[i + 2] / 255, 2.2)) / 64;
-        var lit = el.classList.contains('is-lit'); if (lit ? l > .24 : l < .16) el.classList.toggle('is-lit', !lit);
-      });
+      var r = cap.getBoundingClientRect(); look(r.top - 48, Math.min(innerHeight, r.bottom + 48) - r.top + 48, bits, 48);
+      if (arrow[0]) { var q = arrow[0].getBoundingClientRect(); look(q.top - 4, q.height + 8, arrow, 4); }
     }
-    setInterval(read, 220);
+    /* on the film's own frames where the browser offers them, so the words turn
+       with the cut and not after it */
+    var last = 0;
+    if (v.requestVideoFrameCallback) (function next(t) { if (t - last > 80) { last = t; read(); } v.requestVideoFrameCallback(next); })(0);
+    else setInterval(read, 120);
   }
 
   /* ----------------------------------------------------------------- start */
