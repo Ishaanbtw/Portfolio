@@ -4,28 +4,14 @@
    The far and near art is blurred ahead of time (assets/img/punch/end). */
 (function () {
   'use strict';
-  var V = [[179.11,0.0,1.3979,16.3],[179.27,48.04,1.7935,16.41],[158.4,91.45,2.2492,16.33],[120.7,120.7,2.6387,16.01],[78.25,135.53,2.9094,14.94],[37.61,140.35,3.0655,13.73],[0.0,141.5,-3.1403,13.16],[-37.58,140.26,-3.0563,13.67],[-77.85,134.84,-2.9005,14.85],[-120.0,120.0,-2.638,15.92],[-157.52,90.95,-2.2589,16.31],[-179.18,48.01,-1.8203,16.42],[-180.7,0.0,-1.4191,16.33],[-165.08,-44.23,-1.1126,15.84],[-140.65,-81.2,-0.9098,15.07],[-112.21,-112.21,-0.7459,14.57],[-79.5,-137.7,-0.5425,14.45],[-41.49,-154.85,-0.291,14.52],[-0.0,-161.51,-0.0197,14.6],[41.93,-156.49,0.2608,14.63],[80.8,-139.95,0.5328,14.64],[113.99,-113.99,0.7737,14.69],[140.83,-81.31,0.9593,15.01],[163.25,-43.74,1.1308,15.73]];
   var INK = '#35341F', BOX = '-318.8 -352 640 600', IMG = 'assets/img/punch/end/';
-  var d = (function () {
-    var s = '', n = V.length, i, a, b, f = function (x, y) { return x.toFixed(2) + ' ' + y.toFixed(2); };
-    for (i = 0; i <= n; i++) {
-      a = V[i % n]; b = V[(i + n - 1) % n];
-      s += i ? 'C' + f(b[0] + b[3] * Math.cos(b[2]), b[1] + b[3] * Math.sin(b[2])) + ' ' + f(a[0] - a[3] * Math.cos(a[2]), a[1] - a[3] * Math.sin(a[2])) + ' ' + f(a[0], a[1]) : 'M' + f(a[0], a[1]);
-    }
-    return s;
-  })();
-  var stops = [['#E2F85A', 0], ['#D6F44C', .12], ['#BEE83E', .36], ['#A6D826', .56], ['#95C914', .76], ['#86BA02', 1]]
-    .map(function (s) { return '<stop offset="' + s[1] + '" stop-color="' + s[0] + '"/>'; }).join('');
   function fade(id, c, a, b) {
     return '<radialGradient id="' + id + '"><stop offset="0" stop-color="' + c + '" stop-opacity="' + a + '"/>' + (b ? '<stop offset=".45" stop-color="' + c + '" stop-opacity="' + b + '"/>' : '') + '<stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
   }
+  /* the body is three blurs on top of each other: drawn once, ahead of time
+     (end/body.webp), because a browser would draw them again with every blink */
   function body(p) {
-    return '<defs><radialGradient id="' + p + 'g" gradientUnits="userSpaceOnUse" cx="-70" cy="-110" r="330">' + stops + '</radialGradient>' +
-      fade(p + 'd', '#6E9E00', .34) + fade(p + 'k', '#F4FF7A', .32) + fade(p + 'c', '#FFCA5E', .75, .5) +
-      '<filter id="' + p + 'b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter><clipPath id="' + p + 'q"><path d="' + d + '"/></clipPath></defs>' +
-      '<path d="' + d + '" fill="url(#' + p + 'g)"/><g clip-path="url(#' + p + 'q)"><ellipse cx="-70" cy="-100" rx="130" ry="90" fill="url(#' + p + 'k)"/><ellipse cy="120" rx="200" ry="80" fill="url(#' + p + 'd)"/>' +
-      '<path d="' + d + '" fill="none" stroke="#6E9F00" stroke-opacity=".32" stroke-width="34" filter="url(#' + p + 'b)" transform="translate(-6 -10)"/>' +
-      '<path d="' + d + '" fill="none" stroke="#DEF860" stroke-opacity=".62" stroke-width="20" filter="url(#' + p + 'b)"/></g>';
+    return '<defs>' + fade(p + 'c', '#FFCA5E', .75, .5) + '</defs><image href="' + IMG + 'body.webp" x="-318.8" y="-352" width="640" height="600"/>';
   }
   function cheeks(p) { return '<ellipse cx="-97" cy="-12" rx="46" ry="33" fill="url(#' + p + 'c)"/><ellipse cx="95" cy="-6" rx="46" ry="33" fill="url(#' + p + 'c)"/>'; }
   var L = 'fill="none" stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round" stroke-width="';
@@ -73,7 +59,7 @@
 
     card.classList.add('pe-armed');
     hatEl.style.opacity = 0; face('alert');
-    var seen = false, on = false, raf = 0, last = 0, clock = 0, act = null, busy = false;
+    var measured = -1e4, home = 0, whole = false, cheered = false, seen = false, on = false, raf = 0, last = 0, clock = 0, act = null, busy = false;
     var tx = 0, ty = 0, px = 0, py = 0, sy = 0, lx = 0, ly = 0, glanceAt = 1.5, gx = 0, gy = 0, blinkAt = 1.8, moved = -9;
     var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
     var ring = function (t, amp, hz, decay) { return t <= 0 ? 0 : amp * Math.exp(-decay * t) * Math.sin(2 * Math.PI * hz * t); };
@@ -88,23 +74,22 @@
         var dx = Math.cos(a) * v, dy = Math.sin(a) * v, turn = (Math.random() - .5) * 900;
         e.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + (i % 3 ? w * .55 : w) + 'px;border-radius:' + (i % 3 ? 2 : 50) + (i % 3 ? 'px' : '%') + ';background:' + c[i % 5];
         bits.appendChild(e);
-        /* up fast, then a slow fall */
-        e.animate([
-          { transform: 'translate(0,0) scale(.3)', opacity: 1, easing: 'cubic-bezier(.12,.7,.3,1)' },
-          { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + turn + 'deg)', opacity: 1, offset: .38, easing: 'cubic-bezier(.45,.05,.75,.6)' },
-          { transform: 'translate(' + dx * 1.18 + 'px,' + (dy + 420 * k) + 'px) rotate(' + turn * 2 + 'deg)', opacity: 0 }
-        ], { duration: 1900 + Math.random() * 900, fill: 'both' }).onfinish = (function (n) { return function () { n.remove(); }; })(e);
+        /* thrown: sideways at a steady pace, up and down under gravity, so it draws a curve */
+        for (var f = [], n = 0, top = .3; n <= 20; n++) {
+          var q = n / 20, y = q < top ? dy * (1 - Math.pow(1 - q / top, 2)) : dy + 420 * k * Math.pow((q - top) / (1 - top), 2);
+          f.push({ transform: 'translate(' + (dx * 1.25 * (1 - Math.pow(1 - q, 1.6))).toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (turn * 2 * q).toFixed(1) + 'deg) scale(' + Math.min(1, .3 + q * 6).toFixed(2) + ')', opacity: q < .6 ? 1 : (1 - q) / .4 });
+        }
+        e.animate(f, { duration: 1900 + Math.random() * 900, fill: 'both' }).onfinish = (function (n) { return function () { n.remove(); }; })(e);
       }
     }
     function words() { card.classList.add('pe-in'); }
     /* whatever happened to the frames, the scene ends up finished */
     function finish() {
       if (document.hidden || (act && !act.first)) return;   // hidden: the hop picks up again when the tab is back
-      if (act && !act.land) confetti();
       act = null; busy = false; face('joy'); hatEl.style.opacity = 1;
       hatEl.style.transform = hop.style.transform = sq.style.transform = '';
     }
-    function begin() { if (seen) return; seen = true; jump(true); setTimeout(words, 2600); setTimeout(finish, 4200); }
+    function begin() { if (seen) return; seen = true; jump(true); words(); setTimeout(finish, 2700); }
     /* one hop. `first` starts with only the top of the head showing. */
     function jump(first) { if (busy) return; busy = true; act = { t: 0, first: first, hat: hatEl.style.opacity === '0', pop: false, land: false, squish: false }; }
 
@@ -115,9 +100,9 @@
       if (!seen) { y = 58; }
       if (act) {
         /* the hop keeps real time, so a slow page skips frames instead of stopping halfway */
-        var t = (act.t += Math.min(gone, 1)), PEEK = act.first ? .95 : 0, CR = PEEK + .2, UP = CR + .3, DN = UP + .27, from = act.first ? 58 - 27 * back(act.t / .45) : 0, top = act.first ? -21 : -17;
+        var t = (act.t += Math.min(gone, 1)), PEEK = act.first ? .1 : 0, C = act.first ? .1 : .2, CR = PEEK + C, UP = CR + .3, DN = UP + .27, from = act.first ? 58 - 14 * ease(act.t / .1) : 0, top = act.first ? -21 : -17;
         if (t < PEEK) { y = from; }
-        else if (t < CR) { y = from; s -= .2 * ease((t - PEEK) / .2); }
+        else if (t < CR) { y = from; s -= .2 * ease((t - PEEK) / C); }
         else if (t < UP) { var u = (t - CR) / .3; y = from + (top - from) * ease(u); s += .13 * Math.sin(Math.PI * clamp(u * 1.15, 0, 1)) - .2 * (1 - ease(u * 4)); }
         else if (t < DN) { var q = (t - UP) / .27; y = top * (1 - q * q); s += .07 * q; }
         else { s -= ring(t - DN, .27, 2.5, 4.6); }
@@ -126,8 +111,9 @@
           var h = back((t - CR - .16) / .42); hatEl.style.opacity = 1;
           hatEl.style.transform = 'translateY(' + (-6 * (1 - h)) + '%) scale(' + Math.max(h, .01) + ')';
         }
-        if (!act.land && t >= DN) { act.land = true; confetti(); if (act.first) words(); }
+        if (!act.land && t >= DN) { act.land = true; if (whole || !act.first) { cheered = true; confetti(); } }
         if (t > DN + 1.5) { act = null; busy = false; hatEl.style.transform = ''; }
+      } else if (seen && whole && !cheered) { jump(false);
       }
       var sx = Math.pow(s, -.62);
       hop.style.transform = 'translate3d(0,' + y.toFixed(3) + '%,0)';
@@ -146,7 +132,8 @@
       look.style.transform = 'translate(' + (frame.x * 17).toFixed(2) + 'px,' + (frame.y * 11).toFixed(2) + 'px)';
 
       /* depth: far, middle and near slide by different amounts */
-      var r = card.getBoundingClientRect(), target = clamp(r.top / innerHeight, -1, 1); sy += (target - sy) * (1 - Math.exp(-dt * 8));
+      if (now - measured > 600) { measured = now; home = card.getBoundingClientRect().top + scrollY; }
+      var target = clamp((home - scrollY) / innerHeight, -1, 1); sy += (target - sy) * (1 - Math.exp(-dt * 8));
       far.style.transform = 'translate3d(' + (px * -7).toFixed(2) + 'px,' + (py * -5 - sy * 16).toFixed(2) + 'px,0)';
       mid.style.transform = 'translate3d(' + (px * 5).toFixed(2) + 'px,0,0)';
       near.style.transform = 'translate3d(' + (px * 24).toFixed(2) + 'px,' + (py * 14 + sy * 24).toFixed(2) + 'px,0)';
@@ -156,17 +143,23 @@
       if (go === on) return; on = go; card.classList.toggle('pe-run', go);
       if (go) { last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
     }
-    var inView = false, wait = 0;
+    var inView = false;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         inView = e.isIntersecting; run(inView);
-        /* a low window may never show more than half of it: the bottom of the page counts too */
+        /* everything arrives as the edge of the card does, so it is in place before
+           the scroll ends. The hop with the confetti waits until there is room to see it */
         var foot = scrollY > 0 && scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
-        if (inView && (e.intersectionRect.height > innerHeight * .55 || foot)) begin();
-        /* stopping partway still gets the words; Punch waits to be seen */
-        clearTimeout(wait); if (!seen && e.intersectionRatio >= .2) wait = setTimeout(words, 1200);
+        whole = inView && (e.intersectionRect.height > innerHeight * .8 || foot);
+        if (inView) begin();
       });
-    }, { threshold: [0, .2, .4, .5, .55, .6, .7, .8, .9, 1] }).observe(card);
+    }, { threshold: [0, .2, .4, .5, .6, .7, .75, .8, .85, .9, .95, 1] }).observe(card);
+    /* the art is unpacked on the way there, not on arrival */
+    var near1 = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      near1.disconnect(); [].forEach.call(card.querySelectorAll('.pe-i'), function (i) { if (i.decode) i.decode().catch(function () {}); });
+    }, { rootMargin: '1500px 0px' });
+    near1.observe(card);
     document.addEventListener('visibilitychange', function () { run(inView); });
     card.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;

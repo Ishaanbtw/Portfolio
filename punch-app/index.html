@@ -23,7 +23,19 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/punch-app/favicon.ico"/><meta name="robots" content="noindex"><style>@font-face{font-family:"HelveticaNeue";font-weight:400 700;src:local("HelveticaNeue"),local("Helvetica Neue"),local("Arial"),local("Liberation Sans"),local("Roboto")}@font-face{font-family:"HelveticaNeue-Medium";font-weight:400 700;src:local("HelveticaNeue-Medium"),local("Helvetica Neue Medium"),local("Arial"),local("Liberation Sans"),local("Roboto")}@font-face{font-family:"HelveticaNeue-Bold";font-weight:400 700;src:local("HelveticaNeue-Bold"),local("Helvetica Neue Bold"),local("Arial"),local("Liberation Sans"),local("Roboto")}html,body{height:100%;overflow:hidden;overscroll-behavior:none}</style><!-- framed by the case study, the app leaves room for the Dynamic Island: "self!==top" in entry-*-bar.js --></head>
+  <link rel="icon" href="/punch-app/favicon.ico"/><meta name="robots" content="noindex"><style>@font-face{font-family:"HelveticaNeue";font-weight:400 700;src:local("HelveticaNeue"),local("Helvetica Neue"),local("Arial"),local("Liberation Sans"),local("Roboto")}@font-face{font-family:"HelveticaNeue-Medium";font-weight:400 700;src:local("HelveticaNeue-Medium"),local("Helvetica Neue Medium"),local("Arial"),local("Liberation Sans"),local("Roboto")}@font-face{font-family:"HelveticaNeue-Bold";font-weight:400 700;src:local("HelveticaNeue-Bold"),local("Helvetica Neue Bold"),local("Arial"),local("Liberation Sans"),local("Roboto")}html,body{height:100%;overflow:hidden;overscroll-behavior:none}</style><script>
+/* framed by the case study: while the phone is off screen, nothing here is drawn */
+if (self !== top) (function () {
+  var raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window), rest = false, held = new Map(), id = 1e9;
+  window.requestAnimationFrame = function (f) { if (!rest) return raf(f); held.set(++id, f); return id; };
+  window.cancelAnimationFrame = function (n) { if (!held.delete(n)) caf(n); };
+  addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || typeof e.data.punchRest !== 'boolean') return;
+    rest = e.data.punchRest; if (rest) return;
+    var all = Array.from(held.values()); held.clear(); all.forEach(function (f) { raf(f); });
+  });
+})();
+</script><!-- framed by the case study, the app leaves room for the Dynamic Island: "self!==top" in entry-*-bar.js --></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->

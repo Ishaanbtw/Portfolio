@@ -11,10 +11,10 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=13';
+const CSS = 'assets/css/punch.css?v=14';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
-  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
+  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday-30.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip-30.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask-30.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber-30.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard-30.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
 </section>
 <div class="wrap">
 
@@ -114,16 +114,16 @@ const PARTS = {
     <a class="bt bt-on" href="#try" data-try="start"><div class="bx" aria-hidden="true"><div class="sms"><s></s><b>SMS sent from your SIM</b></div><div class="wal"><img class="lt" src="assets/img/punch/cards/leather.webp" alt="" loading="lazy"><div class="cds"><div class="cd c1"><img src="assets/img/punch/cards/hdfc.webp" alt="" loading="lazy"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</i></div><div class="cd c2"><img src="assets/img/punch/cards/sbi.webp" alt="" loading="lazy"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</i></div><div class="cd c3"><img src="assets/img/punch/cards/icici.webp" alt="" loading="lazy"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Added</i></div><div class="cd c4"><img src="assets/img/punch/cards/kotak.webp" alt="" loading="lazy"><i>+ Add</i></div></div><img class="pk" src="assets/img/punch/cards/pocket.webp" alt="" loading="lazy"></div></div>
       <div class="bw"><h3>Onboarding</h3><p>One SMS confirms your SIM. The Account Aggregator finds your banks, and you choose which accounts Punch can see.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
     <a class="bt bt-pay" href="#try" data-try="payday"><div class="bx" aria-hidden="true"><div class="sal"><small>Salary landed</small><b>₹85,000</b></div><svg class="fl" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 50C55 50 45 23 100 23"/><path pathLength="1" d="M0 50C55 50 45 77 100 77"/><path class="dr" pathLength="1" d="M0 50C55 50 45 23 100 23"/><path class="dr" pathLength="1" d="M0 50C55 50 45 77 100 77"/></svg><div class="jars"><div class="jar"><u></u><span>Savings</span><b>₹12,000</b></div><div class="jar"><u></u><span>Emergency fund</span><b>₹5,000</b></div></div></div>
-      <div class="bw"><h3>Payday plan</h3><p>You move ₹12,000 to savings and ₹5,000 to an emergency fund by hand every salary day. Punch drafts the plan. Change an amount, add a transfer or choose when it runs, then slide to approve and enter your PIN.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-    <a class="bt bt-ask" href="#try" data-try="ask"><div class="bx" aria-hidden="true"><div class="qq">Can I buy a phone on EMI?</div><div class="an"><div class="fa"></div><b>You can, but Goa moves to May</b><div class="bars"><span>Jan<q><s></s><u></u></q>₹1,032 a day</span><span>Feb<q><s></s><u></u></q>₹1,010 a day</span><span>Mar<q><s></s><u></u></q>₹1,050 a day</span></div></div></div>
+      <div class="bw"><h3>Payday plan</h3><p>The transfers you make by hand every salary day, drafted for you. Change anything, then slide to approve and enter your PIN.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    <a class="bt bt-ask" href="#try" data-try="ask"><div class="bx" aria-hidden="true"><div class="qq">Can I buy a phone on EMI?</div><div class="an">You can, but Goa moves to May</div><div class="fa"></div></div>
       <div class="bw"><h3>Ask Punch</h3><p>"Can I buy a phone on EMI?" Punch shows what it does to your plans before you decide.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-    <a class="bt bt-lk" href="#journey"><div class="bx" aria-hidden="true"><small class="dt">Wednesday 31 December</small><time>9:14</time><div class="wg"><div><small>Punch noticed</small><b>SIP is ₹449 short</b></div><i class="rg"><b>14</b>days</i><i class="fc"></i></div><div class="nt la"><header><i class="fc"></i>Punch · payday</header><b>Moving your plan</b><div class="tk"><i></i><i></i><span>₹12,000 to ICICI</span><span>₹5,000 to SBI</span></div></div><div class="nt wa"><i><svg viewBox="0 0 16 16"><path d="M8 2.2a5.7 5.7 0 0 0-4.900 8.600L2.300 13.7l3-.8A5.7 5.7 0 1 0 8 2.2z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></i><p><b>Punch on WhatsApp</b>Moved ₹640 of spare change to savings.</p></div></div>
+    <a class="bt bt-lk" href="#journey"><div class="bx" aria-hidden="true"><small class="dt">Wednesday 31 December</small><time>9:12</time><div class="la"><small>Punch · payday</small><b>Salary ₹85,000 landed in HDFC</b><i class="fc"></i><div><span>Review and approve</span><span>Later today</span></div></div></div>
       <div class="bw"><h3>Beyond the app</h3><p>Only urgent things reach the Lock Screen (Live Activities, widgets), plus WhatsApp nudges and an email launch campaign.</p><span class="open"><b>See it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
     <a class="bt bt-sip" href="#try" data-try="sip"><div class="bx" aria-hidden="true"><div class="gz"><span>HDFC</span><span class="sw"><em>₹449 short</em><em>Covered</em></span></div><div class="gg"><u></u><u class="ad"></u><i></i></div><div class="gz dim"><span>₹4,551</span><span>SIP ₹5,000</span></div></div>
       <div class="bw"><h3>SIP top-up</h3><p>About to bounce. Punch offers a top-up from savings before the debit, with your OK.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
     <a class="bt bt-net" href="#try" data-try="netflix"><div class="bx" aria-hidden="true"><img class="il" src="assets/img/punch/end/far-streaming.webp" alt="" loading="lazy"><div class="px"><span>₹499</span><span>₹649</span></div><div class="tg"><small>AutoPay</small><i><u></u></i></div></div>
       <div class="bw"><h3>Netflix AutoPay</h3><p>The price goes up next month. Punch stops the AutoPay before it charges.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-    <a class="bt bt-ub" href="#try" data-try="uber"><div class="bx" aria-hidden="true"><div class="rc rc1"><span>Uber</span><b>₹214</b></div><div class="rc rc2"><span>Uber, again</span><b>₹214</b></div><div class="rs"><i></i><i></i><i></i><span><em>Filed</em><em>Uber replied</em><em>Back in SBI</em></span></div></div>
+    <a class="bt bt-ub" href="#try" data-try="uber"><div class="bx" aria-hidden="true"><div class="rc"><span>Uber</span><b>₹214</b></div><div class="rc rc2"><span>Uber, again</span><b>₹214</b></div><div class="rc rc3"><span>Back in SBI</span><b>₹214</b></div></div>
       <div class="bw"><h3>Uber refund</h3><p>A double charge. Punch files the refund and tells you when the money is back.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
   </div>
 
@@ -359,6 +359,33 @@ const follow = (root) => root.addEventListener('click', (e) => {
   scrollTo({ top: scrollY + inner.getBoundingClientRect().top - 48, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 
+/* Punch climbs the ladder. Every jump is thrown and falls under the same gravity,
+   so a higher one takes longer and hangs at the top, and no two are the same */
+function climb(who, a, b, c) {
+  const G = .0021, f = []; let t = 0, x = a[0], y = a[1];
+  const put = (px, py, sq, turn, o) => { f.push({ t, transform: 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + turn.toFixed(2) + 'deg) scale(' + (1 + sq * .8).toFixed(3) + ',' + (1 - sq).toFixed(3) + ')', opacity: o }); };
+  const crouch = (deep, ms) => { for (let i = 1; i <= 6; i++) { t += ms / 6; put(x, y, deep * Math.sin(i / 6 * Math.PI / 2), 0, 1); } };
+  const settle = (deep, ms) => { for (let i = 1; i <= 14; i++) { const q = i / 14; t += ms / 14; put(x, y, deep * Math.sin(q * Math.PI * 2.5) * Math.pow(1 - q, 1.4), 0, 1); } };
+  /* over: how far above the higher of the two places it flies; bow: a swing to the side when it goes straight down */
+  const jump = (to, over, lean) => {
+    const top = Math.min(y, to[1]) - over, t1 = Math.sqrt(2 * (y - top) / G), t2 = Math.sqrt(2 * (to[1] - top) / G), T = t1 + t2, x0 = x, y0 = y, bow = Math.abs(to[0] - x) < 30 ? -over * .55 : 0;
+    for (let i = 1; i <= 26; i++) {
+      const q = i / 26, s = q * T, v = G * (s - t1);
+      const py = top + G * (s - t1) * (s - t1) / 2, px = x0 + (to[0] - x0) * q + bow * Math.sin(Math.PI * q);
+      t += T / 26; put(px, i === 26 ? to[1] : py, -Math.min(.17, Math.abs(v) * .32) * Math.min(1, (1 - q) * 6), lean * Math.sin(Math.PI * 2 * q) * (1 - q * .4) * -1, 1);
+    }
+    x = to[0]; y = to[1];
+  };
+  /* drops in, a small curious hop, then the two that count */
+  put(a[0] - 26, a[1] - 78, -.05, -8, 0);
+  const T0 = Math.sqrt(2 * 78 / G); for (let i = 1; i <= 14; i++) { const q = i / 14; t += T0 / 14; put(a[0] - 26 * (1 - q), a[1] - 78 * (1 - q * q), -.1 * q * (i < 14 ? 1 : 0), -8 * (1 - q), Math.min(1, q * 2.5)); }
+  settle(.2, 260); jump(a, 9, 3); settle(.09, 200);
+  crouch(.18, 150); jump(b, 26, 9); settle(.2, 330);
+  crouch(.26, 210); jump(c, 58, 14); settle(.27, 300); jump(c, 7, -3); settle(.08, 320);
+  who.animate(f.map((k) => ({ transform: k.transform, opacity: k.opacity, offset: k.t / t })), { duration: t, delay: 200, fill: 'backwards' });
+  return t;
+}
+
 const START = {
 app(root) {
 overlay();
@@ -458,7 +485,7 @@ cards.forEach((card, i) => {
 const cardIO = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target, vid = v.querySelector('video'); if (!vid || v.classList.contains('lifted')) return;
   if (e.isIntersecting) { v.classList.add('on'); vid.play().catch(() => {}); } else vid.pause();
-}), {threshold: 0.35});
+}), {threshold: 0.1});
 cards.forEach((c) => cardIO.observe(c.querySelector('.vid')));
 // Corner "View" chip on each card (shown on hover by CSS).
 cards.forEach((c) => { const v = c.querySelector('.vid'); const t = document.createElement('span'); t.className = 'vtag'; t.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View'; v.appendChild(t); });
@@ -493,7 +520,7 @@ const build = () => {
     v.readyState >= 1 ? seek() : v.addEventListener('loadedmetadata', seek, {once: true});
   }
   // Only phones on screen decode, so 16 videos never play at once (that was the lag).
-  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target.querySelector('video'); e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), {rootMargin: '0px 200px'});
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target.querySelector('video'); e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), {rootMargin: '0px 60px'});
   track.querySelectorAll('.ph').forEach((ph) => io.observe(ph));
   const H = per * pw, T = H / 18;
   const onb = base.findIndex((n) => n.querySelector('video').getAttribute('src').includes('onboard'));
@@ -521,8 +548,10 @@ new ResizeObserver(() => { if (Math.abs(wide() - lastW) < 60) return; clearTimeo
 /* the tiles move only while someone can see them; a tap opens that moment in the live phone */
 summary(root) {
   const P = window.PunchEnd && window.PunchEnd.parts, faces = root.querySelectorAll('.fa,.fc');
-  if (P) faces.forEach((f, i) => { const id = 'bt' + i; f.innerHTML = P.svg('', P.body(id) + P.cheeks(id) + P.FACE[f.matches('.fa') ? 'joy' : 'calm'].join('')); });
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .25 });
+  /* on payday it wears its headband and holds a whistle, as in the app */
+  const BAND = '<path d="M-137-86C-90-104 90-104 137-86L152-58C95-74-95-74-152-58Z" fill="#fff"/><path d="M-145-72C-92-89 92-89 145-72" fill="none" stroke="#2f3a52" stroke-width="8"/>' + (P ? P.FACE.calm[0] : '') + '<g transform="translate(8 -4) rotate(8)"><rect x="-38" y="-12" width="30" height="14" rx="4" fill="#8d938c"/><rect x="-14" y="-15" width="50" height="30" rx="14" fill="#eef0ec"/><circle cx="16" cy="0" r="6" fill="#5a605a"/></g>';
+  if (P) faces.forEach((f, i) => { const id = 'bt' + i; f.innerHTML = P.svg('', P.body(id) + P.cheeks(id) + (f.matches('.fa') ? P.FACE.joy.join('') : BAND)); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .05 });
   root.querySelectorAll('.bt').forEach((t) => { if (!calm.matches) io.observe(t); });
   root.querySelector('.bento').addEventListener('click', (e) => {
     const t = e.target.closest('[data-try]'); if (!t || e.metaKey || e.ctrlKey) return;
@@ -541,17 +570,14 @@ research(root) {
   if (calm.matches || !el.animate) { el.classList.add('done'); return; }
   el.classList.add('wait');
   const io = new IntersectionObserver((es) => {
-    if (!es.some((e) => e.isIntersecting)) return;
-    io.disconnect(); el.classList.remove('wait'); el.classList.add('go');
-    const a = seat(0), b = seat(1), c = seat(2), up = (p, q) => at([(p[0] + q[0]) / 2, Math.min(p[1], q[1]) - 34]);
-    const squash = ' scale(1.14,.8)', out = 'cubic-bezier(.2,.7,.4,1)', down = 'cubic-bezier(.6,0,.9,.5)';
-    who.animate([
-      { transform: at([a[0], a[1] - 60]), opacity: 0, easing: down }, { transform: at(a), opacity: 1, offset: .16 }, { transform: at(a) + squash, offset: .22, easing: out },
-      { transform: up(a, b), offset: .36, easing: down }, { transform: at(b), offset: .46 }, { transform: at(b) + squash, offset: .52, easing: out },
-      { transform: up(b, c), offset: .68, easing: down }, { transform: at(c), offset: .8 }, { transform: at(c) + squash, offset: .87, easing: 'ease-out' }, { transform: at(c) }],
-      { duration: 2100, delay: 500, fill: 'backwards' });
-    setTimeout(() => el.classList.add('done'), 2700);
-  }, { threshold: .3 });
+    const r = es[es.length - 1].intersectionRatio; if (!r) return;
+    /* the steps are there as soon as their edge is; Punch sets off once there is something to climb */
+    if (el.classList.contains('wait')) { who.style.opacity = 0; el.classList.remove('wait'); el.classList.add('go'); }
+    if (r < .4) return;
+    io.disconnect(); who.style.opacity = '';
+    const d = climb(who, seat(0), seat(1), seat(2));
+    setTimeout(() => el.classList.add('done'), 350 + d);
+  }, { threshold: [.02, .4] });
   io.observe(el);
 },
 
@@ -598,6 +624,10 @@ try(root) {
     if (await tap('Skip')) { await nap(500); await tap(ROW[flow]); await nap(650); }
     if (me === run) f.classList.remove('hid');
   });
+  /* off screen, the app stops drawing: it shares this page's one line of work */
+  const rest = new IntersectionObserver((es) => { ph.dataset.off = es[es.length - 1].isIntersecting ? '' : '1'; nap(); }, { rootMargin: '80px 0px' });
+  const nap = () => { const f = scr.querySelector('iframe'); if (f && f.contentWindow) f.contentWindow.postMessage({ punchRest: !!ph.dataset.off }, location.origin); };
+  rest.observe(ph); scr.addEventListener('load', nap, true);
   const io = new IntersectionObserver((es) => {
     if (!es.some((e) => e.isIntersecting)) return;
     io.disconnect();
@@ -619,8 +649,8 @@ const settle = (root) => {
     const el = e.target, now = performance.now(); io.unobserve(el);
     row = now - at < 60 ? row + 1 : 0; at = now;
     const board = el.matches('.boards figure'), big = board || el.matches('.flow, .map');
-    const wait = Math.min(row, 7) * 55, a = el.animate([{ opacity: 0, transform: board ? 'translateY(26px) scale(.975)' : 'translateY(' + (big ? 26 : 14) + 'px)' }, { opacity: 1, transform: 'none' }],
-      { duration: big ? 700 : 520, delay: wait, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    const wait = Math.min(row, 7) * 30, a = el.animate([{ opacity: 0, transform: board ? 'translateY(26px) scale(.975)' : 'translateY(' + (big ? 26 : 14) + 'px)' }, { opacity: 1, transform: 'none' }],
+      { duration: big ? 560 : 420, delay: wait, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
     /* a page that is short of frames holds an animation at its start, which is blank */
     setTimeout(() => a.finish(), wait + 900);
     const n = el.matches('.stat > div') && el.querySelector('b'); if (n) count(n, wait);
@@ -633,7 +663,7 @@ const count = (el, delay) => {
   const to = +m[2], dp = (m[2].split('.')[1] || '').length, t0 = performance.now() + delay;
   el.style.minWidth = el.offsetWidth + 'px'; el.style.fontVariantNumeric = 'tabular-nums';
   const f = (now) => {
-    const p = Math.min(1, Math.max(0, (now - t0) / 900));
+    const p = Math.min(1, Math.max(0, (now - t0) / 700));
     if (p === 1) { el.textContent = text; el.style.minWidth = el.style.fontVariantNumeric = ''; return; }
     el.textContent = m[1] + (to * (1 - Math.pow(1 - p, 4))).toFixed(dp) + m[3]; requestAnimationFrame(f);
   };

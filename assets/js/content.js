@@ -3085,7 +3085,7 @@ window.SITE = {
                   { label: 'Timeline', values: ['5 days', 'Dec 2026'] },
                   { label: 'Role', values: ['Research', 'Design', 'Motion', 'Build'] },
                   { label: 'Surfaces', values: ['iOS app', 'Lock Screen', 'Widgets'] },
-                  { label: 'Data', values: ['Sample accounts'] },
+                  { label: 'Tools', values: ['Figma', 'Rive', 'Expo', 'Xcode', 'Claude', 'MCPs'] },
                 ] },
                 { type: 'raw', key: 'punch-ch-app' },
               ] },

@@ -25920,7 +25920,9 @@
    signal pulses out from behind it. On only inside the hold window. */
 (() => {
   const tick = () => {
-    document.querySelectorAll('.scn--showcase').forEach((sec) => {
+    const all = document.querySelectorAll('.scn--showcase');
+    if (!all.length) { setTimeout(tick, 1000); return; }   // a page without the phone has nothing to do every frame
+    all.forEach((sec) => {
       const p = parseFloat(sec.style.getPropertyValue('--p')) || 0;
       sec.classList.toggle('is-tapping', p > 0.105 && p < 0.205);
     });
