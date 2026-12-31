@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=18';
+const CSS = 'assets/css/punch.css?v=19';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4?v=2" poster="assets/media/punch/flows/loop-payday.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4?v=2" poster="assets/media/punch/flows/loop-sip.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4?v=2" poster="assets/media/punch/flows/loop-ask.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4?v=2" poster="assets/media/punch/flows/loop-uber.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4?v=2" poster="assets/media/punch/flows/loop-onboard.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div></div>
@@ -584,7 +584,7 @@ research(root) {
 journey(root) {
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   root.querySelector('.mapbar span').textContent = matchMedia('(hover: none)').matches
-    ? 'Swipe sideways to move, pinch to zoom, tap a screen to step through.'
+    ? 'Tap Move around to drag and pinch the map, or tap a screen to step through.'
     : 'Drag to move, ' + (mac ? '\u2318' : 'Ctrl') + ' and scroll to zoom, click a screen to step through.';
 },
 
@@ -604,7 +604,7 @@ try(root) {
     return;
   }
   /* the clock and the battery follow the app: light on its dark screens, dark on its light ones */
-  addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.punchBar) ph.classList.toggle('on-light', e.data.punchBar === 'dark'); });
+  addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data) return; if (e.data.punchBar) ph.classList.toggle('on-light', e.data.punchBar === 'dark'); if ('punchLock' in e.data) ph.classList.toggle('is-locked', e.data.punchLock); });
   /* open one moment: a fresh copy of the app, tapped through to it the way a person would */
   const ROW = { payday: 'Set up', sip: 'Top up ₹500', uber: 'Get it back', netflix: 'Review', ask: 'Ask Punch anything' };
   let run = 0;

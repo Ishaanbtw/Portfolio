@@ -38,7 +38,6 @@ if (self !== top) (function () {
 </script><!-- framed by the case study, the app leaves room for the Dynamic Island: "self!==top" in entry-*-bar.js --><style>
 /* small repairs for the web build, which the phone does not need */
 input.r-qsz3a2.r-ytfskt{width:90px;flex:1 1 90px}                                   /* the plan's amounts: room for minus and plus */
-svg.r-1p0dtai.r-1d2f490.r-u8s1d.r-zchlnj.r-ipm5af{width:100%;height:100%}  /* the Lock Screen wallpaper fills the screen */
 div:has(>input[role=switch])>div:nth-of-type(2){background:#fff!important}div:has(>input[role=switch]:not(:checked))>div:first-of-type{background:#cfcfcf!important} /* switches in the app's own colours */
 .pw-under{display:flex!important}
 .pw-under::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38);animation:pwIn .35s both;z-index:9}
@@ -58,7 +57,19 @@ addEventListener('DOMContentLoaded', function () {
     if (!hit.classList.contains('pw-sheet')) { hit.style.setProperty('--top', top + '%'); hit.classList.add('pw-sheet'); }
     if (!hit.previousElementSibling.classList.contains('pw-under')) hit.previousElementSibling.classList.add('pw-under');
   }
-  new MutationObserver(sheet).observe(document.getElementById('root'), { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  /* two screens can use the same name for a gradient, and a browser then takes it from the hidden one, so its glow is lost: every drawing gets names of its own */
+  var n = 0;
+  function names() {
+    Array.prototype.forEach.call(document.querySelectorAll('svg defs [id]:not([data-own])'), function (d) {
+      var svg = d.closest('svg'), was = d.id, now = was + '-own' + (++n); d.setAttribute('data-own', ''); d.id = now;
+      Array.prototype.forEach.call(svg.querySelectorAll('*'), function (e) { ['fill', 'stroke', 'clip-path', 'mask', 'filter'].forEach(function (a) { if (e.getAttribute(a) === 'url(#' + was + ')') e.setAttribute(a, 'url(#' + now + ')'); }); });
+    });
+  }
+  /* a locked phone shows its time once, large, so the bar above leaves its own out */
+  var locked;
+  function lock() { var l = /\/(payday-)?lock$/.test(location.pathname); if (l !== locked && self !== top) parent.postMessage({ punchLock: l }, location.origin); locked = l; }
+  function sync() { names(); sheet(); lock(); }
+  new MutationObserver(sync).observe(document.getElementById('root'), { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
 });
 </script></head>
 

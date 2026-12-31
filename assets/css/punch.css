@@ -576,3 +576,4 @@ li a,p a{overflow-wrap:anywhere}
 .ch-night{position:relative;isolation:isolate;background:radial-gradient(70% 62% at 100% 0,#3c4f3a,rgba(60,79,58,0)),radial-gradient(64% 58% at 0 100%,#1f4a2a,rgba(31,74,42,0)),radial-gradient(46% 40% at 0 0,#1c2b20,rgba(28,43,32,0)),#0c130e}
 .ch-night::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:url("../img/punch/end/grain.webp") 0 0/84px;opacity:.3}
 .ch-night .stat span{color:#bccdbf}.ch-night .sub{color:#b2c4b5}
+.phone .bar b{transition:opacity .2s}.phone.is-locked .bar b{opacity:0}
