@@ -14,7 +14,7 @@
 const CSS = 'assets/css/punch.css?v=19';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
-  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4?v=2" poster="assets/media/punch/flows/loop-payday.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4?v=2" poster="assets/media/punch/flows/loop-sip.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4?v=2" poster="assets/media/punch/flows/loop-ask.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4?v=2" poster="assets/media/punch/flows/loop-uber.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4?v=2" poster="assets/media/punch/flows/loop-onboard.jpg?v=2" muted loop playsinline preload="metadata"></video><i class="isl"></i></div></div>
+  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4?v=3" poster="assets/media/punch/flows/loop-payday.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4?v=3" poster="assets/media/punch/flows/loop-sip.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4?v=3" poster="assets/media/punch/flows/loop-ask.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4?v=3" poster="assets/media/punch/flows/loop-uber.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4?v=3" poster="assets/media/punch/flows/loop-onboard.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div></div>
 </section>
 <div class="wrap">
 
@@ -38,7 +38,7 @@ const PARTS = {
   <div class="flows">
     <article class="flow wide">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-onboard-flow.mp4?v=2" poster="assets/media/punch/flows/onboard-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-onboard-flow.mp4?v=3" poster="assets/media/punch/flows/onboard-poster2.jpg?v=3" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
       </div>
       <div class="side"><span class="k trust">Start here · why trust comes first</span><h3>Onboarding, built on trust</h3>
@@ -46,7 +46,7 @@ const PARTS = {
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-payday-flow.mp4?v=2" poster="assets/media/punch/flows/payday-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-payday-flow.mp4?v=3" poster="assets/media/punch/flows/payday-poster2.jpg?v=3" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>Payday plan</h3><span class="k pro">Proactive</span></div>
       </div>
@@ -54,7 +54,7 @@ const PARTS = {
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-sip-flow.mp4?v=2" poster="assets/media/punch/flows/sip-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-sip-flow.mp4?v=3" poster="assets/media/punch/flows/sip-poster2.jpg?v=3" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>SIP bounce guard</h3><span class="k pro">Proactive</span></div>
       </div>
@@ -62,7 +62,7 @@ const PARTS = {
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-ask-flow.mp4?v=2" poster="assets/media/punch/flows/ask-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-ask-flow.mp4?v=3" poster="assets/media/punch/flows/ask-poster2.jpg?v=3" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>Ask Punch</h3><span class="k usr">User-initiated</span></div>
       </div>
@@ -70,7 +70,7 @@ const PARTS = {
     </article>
     <article class="flow">
       <div class="panel">
-        <div class="vid"><video src="assets/media/punch/flows/punch-uber-flow.mp4?v=2" poster="assets/media/punch/flows/uber-poster2.jpg?v=2" playsinline muted preload="metadata"></video>
+        <div class="vid"><video src="assets/media/punch/flows/punch-uber-flow.mp4?v=3" poster="assets/media/punch/flows/uber-poster2.jpg?v=3" playsinline muted preload="metadata"></video>
         <div class="bar"><i></i></div></div>
         <div class="row"><h3>Money back</h3><span class="k pro">Proactive</span></div>
       </div>

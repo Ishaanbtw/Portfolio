@@ -75,7 +75,7 @@
     var lines = [].slice.call(host.querySelectorAll('.ps-road1')), line = lines[1], walker = host.querySelector('.ps-walker'), g = host.querySelector('.ps-shots'), map = host.querySelector('.ps-map'), L = line.getTotalLength(), fw = 0, fh = 0;
     g.innerHTML = r.stops.map(function (s, i) {
       var p = line.getPointAtLength(L * s[0]);
-      return '<div class="ps-shot" style="left:' + (p.x + s[2]).toFixed(1) + 'px;top:' + (p.y - (s[2] ? 0 : r.size * .32)).toFixed(1) + 'px;--r:' + (i % 2 ? 4 : -4) + 'deg"><img src="' + IMG + 'phone/' + s[1] + '.webp" alt="" decoding="async" style="left:' + -w / 2 + 'px;top:' + -h + 'px;width:' + w + 'px;height:' + h + 'px;border-radius:' + w * .17 + 'px"></div>';
+      return '<div class="ps-shot" style="left:' + (p.x + s[2]).toFixed(1) + 'px;top:' + (p.y - (s[2] ? 0 : r.size * .32)).toFixed(1) + 'px;--r:' + (i % 2 ? 4 : -4) + 'deg"><img src="' + IMG + 'phone/' + s[1] + '.webp?v=2" alt="" decoding="async" style="left:' + -w / 2 + 'px;top:' + -h + 'px;width:' + w + 'px;height:' + h + 'px;border-radius:' + w * .17 + 'px"></div>';
     }).join('');
     var shots = [].slice.call(host.querySelectorAll('.ps-shot'));
     return host.__road = function (p) {

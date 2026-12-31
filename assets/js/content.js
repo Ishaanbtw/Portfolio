@@ -3032,12 +3032,12 @@ window.SITE = {
           cta: 'View the complete case study',
           anchor: false,
           spread: [
-            { at: 'a', src: 'assets/img/punch/phone/h1-home.webp', w: 880, h: 1814, alt: 'Home, opening on what Punch noticed overnight.' },
-            { at: 'a', src: 'assets/img/punch/phone/p1-learned.webp', w: 880, h: 1814, alt: 'What Punch learned about payday, before it suggests a plan.' },
-            { at: 'a', src: 'assets/img/punch/phone/p4-approve.webp', w: 880, h: 1814, alt: 'Today\u2019s payday plan, waiting for a slide to approve.' },
-            { at: 'a', src: 'assets/img/punch/phone/s1-review.webp', w: 880, h: 1814, alt: 'A SIP that is about to bounce, with a top-up drafted.' },
-            { at: 'a', src: 'assets/img/punch/phone/a3-food.webp', w: 880, h: 1814, alt: 'Ask Punch, answering a food budget question.' },
-            { at: 'a', src: 'assets/img/punch/phone/l3-uber-replied.webp', w: 880, h: 1814, alt: 'A refund followed live on the Lock Screen.' },
+            { at: 'a', src: 'assets/img/punch/phone/h1-home.webp?v=2', w: 880, h: 1814, alt: 'Home, opening on what Punch noticed overnight.' },
+            { at: 'a', src: 'assets/img/punch/phone/p1-learned.webp?v=2', w: 880, h: 1814, alt: 'What Punch learned about payday, before it suggests a plan.' },
+            { at: 'a', src: 'assets/img/punch/phone/p4-approve.webp?v=2', w: 880, h: 1814, alt: 'Today\u2019s payday plan, waiting for a slide to approve.' },
+            { at: 'a', src: 'assets/img/punch/phone/s1-review.webp?v=2', w: 880, h: 1814, alt: 'A SIP that is about to bounce, with a top-up drafted.' },
+            { at: 'a', src: 'assets/img/punch/phone/a3-food.webp?v=2', w: 880, h: 1814, alt: 'Ask Punch, answering a food budget question.' },
+            { at: 'a', src: 'assets/img/punch/phone/l3-uber-replied.webp?v=2', w: 880, h: 1814, alt: 'A refund followed live on the Lock Screen.' },
           ],
         },
         study: {
