@@ -395,6 +395,7 @@
       raf = 0;
       var vh = innerHeight, tops = list.map(function (s) { return s.box.getBoundingClientRect().top; }), ends = list.map(function (s) { return s.sheet.getBoundingClientRect(); }), lids = ends.map(function (r) { return r.top; });
       var bands = dark.map(function (d) { return [d.getBoundingClientRect().top + 20, d.querySelector('.ps-sheet').getBoundingClientRect().top]; });
+      if (list[0].el.dataset.ink === 'dark') bands.push([tops[0] + 20, lids[0]]);
       var mids = inks.map(function (a) { var r = a.getBoundingClientRect(); return r.top + r.height / 2; }), rr = rail.getBoundingClientRect();
       var app = col.querySelector('[data-part="app"]'), phones = app && app.shadowRoot && app.shadowRoot.querySelector('.phones'), row = phones && rr.height > 90 && rr.width < 400 ? phones.getBoundingClientRect() : null;
       var over = function (y) { return bands.some(function (b) { return y >= b[0] && y <= b[1]; }); };
