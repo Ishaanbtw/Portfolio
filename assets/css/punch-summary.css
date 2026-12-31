@@ -3,7 +3,7 @@
 /* the stretch of scroll that plays the book; the reading rises after it */
 body[data-project="punch"] .ps--summary + .ps-sheet { margin-top: 210vh; margin-top: 210svh; }
 @media (prefers-reduced-motion: reduce) { body[data-project="punch"] .ps--summary + .ps-sheet { margin-top: 12svh; } }
-.pv { position: absolute; inset: 0; z-index: 2; overflow: hidden; --u: inherit; font-family: 'Satoshi', 'Geist', system-ui, sans-serif; color: #fff; background: #5b4232; user-select: none; -webkit-user-select: none; }
+.pv { position: absolute; inset: 0; z-index: 2; overflow: hidden; font-family: 'Satoshi', 'Geist', system-ui, sans-serif; color: #fff; background: #5b4232; user-select: none; -webkit-user-select: none; }
 .pv img, .pv canvas { max-width: none; }
 .pv button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pv :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

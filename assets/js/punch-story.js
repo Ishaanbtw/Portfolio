@@ -286,7 +286,7 @@
     var raf = 0, dark = [col.querySelector('#overview'), col.querySelector('#research')];
     function draw() {
       raf = 0;
-      var vh = innerHeight, tops = list.map(function (s) { return s.box.getBoundingClientRect().top; }), ends = list.map(function (s) { return s.sheet.getBoundingClientRect(); }), lids = ends.map(function (r) { return r.top; });
+      var vh = innerHeight, tops = list.map(function (s) { return s.box.getBoundingClientRect().top; }), ends = list.map(function (s) { return s.sheet.getBoundingClientRect(); }), lids = ends.map(function (r) { return r.top; }), feet = list.map(function (s) { return s.el.getBoundingClientRect().bottom; });
       var bands = dark.map(function (d) { return [d.getBoundingClientRect().top + 20, d.querySelector('.ps-sheet').getBoundingClientRect().top]; });
       if (list[0].el.dataset.ink === 'dark') bands.push([tops[0] + 20, lids[0]]);
       var mids = inks.map(function (a) { var r = a.getBoundingClientRect(); return r.top + r.height / 2; }), rr = rail.getBoundingClientRect();
@@ -298,9 +298,8 @@
         if (!on && !(t <= 0 && !s.seen)) return;
         /* a scene never reaches its sheet's bottom corners: what shows there is
            the next section. Its foot is cut while the sheet still covers it */
-        var foot = Math.max(0, Math.min(vh, ends[i].bottom) - ends[i].bottom + 160); foot = ends[i].top < vh - foot ? foot : 0;
+        var foot = Math.max(0, feet[i] - ends[i].bottom + 160); foot = ends[i].top < vh - foot ? foot : 0;
         if (foot !== s.foot) { s.foot = foot; s.el.style.clipPath = foot ? 'inset(0 0 ' + foot + 'px 0)' : ''; }
-        s.el.style.setProperty('--e', clamp(1 - t / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--c', clamp(1 - lids[i] / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--u', clamp(vh - lids[i], 0, vh).toFixed(1) + 'px');
         if (!s.seen && t < vh * .95) { s.seen = true; if (!still.matches) { s.el.classList.add('is-in'); ARRIVE[s.id](s); } }
       });
       inks.forEach(function (a, i) { a.dataset.over = over(mids[i]) ? 'dark' : 'light'; a.dataset.hid = row && mids[i] > row.top - 2 && mids[i] < row.bottom - 62 ? '1' : '0'; });
