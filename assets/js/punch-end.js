@@ -178,7 +178,7 @@
     punch.addEventListener('click', function () { if (seen) jump(false); });
   }
 
-  window.PunchEnd = { still: still };
+  window.PunchEnd = { still: still, parts: { body: body, cheeks: cheeks, FACE: FACE, svg: svg, BOX: BOX } };
   function find() { var c = document.querySelector('body[data-project="punch"] .endcard'); if (c) start(c); }
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-project'] });
   find();

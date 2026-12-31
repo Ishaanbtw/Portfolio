@@ -26223,8 +26223,6 @@
   }
   function cur() { const ls = links(); const i = ls.findIndex((a) => a.classList.contains('is-active')); return i < 0 ? 0 : i; }
   function past() {
-    /* Punch shows one page at a time, and only its first has the film (punch-pages.js) */
-    if (document.documentElement.classList.contains('pp-in')) return true;
     const hero = $('.fhero') || $('.phero') || $('.film .scn');
     const h = hero ? hero.getBoundingClientRect().height : innerHeight;
     return scrollY > Math.min(h, innerHeight) * 0.6;

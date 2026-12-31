@@ -11,26 +11,26 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=3';
+const CSS = 'assets/css/punch.css?v=4';
 const PARTS = {
-'app': `<div class="wrap">
+'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
+  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
+</section>
+<div class="wrap">
 
   <section class="hero">
     <div>
-      <h1 role="heading" aria-level="2">An AI money agent for India that plans ahead, and always asks first.</h1>
+      <h1 role="heading" aria-level="2">Watch it work, start to finish.</h1>
       <p class="sub">Most Indians let AI explain their money. Only about one in five trust it to move it. Punch earns that trust: it runs the money checks people already do by hand, shows what it saw, drafts a plan, and nothing moves until you say yes.</p>
       <div class="row" style="margin-top:24px">
-        <a class="btn" id="try" href="#flows"><svg class="ic"><use href="assets/img/punch/icons.svg#i-play"/></svg>Watch the flows</a>
-        <a class="btn grey" href="#summary"><svg class="ic"><use href="assets/img/punch/icons.svg#i-doc"/></svg>Read the summary</a>
+        <a class="btn" id="reelcard" href="assets/media/punch/punch-reel.mp4"><svg class="ic"><use href="assets/img/punch/icons.svg#i-play"/></svg>Watch the 3 minute reel</a>
+        <a class="btn grey" href="#try"><svg class="ic"><use href="assets/img/punch/icons.svg#i-phone"/></svg>Try the app</a>
       </div>
       <p class="small" id="try-app" style="margin-top:14px">Designed and built by me as a working iOS app in Expo. Every flow here is recorded from the app itself; the numbers are mock data.</p>
     </div>
     <video src="assets/media/punch/punch-reel.mp4" poster="assets/media/punch/reel-poster.jpg" controls playsinline preload="metadata"></video>
   </section>
 </div>
-<section class="phones" aria-label="Punch flows, recorded in the iOS app">
-  <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
-</section>
 <div class="wrap">
 
   <h2 id="flows">Five flows, recorded in the app</h2>
@@ -78,16 +78,6 @@ const PARTS = {
     </article>
   </div>
 
-  <h2>Everything, in one place</h2>
-  <div class="grid">
-    <a class="card" href="#flows" id="card-app"><span class="tile"><svg class="ic"><use href="assets/img/punch/icons.svg#i-phone"/></svg></span><span class="n">01 · Watch</span><span class="t">The iOS app, in five flows</span><span class="d">Built in Expo with live Rive animations. The payday plan, a SIP bounce stopped, Ask Punch, an Uber refund and onboarding, recorded in the app.</span><span class="go">Watch the flows<i><svg class="ic"><use href="assets/img/punch/icons.svg#i-arrow"/></svg></i></span></a>
-    <a class="card" id="reelcard" href="assets/media/punch/punch-reel.mp4"><span class="tile"><svg class="ic"><use href="assets/img/punch/icons.svg#i-play"/></svg></span><span class="n">02 · Watch</span><span class="t">The story, in 3 minutes</span><span class="d">The problem, the research, the process, and every feature in the real UI.</span><span class="go">Watch the reel<i><svg class="ic"><use href="assets/img/punch/icons.svg#i-arrow"/></svg></i></span></a>
-    <a class="card" href="#summary"><span class="tile"><svg class="ic"><use href="assets/img/punch/icons.svg#i-doc"/></svg></span><span class="n">03 · Read</span><span class="t">Summary</span><span class="d">The problem, the insight, what Punch does, how it earns trust, and how it was made.</span><span class="go">Read the summary<i><svg class="ic"><use href="assets/img/punch/icons.svg#i-arrow"/></svg></i></span></a>
-    <a class="card" id="figma" href="#figma"><span class="tile"><svg class="ic"><use href="assets/img/punch/icons.svg#i-figma"/></svg></span><span class="n">04 · Inspect</span><span class="t">Figma file</span><span class="d">The app flows and the process behind them, in the working file. View only.</span><span class="go">About the file<i><svg class="ic"><use href="assets/img/punch/icons.svg#i-arrow"/></svg></i></span></a>
-    <a class="card" href="#journey"><span class="tile"><svg class="ic"><use href="assets/img/punch/icons.svg#i-map"/></svg></span><span class="n">05 · Follow</span><span class="t">User journey map</span><span class="d">Every screen of every flow, step by step, including the error and edge states.</span><span class="go">Open the map<i><svg class="ic"><use href="assets/img/punch/icons.svg#i-arrow"/></svg></i></span></a>
-    <a class="card" href="#research"><span class="tile"><svg class="ic"><use href="assets/img/punch/icons.svg#i-search"/></svg></span><span class="n">06 · Understand</span><span class="t">Research</span><span class="d">Competitors in India and the US, why trust is the real problem, the Account Aggregator rails and the gaps Punch owns.</span><span class="go">Read the research<i><svg class="ic"><use href="assets/img/punch/icons.svg#i-arrow"/></svg></i></span></a>
-  </div>
-
   <h2>A look inside</h2>
   <div class="strip">
     <img src="assets/img/punch/map/h1-home.jpg" alt="Home: Punch noticed" loading="lazy">
@@ -104,7 +94,6 @@ const PARTS = {
 </div>`,
 
 'summary': `<div class="wrap narrow">
-  <h1 role="heading" aria-level="2">Punch: an AI money agent for India that plans ahead, and always asks first.</h1>
   <p class="meta">Ishaan Gupta · Product design exploration, done in 5 days: AI-native personal finance · Dec 2026</p>
 
   <h2>The problem</h2>
@@ -149,7 +138,7 @@ const PARTS = {
   <ul>
     <li><b>Show the work before asking.</b> Every card says what Punch checked and why, keeps its key numbers, and can be dismissed. Punch can be wrong.</li>
     <li><b>One loud thing per screen.</b> Calm black, white and grey. Colour lives in the Punch character, the illustrations and the bank cards.</li>
-    <li><b>Success is Punch in a party hat</b>, not a green tick. Problems are shown in black with a clear action, never in alarm red.</li>
+    <li><b>Success is Punch in a party hat, not a green tick.</b> Problems are shown in black with a clear action, never in alarm red.</li>
     <li><b>Real data, densely.</b> Real bank marks, account numbers shown as ** 4821, and real-looking amounts and dates.</li>
     <li><b>A character, not a chatbot.</b> Punch is a small clay blob animated in Rive. It reacts while it works and never fills the screen.</li>
   </ul>
@@ -171,7 +160,6 @@ const PARTS = {
 </div>`,
 
 'research': `<div class="wrap narrow">
-  <h1 role="heading" aria-level="2">Research: the pieces exist in India, but nobody has joined them.</h1>
   <p class="meta">Desk research, Dec 2026: Claude and Google Scholar, news, and every competitor I could find. The full boards are in the Figma file.</p>
 
   <h2>In short</h2>
@@ -225,12 +213,12 @@ const PARTS = {
   <h2>From the research board</h2>
   <p>The working boards from the Figma file, as I made them: the first desk research, the mind map, the stickies I clubbed into piles, who is already doing what, and the 41 everyday problems.</p>
   <div class="boards">
-    <figure class="wide"><a href="assets/img/punch/boards/boards.jpg" target="_blank"><img src="assets/img/punch/boards/boards.jpg" loading="lazy" alt="Seven dark research boards"></a><figcaption><b>First look.</b> Seven boards on day one: what Claude can see, India's account aggregator, consent, the pieces that exist, and seven gaps.</figcaption></figure>
-    <figure><a href="assets/img/punch/boards/mindmap.jpg" target="_blank"><img src="assets/img/punch/boards/mindmap.jpg" loading="lazy" alt="Mind map"></a><figcaption><b>Mind map.</b> Does a money app in India need an agent? Who, how they manage today, where money pauses, why, and trust.</figcaption></figure>
-    <figure><a href="assets/img/punch/boards/hmw.jpg" target="_blank"><img src="assets/img/punch/boards/hmw.jpg" loading="lazy" alt="Stickies clubbed into piles"></a><figcaption><b>Numbers to "how might we".</b> Each pair of numbers became a question, then I clubbed them into piles.</figcaption></figure>
-    <figure><a href="assets/img/punch/boards/who.jpg" target="_blank"><img src="assets/img/punch/boards/who.jpg" loading="lazy" alt="Competitors and evidence"></a><figcaption><b>Who is close, and why nobody acts.</b> Ask Google Pay, PhonePe, CRED, Jupiter; trust, auto-debits, regulators, real reviews.</figcaption></figure>
-    <figure><a href="assets/img/punch/boards/evidence.jpg" target="_blank"><img src="assets/img/punch/boards/evidence.jpg" loading="lazy" alt="The problem board"></a><figcaption><b>The evidence.</b> Audience size, how people manage today, what goes wrong, and where money pauses.</figcaption></figure>
-    <figure class="wide"><a href="assets/img/punch/boards/affinity.jpg" target="_blank"><img src="assets/img/punch/boards/affinity.jpg" loading="lazy" alt="Affinity map"></a><figcaption><b>Affinity map.</b> 41 everyday money problems in 9 themes, each tagged with the agent test it passes.</figcaption></figure>
+    <figure class="wide"><a href="assets/img/punch/boards/boards.jpg" target="_blank"><img width="2400" height="541" src="assets/img/punch/boards/boards.jpg" loading="lazy" alt="Seven dark research boards"></a><figcaption><b>First look.</b> Seven boards on day one: what Claude can see, India's account aggregator, consent, the pieces that exist, and seven gaps.</figcaption></figure>
+    <figure><a href="assets/img/punch/boards/mindmap.jpg" target="_blank"><img width="1600" height="1725" src="assets/img/punch/boards/mindmap.jpg" loading="lazy" alt="Mind map"></a><figcaption><b>Mind map.</b> Does a money app in India need an agent? Who, how they manage today, where money pauses, why, and trust.</figcaption></figure>
+    <figure><a href="assets/img/punch/boards/hmw.jpg" target="_blank"><img width="1600" height="1248" src="assets/img/punch/boards/hmw.jpg" loading="lazy" alt="Stickies clubbed into piles"></a><figcaption><b>Numbers to "how might we".</b> Each pair of numbers became a question, then I clubbed them into piles.</figcaption></figure>
+    <figure><a href="assets/img/punch/boards/who.jpg" target="_blank"><img width="1600" height="1464" src="assets/img/punch/boards/who.jpg" loading="lazy" alt="Competitors and evidence"></a><figcaption><b>Who is close, and why nobody acts.</b> Ask Google Pay, PhonePe, CRED, Jupiter; trust, auto-debits, regulators, real reviews.</figcaption></figure>
+    <figure><a href="assets/img/punch/boards/evidence.jpg" target="_blank"><img width="1200" height="1594" src="assets/img/punch/boards/evidence.jpg" loading="lazy" alt="The problem board"></a><figcaption><b>The evidence.</b> Audience size, how people manage today, what goes wrong, and where money pauses.</figcaption></figure>
+    <figure class="wide"><a href="assets/img/punch/boards/affinity.jpg" target="_blank"><img width="1600" height="636" src="assets/img/punch/boards/affinity.jpg" loading="lazy" alt="Affinity map"></a><figcaption><b>Affinity map.</b> 41 everyday money problems in 9 themes, each tagged with the agent test it passes.</figcaption></figure>
   </div>
 
   <h2>Gaps Punch owns</h2>
@@ -279,17 +267,14 @@ const PARTS = {
 </div>`,
 
 'journey': `<div class="wrap narrow">
-  <h1 role="heading" aria-level="2">User journey map</h1>
-  <p class="sub">Every screen of every flow, step by step, including the error and edge states.</p>
+  <p class="lead">Every screen of every flow, step by step, including the error and edge states.</p>
   <div class="mapbar"><span class="small"></span><a class="btn grey" href="/punch-journey" target="_blank" rel="noopener"><svg class="ic"><use href="assets/img/punch/icons.svg#i-out"/></svg>Open full screen</a></div>
   <iframe class="map" src="punch-journey" title="Punch journey map" loading="lazy"></iframe>
 </div>`,
 
 'figma': `<div class="wrap narrow">
-  <header style="padding:0 0 8px">
-  <p class="meta">Figma · view only</p>
-    <h1 role="heading" aria-level="2">The Figma file</h1>
-    <p class="sub">The app flows and the process behind them live in one working file. It opens on a Start here page that points to the right places.</p>
+  <header>
+    <p class="lead">The app flows and the process behind them live in one working file. It opens on a Start here page that points to the right places.</p>
   </header>
   <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px">
     <div class="card" style="min-height:0"><span class="tile"><svg class="ic"><use href="assets/img/punch/icons.svg#i-phone"/></svg></span><span class="t">App flows</span><span class="d">Every screen of the live app in 11 flows, with failure states, plus the final flows as editable layers.</span></div>
@@ -324,7 +309,7 @@ const PARTS = {
   </div>
 </div>`,
 
-'tools': `<div class="wrap narrow">
+'tools': `<div class="wrap narrow" data-k="tools">
   <h1 role="heading" aria-level="2">What I used, and what for</h1>
   <p>Five days only works if the tools carry the slow parts. AI sped up the reading and the building. The calls about trust, tone and what to leave out stayed with me.</p>
   <h2>Research</h2>
@@ -391,10 +376,10 @@ const follow = (root) => root.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
   if (!a || a.id === 'reelcard' || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const id = a.getAttribute('href').slice(1);
-  if (id === 'reel') { e.preventDefault(); if (openReel) openReel(e); else { document.addEventListener('punch-ready', () => openReel && openReel(e), { once: true }); PunchPages.open('the-app', { how: 'fade', push: true }); } return; }
+  if (id === 'reel') { e.preventDefault(); if (openReel) openReel(e); else { document.addEventListener('punch-ready', () => openReel && openReel(e), { once: true }); PunchPages.open('app', {}); } return; }
   const inner = root.getElementById(id);
   if (inner) e.preventDefault();
-  else { if (window.PunchPages && PunchPages.open(id, { how: 'fade', push: true, focus: true })) e.preventDefault(); return; }
+  else { if (window.PunchPages && PunchPages.open(id, { push: true })) e.preventDefault(); return; }
   scrollTo({ top: scrollY + inner.getBoundingClientRect().top - 48, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 
@@ -615,7 +600,7 @@ const settle = (root) => {
     setTimeout(() => a.finish(), wait + 900);
     const n = el.matches('.stat > div') && el.querySelector('b'); if (n) count(n, wait);
   }));
-  root.querySelectorAll('h1, h2, .hero .sub, .meta, .card, .stat > div, .boards figure, .flow, .mapbar, .map').forEach((el) => io.observe(el));
+  root.querySelectorAll('h1, h2, .hero .sub, .meta, .lead, .card, .stat > div, .ch-cards li, .ch-gaps li, .ch-flows tr, .ch-quote, .boards figure, .flow, .mapbar, .map').forEach((el) => io.observe(el));
 };
 /* "55.5 cr", "68%", "~20%": the number runs up once and ends on its own text */
 const count = (el, delay) => {
@@ -630,15 +615,33 @@ const count = (el, delay) => {
   requestAnimationFrame(f);
 };
 
+/* Every chapter gets its own page design. The old pages are one long run of
+   heading, words, heading, words; here each heading and what follows it become
+   one block, and the block says how it wants to be laid out (punch.css). */
+const LAYOUT = {
+  summary: ['numbers', 'quote', 'side', 'flows', 'cards', 'side', 'side', 'side small'],
+  research: ['cards', 'full', 'night', 'full', 'gaps', 'side', 'cards', 'side small'],
+};
+const compose = (root, k) => {
+  const plan = LAYOUT[k], wrap = root.querySelector('.wrap'); if (!plan) return;
+  [...wrap.querySelectorAll(':scope > h2')].forEach((h, i) => {
+    const s = document.createElement('section'), b = document.createElement('div');
+    s.className = 'ch ch-' + (plan[i] || 'side').replace(' ', ' ch-'); b.className = 'ch-b';
+    let n = h.nextSibling; h.before(s);
+    while (n && !(n.nodeType === 1 && n.tagName === 'H2')) { const x = n.nextSibling; b.append(n); n = x; }
+    s.append(h, b);
+    b.querySelectorAll('li').forEach((li) => { const f = [...li.childNodes].find((x) => x.nodeType === 1 || x.textContent.trim()); li.classList.toggle('hb', !!f && f.nodeName === 'B'); });
+  });
+};
+
 customElements.define('punch-part', class extends HTMLElement {
   connectedCallback() {
     if (this.shadowRoot) return;
     const k = this.dataset.part, root = this.attachShadow({ mode: 'open' });
     this.style.visibility = 'hidden';                 // until its styles are in
     root.innerHTML = '<link rel="stylesheet" href="' + CSS + '">' + PARTS[k];
-    /* a part measures itself when it starts, so it waits until its page is shown */
+    compose(root, k);
     const start = () => {
-      if (!this.offsetWidth) { document.addEventListener('punch-page', start, { once: true }); return; }
       if (START[k]) START[k](root); settle(root); if (k === 'app') document.dispatchEvent(new Event('punch-ready'));
     };
     const go = () => { this.style.visibility = ''; follow(root); start(); };

@@ -3074,7 +3074,7 @@ window.SITE = {
           back: { label: 'BACK', href: 'index.html' },
           sections: [
             { id: 'overview', nav: 'Overview', eyebrow: 'Overview', tone: 'dark',
-              heading: 'A money agent that asks first',
+              heading: 'A money agent that asks first.',
               body: [
                 'AI can already explain your money. Few people trust it to move that money. Punch is my answer to the space in between: an agent for India that <b>watches, plans ahead, shows its work, and only acts after your yes</b>.',
                 'It took five days to get from a blank page to a working app: the research, the behaviour, the character, the interface and the build.',
@@ -3087,24 +3087,16 @@ window.SITE = {
                   { label: 'Surfaces', values: ['iOS app', 'Lock Screen', 'Widgets'] },
                   { label: 'Data', values: ['Sample accounts'] },
                 ] },
-                { type: 'ticker', path: 'assets/img/punch/screens/', card: 190, speed: 60,
-                  caption: 'Screens from the working app.',
-                  rows: [[
-                    'h1-home.webp', 'p1-learned.webp', 'p2-setup.webp', 'p4-approve.webp', 'p6-done.webp',
-                    's1-review.webp', 's3-done.webp', 'u1-review.webp', 'n1-review.webp', 'a2-think.webp',
-                    'a3-food.webp', 'a5-emi.webp', 'o5b-choose-added.webp', 'o6-linked.webp', 'l3-uber-replied.webp',
-                    'l8-widgets.webp',
-                  ]] },
+                { type: 'raw', key: 'punch-ch-app' },
               ] },
 
-            /* From here down is the original Punch site, in its own look. Each
-               part's markup is in punch-study.js; its styles in punch.css. They are
-               shown one at a time, see punch-pages.js. */
-            { id: 'the-app', nav: 'The app', blocks: [ { type: 'raw', key: 'punch-app' }, { type: 'raw', key: 'punch-try' } ] },
-            { id: 'summary', nav: 'Summary', blocks: [ { type: 'raw', key: 'punch-summary' }, { type: 'raw', key: 'punch-tools' } ] },
-            { id: 'research', nav: 'Research', blocks: [ { type: 'raw', key: 'punch-research' } ] },
-            { id: 'journey', nav: 'Journey map', blocks: [ { type: 'raw', key: 'punch-journey' } ] },
-            { id: 'figma', nav: 'Figma', blocks: [ { type: 'raw', key: 'punch-figma' } ] },
+            /* Every chapter below opens on a full screen scene (punch-story.js),
+               then the original Punch site's page rises over it (punch-study.js,
+               punch.css). One ordinary scroll from top to bottom. */
+            { id: 'summary', nav: 'Summary', blocks: [ { type: 'raw', key: 'punch-ch-summary' } ] },
+            { id: 'research', nav: 'Research', blocks: [ { type: 'raw', key: 'punch-ch-research' } ] },
+            { id: 'journey', nav: 'Journey map', blocks: [ { type: 'raw', key: 'punch-ch-journey' } ] },
+            { id: 'figma', nav: 'Figma', blocks: [ { type: 'raw', key: 'punch-ch-figma' } ] },
           ],
         } },
       /* ------------------------------------------------------------- X0 Cards
