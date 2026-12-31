@@ -33,8 +33,8 @@ svg.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .scr .s{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:15px}
 .phone{margin-top:12px;width:180px;height:391px;cursor:pointer;transition:transform .15s;filter:none}
 .phone:hover{transform:translateY(-3px)}
-.phone img{width:180px;height:371px;margin:10px 0;display:block;border-radius:30px/29px;box-shadow:0 14px 26px -12px rgba(20,20,10,.3);pointer-events:none;user-select:none}
-.scr.mini{width:140px}.scr.mini .phone{width:140px;height:304px}.scr.mini .phone img{width:140px;height:289px;margin:7.5px 0;border-radius:23px}
+.phone canvas{width:180px;height:371px;margin:10px 0;display:block;border-radius:30px/29px;box-shadow:0 14px 26px -12px rgba(20,20,10,.3);pointer-events:none;user-select:none}
+.scr.mini{width:140px}.scr.mini .phone{width:140px;height:304px}.scr.mini .phone canvas{width:140px;height:289px;margin:7.5px 0;border-radius:23px}
 .flag{position:absolute;right:-6px;top:52px;width:12px;height:12px;border-radius:6px;background:var(--errlab);box-shadow:0 0 0 3px var(--bg)}
 .chipb{margin-top:12px;height:28px;padding:0 12px;border-radius:14px;border:0;background:var(--chip);color:var(--ink);font-size:12px;display:inline-flex;align-items:center;gap:6px}
 .hex{position:absolute;width:150px;height:72px;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.25;padding:0 26px}
@@ -100,7 +100,8 @@ svg.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 #tools{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:4px;height:40px;padding:0 6px 0 4px;border-radius:20px;background:var(--card);border:1px solid var(--frame);box-shadow:var(--shadow)}
 #tools select{height:32px;border:0;background:transparent;color:var(--ink);font:inherit;padding:0 8px;max-width:220px}
 @media (max-width:640px){#mini{display:none}#tools{left:16px;right:16px;transform:none;bottom:auto;top:64px;justify-content:space-between}#zoom{right:16px;bottom:16px}#tools select{max-width:none;flex:1}header .in{padding:0 16px}header .links a{padding:0 8px;font-size:12px}}
-#vp{background-image:radial-gradient(circle,var(--dot) .6px,transparent .9px);background-size:14px 14px}
+/* two grids of dots: the finer one fades in as you zoom, so no dots pop */
+#vp{background-image:radial-gradient(circle,var(--dot) .6px,transparent .9px),radial-gradient(circle,color-mix(in srgb,var(--dot) var(--fine,0%),transparent) .6px,transparent .9px)}
 :root{--dot:rgba(0,0,0,.09)}html.dark{--dot:rgba(255,255,255,.07)}
 .tback{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:16px;color:var(--ink);text-decoration:none;font-size:13px}
 .tback:hover{background:var(--chip)}
@@ -108,7 +109,12 @@ svg.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .tsep{width:1px;height:18px;background:var(--frame);margin:0 2px}
 /* Inside the case study: no header or Home, a plain wheel or a vertical swipe belongs to the page */
 .emb header,.emb .tback,.emb .tsep{display:none}
-.emb #vp{touch-action:pan-y}
+.emb #vp{touch-action:pan-y pinch-zoom}
+/* on a phone the page keeps the scroll until you ask to move around the map */
+#hand{display:none}
+@media (hover:none){.emb #hand{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border:0;border-radius:20px;background:#111;color:#fff;font:500 14px/1 inherit;font-family:inherit;box-shadow:var(--shadow)}
+.emb.move #vp{touch-action:none}
+.dark #hand{background:#fff;color:#111}}
 .emb #outline,.emb #side{top:40px}
 @media (max-width:640px){.emb #tools{top:14px}}
 @media (max-width:340px){#tools{left:12px;right:12px}#tools select{min-width:0;width:0}}
@@ -124,6 +130,7 @@ svg.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 <div id="vp"><div id="world"><svg class="edges" id="edges"></svg></div></div>
 <div id="mini" title="Minimap: click to move there"><canvas id="mc"></canvas></div>
 <div id="zoom"><div class="pill"><button id="zo" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><span id="zl">Zoom</span><button id="zi" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div><button class="sq" id="fit" aria-label="Fit all"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+<button id="hand" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span>Move around</span></button>
 <div id="focus" role="dialog" aria-modal="true">
   <nav id="outline"></nav>
   <div id="stage"><div id="bigphone"><img id="bigimg" alt=""></div></div>
@@ -279,7 +286,7 @@ const ROWT=[]; // titles
 let Y=150;
 // Row A: onboarding
 ROWT.push({f:0,x:330,y:Y-118});
-note('start','How to read this',['Every screen is a live capture of the Expo app','(iPhone 18 Pro size, light, en-IN, demo data).','Grey lines: the happy path. Red: failures.','Click any screen to step through it.'],40,Y+TOP+12+H/2-60);
+note('start','How to read this',['Every screen is a live capture of the Expo app','(iPhone 18 Pro size, light, en-IN, demo data).','Grey lines: the happy path. Red: failures.','Click any screen to step through it.'],-32,Y+TOP+12+H/2-60);
 let xEnd=seq(Y,330,['o0a','o0b','o1','o2','o2b','o2c','o2d','o3',['h','code','Code matches?'],'o4','o5b','o5c','o6','o7','o6b','h1']);
 const PA={id:'pA',title:'Onboarding states & errors',items:['o2f','o3e','o5'],x:N.o2c.x-40,y:Y+H+TOP+110};
 // panel A content
@@ -357,7 +364,7 @@ ROWT.forEach(r=>{const f=FLOWS[r.f];html+=`<div class="rowt" style="left:${r.x}p
 [PA,PB].forEach(P=>{html+=`<div class="panel" style="left:${P.x}px;top:${P.y}px;width:${P.w}px;height:${P.h}px"><div class="ph">${esc(P.title)} <span>${P.items.length} screens</span></div></div>`;});
 const hasX=id=>(NOTES[id]||[]).some(n=>n[0]==='x');
 for(const [id,n] of Object.entries(N)){
-  if(n.kind==='scr'){const s=SCR[id];html+=`<div class="scr ${n.mini?'mini':''}" style="left:${n.x}px;top:${n.y}px"><div class="t">${esc(s[1])}</div><div class="s">${esc(s[2])}</div><div class="phone" data-k="${id}" role="button" tabindex="0" aria-label="Open ${esc(s[1])}"><img src="assets/img/punch/phone/${s[0]}.webp" alt="" loading="lazy" decoding="async"></div>${hasX(id)?'<i class="flag" title="Has a mismatch"></i>':''}</div>`;}
+  if(n.kind==='scr'){const s=SCR[id];html+=`<div class="scr ${n.mini?'mini':''}" style="left:${n.x}px;top:${n.y}px"><div class="t">${esc(s[1])}</div><div class="s">${esc(s[2])}</div><div class="phone" data-k="${id}" role="button" tabindex="0" aria-label="Open ${esc(s[1])}"><canvas width="1" height="1" data-p="${id}"></canvas></div>${hasX(id)?'<i class="flag" title="Has a mismatch"></i>':''}</div>`;}
   else if(n.kind==='hex'){html+=`<div class="hex" style="left:${n.x}px;top:${n.y}px"><svg viewBox="0 0 150 72"><polygon points="22,1 128,1 149,36 128,71 22,71 1,36"/></svg><span>${esc(n.text)}</span></div>`;}
   else{html+=`<div class="note ${n.small?'small':''} ${n.err?'err':''}" style="left:${n.x}px;top:${n.y}px"><b>${esc(n.title)}</b><div>${n.lines.map(esc).join('<br>')}</div></div>`;}
 }
@@ -391,24 +398,48 @@ BX[2]+=60;BX[3]+=60;
 svg.setAttribute('width',BX[2]);svg.setAttribute('height',BX[3]);
 // ---------- pan / zoom ----------
 const EMB=document.documentElement.classList.contains('emb'),HEAD=EMB?0:60;
-const vp=document.getElementById('vp');let k=1,tx=0,ty=0;
-function apply(anim){world.style.transition=anim===2?'transform 1.8s cubic-bezier(.45,0,.15,1)':anim?'transform .45s cubic-bezier(.2,.7,.2,1)':'none';world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;{let g=14*k;while(g<10)g*=2;while(g>20)g/=2;const vs=document.getElementById('vp').style;vs.transition=world.style.transition.replace('transform','background-position');vs.backgroundSize=g+'px '+g+'px';vs.backgroundPosition=tx+'px '+ty+'px';}document.getElementById('zl').textContent=Math.round(k*100)+'%';drawMini();}
-function fitBox(x0,y0,w,h,anim){const vw=innerWidth,vh=innerHeight-HEAD;k=Math.min(vw/w,vh/h,1.6)*0.94;tx=(vw-w*k)/2-x0*k;ty=HEAD+(vh-h*k)/2-y0*k;apply(anim);}
+const vp=document.getElementById('vp'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let k=1,tx=0,ty=0;
+// The phones are canvases, not images: a browser unpacks an image again at every new size, and that showed as flicker while zooming.
+const PIC=n=>'assets/img/punch/phone/'+n+'.webp?v=2',DPR=Math.min(2,devicePixelRatio||1),ART=[...document.querySelectorAll('canvas[data-p]')].map(c=>({c,b:box(c.dataset.p),n:SCR[c.dataset.p][0],w:0,busy:0}));
+let calm=0,jobs=0;
+function pics(){clearTimeout(calm);calm=setTimeout(sharpen,140);}
+function sharpen(){
+ const pad=innerWidth*.6,near=a=>{const l=a.b.l*k+tx,r=a.b.r*k+tx,t=a.b.t*k+ty,b=a.b.b*k+ty;return r>-pad&&l<innerWidth+pad&&b>-pad&&t<innerHeight+pad;};
+ const list=ART.filter(near).concat(ART.filter(a=>!near(a)));
+ for(const a of list){if(jobs>=4)return;if(a.busy)continue;const px=(a.b.r-a.b.l)*k*DPR,want=near(a)&&px>400?880:400;if(a.w===want||(a.w===880&&near(a)&&px>330))continue;
+  a.busy=1;jobs++;fetch(PIC(a.n)).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{resizeWidth:want,resizeHeight:Math.round(want*1814/880),resizeQuality:'high'})).then(m=>{a.c.width=m.width;a.c.height=m.height;a.c.getContext('2d').drawImage(m,0,0);m.close();a.w=want;},()=>{a.fail=(a.fail||0)+1;if(a.fail>3)a.w=want;}).then(()=>{a.busy=0;jobs--;sharpen();});}
+}
+// One picture a frame, however fast the wheel turns. Animations move the same three numbers, so the screens, dots and small map always agree.
+let due=0,run=0;
+function paint(){due=0;world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;let g=14*k;while(g<10)g*=2;while(g>=20)g/=2;const vs=vp.style,G=2*g;
+ vs.backgroundSize=`${G}px ${G}px,${g}px ${g}px`;vs.backgroundPosition=`${tx-G/2}px ${ty-G/2}px,${tx-g/2}px ${ty-g/2}px`;vs.setProperty('--fine',Math.round((g-10)*10)+'%');
+ document.getElementById('zl').textContent=Math.round(k*100)+'%';drawMini();pics();}
+const ask=()=>{if(!due)due=requestAnimationFrame(paint);};
+let from=[1,0,0];const halt=()=>{if(run){cancelAnimationFrame(run);run=0;}};
+function apply(anim){if(!anim||reduce.matches){halt();ask();return;}
+ halt();const a=from,b=[k,tx,ty],ms=anim===2?1800:450,t0=performance.now(),ez=anim===2?u=>u<.5?4*u*u*u:1-Math.pow(2-2*u,3)/2:u=>1-Math.pow(1-u,3);
+ const tick=n=>{const u=Math.min(1,Math.max(0,(n-t0)/ms)),e=ez(u);k=a[0]+(b[0]-a[0])*e;tx=a[1]+(b[1]-a[1])*e;ty=a[2]+(b[2]-a[2])*e;paint();run=u<1?requestAnimationFrame(tick):0;};k=a[0];tx=a[1];ty=a[2];run=requestAnimationFrame(tick);}
+function fitBox(x0,y0,w,h,anim){halt();from=[k,tx,ty];const vw=innerWidth,vh=innerHeight-HEAD;k=Math.min(vw/w,vh/h,1.6)*0.94;tx=(vw-w*k)/2-x0*k;ty=HEAD+(vh-h*k)/2-y0*k;apply(anim);}
 function fitAll(anim){fitBox(BX[0],BX[1],BX[2]-BX[0],BX[3]-BX[1],anim);}
-function zoomAt(f,cx,cy){const nk=Math.min(3,Math.max(.06,k*f));tx=cx-(cx-tx)*(nk/k);ty=cy-(cy-ty)*(nk/k);k=nk;apply();}
+function zoomAt(f,cx,cy){halt();const nk=Math.min(3,Math.max(.06,k*f));tx=cx-(cx-tx)*(nk/k);ty=cy-(cy-ty)*(nk/k);k=nk;apply();}
 vp.addEventListener('wheel',e=>{if(EMB&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();if(e.ctrlKey||e.metaKey){zoomAt(Math.exp(-e.deltaY*0.01),e.clientX,e.clientY);}else{tx-=e.deltaX;ty-=e.deltaY;apply();}},{passive:false});
 let drag=null,moved=false;
 const pts=new Map();let pinch=null;
-vp.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.setPointerCapture(e.pointerId);
+vp.addEventListener('pointerdown',e=>{halt();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.setPointerCapture(e.pointerId);
   if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};drag=null;moved=true;}
   else if(pts.size===1){drag={x:e.clientX,y:e.clientY,tx,ty};moved=false;}});
 vp.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
     tx+=mx-pinch.mx;ty+=my-pinch.my;zoomAt(d/pinch.d,mx,my);pinch={d,mx,my};return;}
-  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;vp.classList.add('drag');}tx=drag.tx+dx;ty=drag.ty+dy;apply();});
+  if(!drag)return;if(e.pointerType==='touch'&&EMB&&!document.documentElement.classList.contains('move')){if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>8)moved=true;return;}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;vp.classList.add('drag');}tx=drag.tx+dx;ty=drag.ty+dy;apply();});
 const endPt=e=>{const had=pts.has(e.pointerId);pts.delete(e.pointerId);vp.classList.remove('drag');
   if(pinch){if(pts.size<2)pinch=null;if(pts.size===1){const [a]=[...pts.values()];drag={x:a.x,y:a.y,tx,ty};}else drag=null;return;}
   const was=drag;drag=null;if(had&&was&&!moved&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const p=el&&el.closest('.phone');if(p)openFocus(p.dataset.k);}};
+// phone, inside the case study: "Move around" hands the finger to the map, "Done" (or leaving the map) hands it back to the page
+const hand=document.getElementById('hand'),setMove=on=>{document.documentElement.classList.toggle('move',on);hand.setAttribute('aria-pressed',on);hand.querySelector('span').textContent=on?'Done':'Move around';};
+hand.onclick=()=>setMove(!document.documentElement.classList.contains('move'));
+if(EMB)new IntersectionObserver(q=>{if(!q[q.length-1].isIntersecting)setMove(false);},{threshold:.3}).observe(vp);
 vp.addEventListener('pointerup',endPt);vp.addEventListener('pointercancel',endPt);
 let gs=1;vp.addEventListener('gesturestart',e=>{e.preventDefault();gs=1;});
 vp.addEventListener('gesturechange',e=>{e.preventDefault();zoomAt(e.scale/gs,e.clientX,e.clientY);gs=e.scale;});
@@ -418,24 +449,24 @@ document.getElementById('zo').onclick=()=>zoomAt(0.8,innerWidth/2,innerHeight/2)
 document.getElementById('fit').onclick=()=>fitAll(true);
 // minimap
 const mc=document.getElementById('mc'),mx=mc.getContext('2d');
-function drawMini(){const r=devicePixelRatio||1,cw=160,ch=96;mc.width=cw*r;mc.height=ch*r;mx.setTransform(r,0,0,r,0,0);mx.clearRect(0,0,cw,ch);
- const s=Math.min((cw-16)/(BX[2]-BX[0]),(ch-16)/(BX[3]-BX[1])),ox=(cw-(BX[2]-BX[0])*s)/2,oy=(ch-(BX[3]-BX[1])*s)/2;
- const dark=document.documentElement.classList.contains('dark');
- mx.fillStyle=dark?'#2a2a2a':'#f0f0f0';[PA,PB].forEach(P=>mx.fillRect(ox+(P.x-BX[0])*s,oy+(P.y-BX[1])*s,P.w*s,P.h*s));
- mx.fillStyle=dark?'#555':'#c9c9c9';
- for(const n of Object.values(N)){if(n.kind!=='scr')continue;const b=box(Object.keys(N).find(q=>N[q]===n));mx.fillRect(ox+(b.l-BX[0])*s,oy+(b.t-BX[1])*s,Math.max(1.5,(b.r-b.l)*s),Math.max(2,(b.b-b.t)*s));}
+const mb=document.createElement('canvas');
+function mapBase(){const r=devicePixelRatio||1,cw=160,ch=96;for(const c of [mc,mb]){c.width=cw*r;c.height=ch*r;}const x=mb.getContext('2d');x.setTransform(r,0,0,r,0,0);
+ const s=Math.min((cw-16)/(BX[2]-BX[0]),(ch-16)/(BX[3]-BX[1])),ox=(cw-(BX[2]-BX[0])*s)/2,oy=(ch-(BX[3]-BX[1])*s)/2,dark=document.documentElement.classList.contains('dark');
+ x.fillStyle=dark?'#2a2a2a':'#f0f0f0';[PA,PB].forEach(P=>x.fillRect(ox+(P.x-BX[0])*s,oy+(P.y-BX[1])*s,P.w*s,P.h*s));
+ x.fillStyle=dark?'#555':'#c9c9c9';ART.forEach(({b})=>x.fillRect(ox+(b.l-BX[0])*s,oy+(b.t-BX[1])*s,Math.max(1.5,(b.r-b.l)*s),Math.max(2,(b.b-b.t)*s)));
+ drawMini.s={s,ox,oy,r,dark};}
+function drawMini(){if(!drawMini.s)mapBase();const {s,ox,oy,r,dark}=drawMini.s,cw=160,ch=96;mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mc.width,mc.height);mx.drawImage(mb,0,0);mx.setTransform(r,0,0,r,0,0);
  const vx=(-tx/k-BX[0])*s+ox,vy=((HEAD-ty)/k-BX[1])*s+oy,vw=innerWidth/k*s,vh=(innerHeight-HEAD)/k*s;
- mx.strokeStyle=dark?'#ddd':'#222';mx.lineWidth=1.2;mx.beginPath();mx.roundRect(Math.max(1,vx),Math.max(1,vy),Math.min(vw,cw-2),Math.min(vh,ch-2),3);mx.stroke();
- drawMini.s={s,ox,oy};}
-mc.addEventListener('click',e=>{const {s,ox,oy}=drawMini.s,r=mc.getBoundingClientRect();const wx=(e.clientX-r.left-ox)/s+BX[0],wy=(e.clientY-r.top-oy)/s+BX[1];tx=innerWidth/2-wx*k;ty=innerHeight/2-wy*k;apply(true);});
+ mx.strokeStyle=dark?'#ddd':'#222';mx.lineWidth=1.2;mx.beginPath();mx.roundRect(Math.max(1,vx),Math.max(1,vy),Math.min(vw,cw-2),Math.min(vh,ch-2),3);mx.stroke();}
+mc.addEventListener('click',e=>{halt();from=[k,tx,ty];const {s,ox,oy}=drawMini.s,r=mc.getBoundingClientRect();const wx=(e.clientX-r.left-ox)/s+BX[0],wy=(e.clientY-r.top-oy)/s+BX[1];tx=innerWidth/2-wx*k;ty=innerHeight/2-wy*k;apply(true);});
 // jump
 const jump=document.getElementById('jump');
 jump.innerHTML='<option value="">All flows</option>'+FLOWS.map(f=>`<option value="${f.k}">${esc(f.name)}</option>`).join('');
 function fitFlow(key){const f=FLOWS.find(q=>q.k===key);if(!f){fitAll(true);return;}const ids=f.items.map(i=>i.replace('-',''));const extra={onb:['start'],amb:['aHow'],pay:['pNot','pErr'],sip:['sChange'],uber:['uTrips'],net:['nKeep'],pay2:['yPin'],lockU:['lWhy','lRides']}[key]||[];let b=[1e9,1e9,-1e9,-1e9];[...ids,...extra].forEach(id=>{const q=box(id);b=[Math.min(b[0],q.l),Math.min(b[1],q.top),Math.max(b[2],q.r),Math.max(b[3],q.b)];});const t=document.getElementById('t-'+key);if(t){b[1]=Math.min(b[1],parseFloat(t.style.top));}fitBox(b[0]-40,b[1]-30,b[2]-b[0]+80,b[3]-b[1]+80,true);}
 jump.onchange=()=>{fitFlow(jump.value);history.replaceState(null,'',jump.value?'#flow='+jump.value:'#');};
 // theme
-document.getElementById('dark').onclick=()=>{document.documentElement.classList.add('dark');dark.classList.add('on');light.classList.remove('on');drawMini();};
-document.getElementById('light').onclick=()=>{document.documentElement.classList.remove('dark');light.classList.add('on');dark.classList.remove('on');drawMini();};
+document.getElementById('dark').onclick=()=>{document.documentElement.classList.add('dark');dark.classList.add('on');light.classList.remove('on');drawMini.s=0;drawMini();};
+document.getElementById('light').onclick=()=>{document.documentElement.classList.remove('dark');light.classList.add('on');dark.classList.remove('on');drawMini.s=0;drawMini();};
 // ---------- focus view ----------
 const ORDER=[];FLOWS.forEach(f=>f.items.forEach(i=>{const id=i.replace('-','');if(!ORDER.some(o=>o.id===id))ORDER.push({id,sub:i[0]==='-',f});}));
 const outline=document.getElementById('outline');
@@ -448,7 +479,7 @@ function outs(id){const r=[];for(const [a,b,l,o={}] of E){if(a!==id)continue;if(
 function ins(id){const r=[];for(const [a,b,l,o={}] of E){if(b!==id)continue;if(N[a].kind==='hex'){for(const [a2,b2,l2] of E)if(b2===a)r.push({to:a2,label:`${l2?l2+' → ':''}${N[a].text} ${l}`,err:o.err});}else if(a!=='hub')r.push({to:a,label:l,err:o.err});else r.push({to:'h1',label:'From home: '+l});}return r;}
 function goRow(x){const isScr=!!SCR[x.to];return `<div class="go ${x.err?'err':''}" ${isScr?`data-k="${x.to}"`:''}><b style="font-weight:500">${esc(nameOf(x.to))}</b><span>${esc(x.label||'')}</span></div>`;}
 function show(id){cur=id;const s=SCR[id],o=ORDER.find(q=>q.id===id),i=ORDER.indexOf(o);
- const th=document.querySelector(`.phone[data-k="${id}"] img`);document.getElementById('bigimg').src=th?th.src:'assets/img/punch/phone/'+s[0]+'.webp';document.getElementById('bigimg').alt=s[1];
+ document.getElementById('bigimg').src=PIC(s[0]);document.getElementById('bigimg').alt=s[1];
  outline.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.dataset.k===id));
  const c=outline.querySelector('a.cur');if(c)outline.scrollTo({top:outline.scrollTop+c.getBoundingClientRect().top-outline.getBoundingClientRect().top-outline.clientHeight/2,behavior:'smooth'});
  document.getElementById('prev').disabled=i<=0;document.getElementById('next').disabled=i>=ORDER.length-1;
@@ -462,7 +493,7 @@ function show(id){cur=id;const s=SCR[id],o=ORDER.find(q=>q.id===id),i=ORDER.inde
  history.replaceState(null,'','#s='+id);}
 document.getElementById('side').addEventListener('click',e=>{const g=e.target.closest('.go[data-k]');if(g)show(g.dataset.k);});
 function openFocus(id){focus.classList.add('on');show(id);}
-function closeFocus(){focus.classList.remove('on');history.replaceState(null,'','#');const n=N[cur];if(n){const b=box(cur);tx=innerWidth/2-b.cx*k;ty=innerHeight/2-b.cy*k;apply(true);}}
+function closeFocus(){focus.classList.remove('on');history.replaceState(null,'','#');const n=N[cur];if(n){halt();from=[k,tx,ty];const b=box(cur);tx=innerWidth/2-b.cx*k;ty=innerHeight/2-b.cy*k;apply(true);}}
 const step=d=>{const i=ORDER.findIndex(q=>q.id===cur)+d;if(ORDER[i])show(ORDER[i].id);};
 document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
 document.getElementById('close').onclick=closeFocus;
@@ -478,15 +509,15 @@ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let touched=false;const stop=()=>{touched=true;};
   ['wheel','pointerdown','keydown','gesturestart'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
   const glide=()=>{if(touched)return;const f=FLOWS.find(q=>q.k==='onb');if(!f)return;
-    const ids=['start',...f.items.slice(0,4).map(i=>i.replace('-',''))];let b=[1e9,1e9,-1e9,-1e9];
+    const slim=innerWidth<560,ids=slim?f.items.slice(0,2).map(i=>i.replace('-','')):['start',...f.items.slice(0,4).map(i=>i.replace('-',''))];let b=[1e9,1e9,-1e9,-1e9];
     ids.forEach(id=>{const q=N[id]?box(id):null;if(!q)return;b=[Math.min(b[0],q.l),Math.min(b[1],q.top),Math.max(b[2],q.r),Math.max(b[3],q.b)];});
     const t=document.getElementById('t-onb');if(t)b[1]=Math.min(b[1],parseFloat(t.style.top));
-    fitBox(b[0]-170,b[1]-50,b[2]-b[0]+230,b[3]-b[1]+110,2);};
+    slim?fitBox(b[0]-30,b[1]-150,b[2]-b[0]+60,b[3]-b[1]+300,2):fitBox(b[0]-170,b[1]-50,b[2]-b[0]+230,b[3]-b[1]+110,2);};
   // In the case study the glide waits until the frame is on screen.
   if(EMB){const io=new IntersectionObserver(q=>{if(q.some(x=>x.isIntersecting)){io.disconnect();setTimeout(glide,900);}},{threshold:.35});io.observe(vp);}
   else setTimeout(glide,900);
 }
-addEventListener('resize',()=>drawMini());
+addEventListener('resize',()=>{drawMini();pics();});
 </script>
 </body>
 </html>
