@@ -1,29 +1,31 @@
 /* The Summary's opening: the passbook on the desk (punch-summary.js). */
 .has-pv > :not(.pv) { visibility: hidden; }
+/* the stretch of scroll that plays the book; the reading rises after it */
+body[data-project="punch"] .ps--summary + .ps-sheet { margin-top: 210vh; margin-top: 210svh; }
+@media (prefers-reduced-motion: reduce) { body[data-project="punch"] .ps--summary + .ps-sheet { margin-top: 12svh; } }
 .pv { position: absolute; inset: 0; z-index: 2; overflow: hidden; --u: inherit; font-family: 'Satoshi', 'Geist', system-ui, sans-serif; color: #fff; background: #5b4232; user-select: none; -webkit-user-select: none; }
-.pv img, .pv video { max-width: none; }
+.pv img, .pv canvas { max-width: none; }
 .pv button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pv :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .pv-tag { display: inline-block; padding: .42rem .8rem .46rem; border-radius: 99px; font: 500 .85rem/1 'Satoshi', 'Geist', system-ui, sans-serif; letter-spacing: -.01em; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
-.pv-h { margin: 0; font: 560 min(clamp(1.75rem, 3.1vw, 2.9rem), 7svh)/1.05 'Satoshi', 'Geist', system-ui, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+.pv-h { margin: 0; font: 560 min(clamp(1.6rem, 2.75vw, 2.7rem), 7svh)/1.05 'Satoshi', 'Geist', system-ui, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
 .bk { position: absolute; }
-.bk > img, .bk > video { position: absolute; display: block; }
+.bk > img, .bk > canvas { position: absolute; display: block; }
 .bk-desk { inset: 0; width: 100%; height: 100%; }
 /* the part of the desk the book moves in; its rim melts into the desk */
 .bk .bk-s, .bk .bk-v { left: 42%; top: 20%; width: 42%; height: 60%; opacity: 0; pointer-events: none; }
-.bk .bk-v { object-fit: fill; -webkit-mask: linear-gradient(90deg, transparent, #000 2.5% 97.5%, transparent) , linear-gradient(transparent, #000 2.5% 97.5%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 2.5% 97.5%, transparent), linear-gradient(transparent, #000 2.5% 97.5%, transparent); mask-composite: intersect; }
 .bk .bk-w { top: 10%; width: 57.5%; height: 70%; }
 .bk .bk-s.is, .bk .bk-v.is { opacity: 1; }
 .bk .bk-hit { position: absolute; left: 44.5%; top: 32%; width: 36.5%; height: 45%; padding: 0; background: none; border-radius: 1rem; }
 [data-at="0"] .bk-hit { top: 53%; height: 24%; }
 .bk-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(28, 15, 8, .66), rgba(28, 15, 8, .34) 30%, rgba(28, 15, 8, 0) 52%); }
-.bk-words { position: absolute; z-index: 3; left: var(--bl, 1.25rem); top: 27svh; width: min(24rem, 29vw); display: grid; justify-items: start; gap: 1rem; }
+.bk-words { position: absolute; z-index: 3; left: var(--bl, 1.25rem); top: 27svh; width: min(23rem, 24vw); display: grid; justify-items: start; gap: 1rem; }
 .bk-words > p { margin: -.2rem 0 0; font: 400 1rem/1.45 'Satoshi', 'Geist', system-ui, sans-serif; color: rgba(255, 255, 255, .84); }
 .bk-nav { display: flex; align-items: center; gap: .5rem; margin-top: .4rem; }
 .bk-nav button { width: 2.75rem; height: 2.75rem; border-radius: 50%; padding: 0; background: #fff; color: #2a1c0a; display: grid; place-items: center; transition: opacity .2s, transform .3s cubic-bezier(.2, 1.8, .4, 1); }
 .bk-nav button:active { transform: scale(.88); } .bk-nav button:disabled { opacity: .3; cursor: default; }
 .bk-nav svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.bk-try { height: 2.75rem; padding: 0 1.15rem; border-radius: 99px; display: grid; place-items: center; font: 500 .9rem/1 'Satoshi', 'Geist', system-ui, sans-serif; color: #fff; text-decoration: none; background: rgba(255, 255, 255, .16); transition: background .3s, color .3s; }
+.bk-try { white-space: nowrap; height: 2.75rem; padding: 0 1.15rem; border-radius: 99px; display: grid; place-items: center; font: 500 .9rem/1 'Satoshi', 'Geist', system-ui, sans-serif; color: #fff; text-decoration: none; background: rgba(255, 255, 255, .16); transition: background .3s, color .3s; }
 .is-done .bk-try { background: #ddfb52; color: #111; }
 .bk-say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 46rem), (max-aspect-ratio: 1/1) {
