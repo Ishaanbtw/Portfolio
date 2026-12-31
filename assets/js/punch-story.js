@@ -20,7 +20,7 @@
   }
   function words(t) { return t.split(' ').map(function (w, i) { return '<span class="ps-w" style="--i:' + i + '">' + w + '</span>'; }).join(' '); }
   function scene(id, o) {
-    return '<div class="ps ps--' + id + '" data-scene="' + id + '"><div class="ps-art"' + (o.live ? '' : ' aria-hidden="true"') + '>' + o.art + '</div>' +
+    return '<div class="ps ps--' + id + '" data-scene="' + id + '">' + (o.back || '') + '<div class="ps-art"' + (o.live ? '' : ' aria-hidden="true"') + '>' + o.art + '</div>' +
       '<div class="ps-words"><span class="ps-k">' + o.k + '</span><h2 class="ps-h">' + words(o.h) + '</h2><p class="ps-p">' + o.p + '</p></div></div>';
   }
   function part(k) { return '<punch-part data-part="' + k + '"></punch-part>'; }
@@ -37,7 +37,8 @@
   H['punch-ch-research'] = scene('research', {
     k: 'Research', h: 'The pieces exist. Nobody has joined them.',
     p: 'India has the rails. What is missing is something that plans ahead and asks first.',
-    art: '<div class="ps-stars"></div><div class="ps-moon"></div>' + icons(['far-bills', 'far-salary', 'far-sip', 'far-food']) + '<svg class="ps-net"></svg>' +
+    back: '<div class="ps-haze" aria-hidden="true"></div><canvas class="ps-sky" aria-hidden="true"></canvas>',
+    art: '<div class="ps-moon"></div>' + '<svg class="ps-hills" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 150C180 60 330 70 520 140S860 210 1050 110S1330 40 1440 90V400H0Z"/><path d="M0 250C160 190 300 170 470 215S760 250 930 215S1260 130 1440 200V400H0Z"/><path d="M0 330C240 290 470 262 720 262S1200 290 1440 330V400H0Z"/></svg>' + icons(['far-bills', 'far-salary', 'far-sip', 'far-food']) + '<svg class="ps-net"></svg>' +
       punch('pb', ['sleep', 'alert', 'joy']) + '<div class="ps-zz"><i>z</i><i>z</i><i>z</i></div><div class="ps-bits">' +
       ['Account Aggregator', 'UPI AutoPay', 'Reserve Pay', 'AI assistants'].map(function (t, i) { return '<span style="--n:' + i + '"><u>' + t + '</u></span>'; }).join('') + '</div>' +
       '<div class="ps-note"><span>Salary landed. Plan is ready.</span></div>'
@@ -225,7 +226,7 @@
         touched = performance.now(); if (busy) return;
         say(POKES[poke++ % POKES.length]); clearTimeout(back); back = setTimeout(function () { if (!busy) say(ASKS[n][0]); }, 2400);
       };
-      later(s, still.matches ? 0 : 1200, function () { box.classList.add('is-up'); s.kick(0, -120, 0); });
+      later(s, still.matches ? 0 : 480, function () { box.classList.add('is-up'); s.kick(0, -120, 0); });
       /* left alone, it asks again with a nudge */
       setInterval(function () { if (s.on && !busy && !document.hidden && performance.now() - touched > 5000) { s.kick(90, -150, 40); } }, 5200);
     }
@@ -237,6 +238,55 @@
         var x = e.offsetLeft, y = e.offsetTop, d = 'M' + x + ' ' + y + 'C' + (x + (cx - x) * .55) + ' ' + y + ' ' + (cx - (cx - x) * .3) + ' ' + cy + ' ' + cx + ' ' + cy;
         return '<path class="ps-wire" style="--n:' + i + '" pathLength="1" d="' + d + '"/><path class="ps-beam" pathLength="1" d="' + d + '"/>';
       }).join('');
+    }
+    /* research: the sky. Every star keeps its own time, and now and then one falls.
+       One canvas, drawn only while the scene is on screen */
+    function sky(s) {
+      var c = s.el.querySelector('.ps-sky'), x = c.getContext('2d'), w = 0, h = 0, k = 1, stars = [], flies = [], fall = null, due = 0, last = 0, on = false, px = 0, py = 0;
+      var TINT = ['255,255,255', '223,255,196', '200,232,255', '255,240,200'], glow = document.createElement('canvas'); glow.width = glow.height = 64;
+      (function (g) { var r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(244,255,190,1)'); r.addColorStop(.18, 'rgba(221,251,82,.75)'); r.addColorStop(1, 'rgba(221,251,82,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); })(glow.getContext('2d'));
+      var R = Math.random;
+      s.size = function () {
+        var W = s.el.clientWidth, H = s.el.clientHeight; if (W === w && Math.abs(H - h) < 90) return;
+        w = W; h = H; k = Math.min(2, devicePixelRatio || 1); c.width = w * k; c.height = h * k; c.style.height = h + 'px';
+        var n = clamp(Math.round(w * h / 3400), 130, 420), slim = w < 740; stars = []; flies = [];
+        for (var i = 0; i < n; i++) {
+          /* a third of them gather in a band across the sky */
+          var u = R(), band = i % 3 === 0, y = band ? (.62 - u * .5 + (R() + R() - 1) * .16) * h : Math.pow(R(), 1.25) * h * .86, big = i % 17 === 0;
+          var e = { x: u * w, y: y, z: big ? 1 : R() * .7, r: big ? 1.3 + R() * .7 : .45 + R() * .75, a: big ? 1 : .4 + R() * .6, f: R() * 6.3, v: .7 + R() * 2.2, c: TINT[i % 9 < 5 ? 0 : i % 9 < 7 ? 1 : i % 9 - 5], big: big };
+          /* the words stay the brightest thing in the sky */
+          var dx = (e.x / w - .5) / (slim ? .5 : .22), dy = (e.y / h - .2) / (slim ? .17 : .15); if (dx * dx + dy * dy < 1) { e.a *= .3; e.big = false; e.r = Math.min(e.r, .9); }
+          stars.push(e);
+        }
+        for (i = 0; i < (slim ? 9 : 18); i++) flies.push({ x: R() * w, y: h * (.58 + R() * .38), f: R() * 6.3, v: .25 + R() * .4, r: 5 + R() * 8 });
+        paint(performance.now());
+      };
+      function paint(now) {
+        var t = now / 1000; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, w, h);
+        px += ((+s.el.style.getPropertyValue('--mx') || 0) - px) * .06; py += ((+s.el.style.getPropertyValue('--my') || 0) - py) * .06;
+        stars.forEach(function (e) {
+          var tw = .5 + .5 * Math.sin(t * e.v + e.f), a = e.a * (.22 + .78 * tw * tw), X = (e.x - px * (4 + e.z * 16) + t * (.6 + e.z)) % (w + 20), Y = e.y - py * (3 + e.z * 11); if (X < 0) X += w + 20;
+          x.fillStyle = 'rgba(' + e.c + ',' + a.toFixed(3) + ')'; x.beginPath(); x.arc(X, Y, e.r, 0, 6.3); x.fill();
+          if (!e.big) return;
+          var l = e.r * (2.5 + tw * 5); x.strokeStyle = 'rgba(' + e.c + ',' + (a * .55).toFixed(3) + ')'; x.lineWidth = .8; x.beginPath(); x.moveTo(X - l, Y); x.lineTo(X + l, Y); x.moveTo(X, Y - l); x.lineTo(X, Y + l); x.stroke();
+        });
+        flies.forEach(function (e) {
+          var a = Math.max(0, Math.sin(t * e.v * 2 + e.f)); if (!a) return;
+          x.globalAlpha = a * .85; x.drawImage(glow, e.x + Math.sin(t * e.v + e.f) * 34 - e.r - px * 26, e.y + Math.cos(t * e.v * 1.3 + e.f) * 22 - e.r, e.r * 2, e.r * 2); x.globalAlpha = 1;
+        });
+        if (still.matches) return;
+        if (!due) due = now + 1500;
+        if (!fall && now > due) { var side = R() < .5; fall = { t: now, x: w * (side ? .04 + R() * .2 : .72 + R() * .18), y: h * (.05 + R() * .22), d: side ? 1 : -1, l: 150 + R() * 120 }; }
+        if (fall) {
+          var q = (now - fall.t) / 950; if (q >= 1) { fall = null; due = now + 2600 + R() * 3800; return; }
+          var m = (1 - Math.pow(1 - q, 2)) * Math.min(420, w * .5), hx = fall.x + fall.d * m, hy = fall.y + m * .42, tl = fall.l * Math.sin(q * 3.14), tx = hx - fall.d * tl, ty = hy - tl * .42, g = x.createLinearGradient(hx, hy, tx, ty);
+          g.addColorStop(0, 'rgba(250,255,225,' + Math.sin(q * 3.14).toFixed(3) + ')'); g.addColorStop(1, 'rgba(221,251,82,0)'); x.strokeStyle = g; x.lineWidth = 2; x.lineCap = 'round'; x.beginPath(); x.moveTo(hx, hy); x.lineTo(tx, ty); x.stroke();
+        }
+      }
+      function frame(now) { if (!s.on || document.hidden) { on = false; return; } if (now - last > 30) { last = now; paint(now); } requestAnimationFrame(frame); }
+      s.wake = function () { if (on || still.matches) return; on = true; requestAnimationFrame(frame); };
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && s.on) s.wake(); });
+      s.size();
     }
     /* and what being joined is for: light runs in, Punch turns it into a line of help */
     var NOTES = ['Salary landed. Plan is ready.', 'SIP is short by ₹449. Top up?', 'Uber charged twice. Get it back?', 'Netflix goes up next month. Keep it?'];
@@ -258,12 +308,12 @@
     var ARRIVE = {
       summary: function (s) { talk(s); },
       research: function (s) {
-        later(s, 900, function () { s.el.classList.add('is-joined'); });
-        later(s, 2000, function () { s.face('alert'); });
-        later(s, 2700, function () { s.face('joy'); s.hop(); beat(s); });
+        later(s, 350, function () { s.el.classList.add('is-joined'); });
+        later(s, 1150, function () { s.face('alert'); });
+        later(s, 1650, function () { s.face('joy'); s.hop(); beat(s); });
       },
       journey: function (s) {
-        var t0 = performance.now() + 350, D = 4200, host = s.el.querySelector('.ps-road');
+        var t0 = performance.now() + 120, D = 2900, host = s.el.querySelector('.ps-road');
         var f = function (now) {
           var p = clamp((now - t0) / D, 0, 1), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
           s.p = e; road(host)(e); if (p < 1) requestAnimationFrame(f);
@@ -271,7 +321,7 @@
         requestAnimationFrame(f);
         later(s, D + 900, function () { s.p = 1; road(host)(1); });
       },
-      figma: function (s) { later(s, 1700, function () { s.face('joy'); s.hop(); }); }
+      figma: function (s) { later(s, 1000, function () { s.face('joy'); s.hop(); }); }
     };
     function finish(s) {
       s.el.classList.add('is-in', 'is-joined');
@@ -279,7 +329,7 @@
       if (s.id === 'journey') { s.p = 1; road(s.el.querySelector('.ps-road'))(1); }
     }
     list.forEach(function (s) {
-      if (s.id === 'research') net(s);
+      if (s.id === 'research') { net(s); sky(s); }
       if (s.id === 'journey') { s.p = 0; road(s.el.querySelector('.ps-road'))(0); }
       if (still.matches) { finish(s); if (s.id === 'summary') { ARRIVE.summary(s); } return; }
       s.el.classList.add('is-armed');
@@ -317,15 +367,15 @@
            the next section. Its foot is cut while the sheet still covers it */
         var foot = Math.max(0, Math.min(vh, ends[i].bottom) - ends[i].bottom + 160); foot = ends[i].top < vh - foot ? foot : 0;
         if (foot !== s.foot) { s.foot = foot; s.el.style.clipPath = foot ? 'inset(0 0 ' + foot + 'px 0)' : ''; }
-        s.el.style.setProperty('--e', clamp(1 - t / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--c', clamp(1 - lids[i] / vh, 0, 1).toFixed(4));
-        if (!s.seen && t < vh * .5) { s.seen = true; if (!still.matches) { s.el.classList.add('is-in'); ARRIVE[s.id](s); } }
+        s.el.style.setProperty('--e', clamp(1 - t / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--c', clamp(1 - lids[i] / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--u', clamp(vh - lids[i], 0, vh).toFixed(1) + 'px');
+        if (!s.seen && t < vh * .72) { s.seen = true; if (!still.matches) { s.el.classList.add('is-in'); ARRIVE[s.id](s); } }
       });
       inks.forEach(function (a, i) { a.dataset.over = over(mids[i]) ? 'dark' : 'light'; a.dataset.hid = row && mids[i] > row.top - 2 && mids[i] < row.bottom - 62 ? '1' : '0'; });
       rail.dataset.over = over(rr.top + rr.height / 2) ? 'dark' : 'light';
     }
     function ask() { if (!raf) raf = requestAnimationFrame(draw); }
     addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', function () { list.forEach(function (s) { if (s.id === 'research') net(s); if (s.id === 'journey') road(s.el.querySelector('.ps-road'))(s.p); }); ask(); });
+    addEventListener('resize', function () { list.forEach(function (s) { if (s.id === 'research') { net(s); s.size(); } if (s.id === 'journey') road(s.el.querySelector('.ps-road'))(s.p); }); ask(); });
     ask();
 
     /* ---- links by name, old ones included ---- */

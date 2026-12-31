@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=9';
+const CSS = 'assets/css/punch.css?v=10';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
@@ -77,20 +77,6 @@ const PARTS = {
       <p class="what">Catches a double charge and gets it refunded in one tap.</p>
     </article>
   </div>
-
-  <h2>A look inside</h2>
-  <div class="strip">
-    <img src="assets/img/punch/map/h1-home.jpg" alt="Home: Punch noticed" loading="lazy">
-    <img src="assets/img/punch/map/p1-learned.jpg" alt="Payday: what Punch learned" loading="lazy">
-    <img src="assets/img/punch/map/p2-setup.jpg" alt="Review my plan" loading="lazy">
-    <img src="assets/img/punch/map/p4-approve.jpg" alt="Slide to approve" loading="lazy">
-    <img src="assets/img/punch/map/s1-review.jpg" alt="SIP top-up" loading="lazy">
-    <img src="assets/img/punch/map/n1-review.jpg" alt="Netflix AutoPay" loading="lazy">
-    <img src="assets/img/punch/map/u1-review.jpg" alt="Uber refund" loading="lazy">
-    <img src="assets/img/punch/map/l3-uber-replied.jpg" alt="Lock Screen" loading="lazy">
-    <img src="assets/img/punch/map/o5-choose.jpg" alt="Choose accounts" loading="lazy">
-  </div>
-  <div class="row" style="margin-top:20px"><a class="btn grey" href="#figma"><svg class="ic"><use href="assets/img/punch/icons.svg#i-figma"/></svg>See every exploration in the Figma file</a></div>
 </div>`,
 
 'summary': `<div class="wrap narrow">
@@ -231,15 +217,19 @@ const PARTS = {
   </ol>
 
   <h2>Agentic, ranked by trust risk</h2>
-  <table>
-    <tr><th>Tier</th><th>How it acts</th><th>Example</th></tr>
-    <tr><td>0 · Watch</td><td>Notifications only</td><td>"EMI on the 5th; you'll be ₹2,300 short"</td></tr>
-    <tr><td>1 · Prepare</td><td>Drafts, you send</td><td>A refund request, a reminder</td></tr>
-    <tr><td>2 · You approve each</td><td>Fills the UPI intent, you enter your PIN</td><td>Payday plan, SIP top-up, stop an AutoPay</td></tr>
-    <tr><td>3 · Within limits</td><td>Reserve Pay with a cap you set</td><td>Pay usual bills under ₹2,000</td></tr>
-    <tr><td>Never by default</td><td colspan="2">Investment trades, loans, payments to new people</td></tr>
-  </table>
-  <p class="small">Punch ships tiers 0 to 2. Tier 3 waits for a track record.</p>
+  <p>The more Punch does alone, the more trust it has to earn first. It ships tiers 0 to 2. Tier 3 waits for a track record.</p>
+  <ol class="risk">
+    <li class="r0"><div class="ui ui-n" aria-hidden="true"><span><img src="assets/img/punch/end/far-bills.webp" alt=""></span><p><b>EMI on the 5th</b>You'll be ₹2,300 short</p></div>
+      <div class="st"><i>Tier 0</i><h3>Watch</h3><p>Notifications only</p><small>"EMI on the 5th; you'll be ₹2,300 short"</small></div></li>
+    <li class="r1"><div class="ui ui-d" aria-hidden="true"><b>Refund request</b><s></s><s></s><div><u>Draft</u><em>Send</em></div></div>
+      <div class="st"><i>Tier 1</i><h3>Prepare</h3><p>Drafts, you send</p><small>A refund request, a reminder</small></div></li>
+    <li class="r2"><div class="ui ui-s" aria-hidden="true"><b>Payday plan</b><div class="sl"><span><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>Slide to approve</small></div><div class="pin"><q></q><q></q><q></q><q></q><q></q><q></q></div></div>
+      <div class="st"><i>Tier 2</i><h3>You approve each</h3><p>Fills the UPI intent, you enter your PIN</p><small>Payday plan, SIP top-up, stop an AutoPay</small></div></li>
+    <li class="r3"><div class="ui ui-c" aria-hidden="true"><b>Usual bills</b><div class="cap"><s></s></div><em>Cap you set · ₹2,000</em></div>
+      <div class="st"><i>Tier 3 · later</i><h3>Within limits</h3><p>Reserve Pay with a cap you set</p><small>Pay usual bills under ₹2,000</small></div></li>
+    <li class="rx"><div class="st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Never by default</h3><ul><li>Investment trades</li><li>Loans</li><li>Payments to new people</li></ul></div></li>
+    <li class="who" aria-hidden="true"></li>
+  </ol>
 
   <h2>Onboarding on the Account Aggregator</h2>
   <p>Known problems, and how Punch designs around them:</p>
@@ -305,7 +295,9 @@ const PARTS = {
         <a class="btn grey" href="#journey"><svg class="ic"><use href="assets/img/punch/icons.svg#i-map"/></svg>See every screen</a>
       </div>
     </div>
-    <div class="phone" id="phone"></div>
+    <div class="phone" id="phone"><div class="scr"></div>
+      <div class="bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 78 14" fill="currentColor"><path d="M0 9.6a1 1 0 0 1 1-1h1.2a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zM5 7.4a1 1 0 0 1 1-1h1.200a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM10 4.600a1 1 0 0 1 1-1h1.200a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1zM15 2a1 1 0 0 1 1-1h1.200a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1z"/><path d="M34 3.300c2.400 0 4.600.9 6.300 2.500l1.200-1.300A10.900 10.900 0 0 0 34 1.500c-2.900 0-5.500 1.100-7.500 3l1.200 1.300A9.200 9.200 0 0 1 34 3.300zm0 3.900c1.400 0 2.700.5 3.700 1.400l1.200-1.300A7.200 7.200 0 0 0 34 5.400c-1.900 0-3.600.7-4.900 1.900l1.200 1.300c1-.9 2.300-1.400 3.700-1.400zm2.300 3L34 12.700l-2.300-2.500a3.400 3.400 0 0 1 4.600 0z"/><rect x="49.500" y="1" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="51" y="2.500" width="20" height="9" rx="2.500"/><path d="M74 5v4c.8-.3 1.400-1.100 1.400-2S74.800 5.300 74 5z" opacity=".5"/></svg></div>
+      <i class="home" aria-hidden="true"></i><img class="iph" src="assets/img/x0/system/iphone.webp" alt=""></div>
   </div>
 </div>`,
 
@@ -519,6 +511,31 @@ new ResizeObserver(() => { if (Math.abs(wide() - lastW) < 60) return; clearTimeo
 })();
 },
 
+/* the trust ladder builds itself a step at a time, and Punch hops up as far as it is allowed today */
+research(root) {
+  const el = root.querySelector('.risk'), who = el.querySelector('.who'), P = window.PunchEnd && window.PunchEnd.parts;
+  if (P) who.innerHTML = P.svg('', P.body('rk') + P.cheeks('rk') + P.FACE.joy.join(''));
+  const seat = (i) => { const li = el.children[i], u = li.querySelector('.ui'); return [li.offsetLeft + li.offsetWidth - 74, u.offsetTop - 48]; };
+  const at = (p) => 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+  const sit = () => { who.style.transform = at(seat(2)); };
+  sit(); new ResizeObserver(sit).observe(el);
+  if (calm.matches || !el.animate) { el.classList.add('done'); return; }
+  el.classList.add('wait');
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect(); el.classList.remove('wait'); el.classList.add('go');
+    const a = seat(0), b = seat(1), c = seat(2), up = (p, q) => at([(p[0] + q[0]) / 2, Math.min(p[1], q[1]) - 34]);
+    const squash = ' scale(1.14,.8)', out = 'cubic-bezier(.2,.7,.4,1)', down = 'cubic-bezier(.6,0,.9,.5)';
+    who.animate([
+      { transform: at([a[0], a[1] - 60]), opacity: 0, easing: down }, { transform: at(a), opacity: 1, offset: .16 }, { transform: at(a) + squash, offset: .22, easing: out },
+      { transform: up(a, b), offset: .36, easing: down }, { transform: at(b), offset: .46 }, { transform: at(b) + squash, offset: .52, easing: out },
+      { transform: up(b, c), offset: .68, easing: down }, { transform: at(c), offset: .8 }, { transform: at(c) + squash, offset: .87, easing: 'ease-out' }, { transform: at(c) }],
+      { duration: 2100, delay: 500, fill: 'backwards' });
+    setTimeout(() => el.classList.add('done'), 2700);
+  }, { threshold: .3 });
+  io.observe(el);
+},
+
 journey(root) {
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   root.querySelector('.mapbar span').textContent = matchMedia('(hover: none)').matches
@@ -529,31 +546,24 @@ journey(root) {
 /* The app is a whole app, so it loads when the reader gets near it. On a phone
    it opens on its own instead: a page inside a page is no way to scroll. */
 try(root) {
-  const ph = root.getElementById('phone'), small = matchMedia('(max-width: 640px)');
+  const ph = root.getElementById('phone'), scr = ph.querySelector('.scr'), small = matchMedia('(max-width: 640px)');
   const fit = () => {
     if (!root.querySelector('.try').clientWidth) return;
-    const s = Math.min(1, (innerHeight - 100) / 852, root.querySelector('.try').clientWidth / 393);
-    ph.style.transform = 'scale(' + s + ')'; ph.style.marginBottom = (852 * (s - 1)) + 'px';
+    const s = Math.min(1, (innerHeight - 72) / 886, root.querySelector('.try').clientWidth / 431);
+    ph.style.transform = 'scale(' + s + ')'; ph.style.marginBottom = (886 * (s - 1)) + 'px';
   };
   fit(); addEventListener('resize', fit);
   if (small.matches) {
-    ph.innerHTML = '<a class="still" href="/punch-app" target="_blank" rel="noopener"><img src="assets/img/punch/map/o1-welcome.jpg" alt="The Punch welcome screen"><span class="btn">Start the app</span></a>';
+    ph.classList.add('is-still'); /* the still has its own clock */
+    scr.innerHTML = '<a class="still" href="/punch-app" target="_blank" rel="noopener"><img src="assets/img/punch/map/o1-welcome.jpg" alt="The Punch welcome screen"><span class="btn">Start the app</span></a>';
     return;
   }
-  /* it leans a little toward the pointer, and lies flat the moment you use it */
-  if (!calm.matches && matchMedia('(hover: hover)').matches) {
-    const area = root.querySelector('.try'); area.style.perspective = '1400px'; ph.style.transition = 'rotate .5s cubic-bezier(.16,1,.3,1)';
-    area.addEventListener('pointermove', (e) => {
-      const r = ph.getBoundingClientRect(), x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / innerWidth * 2)), y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / innerHeight * 2));
-      const over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
-      ph.style.rotate = over ? '' : (-y).toFixed(3) + ' ' + x.toFixed(3) + ' 0 ' + (Math.hypot(x, y) * 6).toFixed(2) + 'deg';
-    });
-    area.addEventListener('pointerleave', () => { ph.style.rotate = ''; });
-  }
+  /* the clock and the battery follow the app: light on its dark screens, dark on its light ones */
+  addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.punchBar) ph.classList.toggle('on-light', e.data.punchBar === 'dark'); });
   const io = new IntersectionObserver((es) => {
     if (!es.some((e) => e.isIntersecting)) return;
     io.disconnect();
-    ph.innerHTML = '<iframe src="/punch-app" title="Punch app" allow="clipboard-write"></iframe>';
+    scr.innerHTML = '<iframe src="/punch-app" title="Punch app" allow="clipboard-write"></iframe>';
   }, { rootMargin: '600px 0px' });
   io.observe(ph);
 },
@@ -597,7 +607,7 @@ const count = (el, delay) => {
    one block, and the block says how it wants to be laid out (punch.css). */
 const LAYOUT = {
   summary: ['numbers', 'quote', 'side', 'flows', 'cards', 'side', 'side', 'side small'],
-  research: ['cards', 'full', 'night', 'full', 'gaps', 'side', 'cards', 'side small'],
+  research: ['cards', 'full', 'night', 'full', 'gaps', 'risk', 'cards', 'side small'],
 };
 const compose = (root, k) => {
   const plan = LAYOUT[k], wrap = root.querySelector('.wrap'); if (!plan) return;

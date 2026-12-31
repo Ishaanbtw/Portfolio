@@ -29951,8 +29951,8 @@ body[data-project="punch"] .ps-look { transform: translate(calc(var(--lx) * 16px
 body[data-project="punch"] .ps-eyes { transform-box: fill-box; transform-origin: 50% 50%; }
 body[data-project="punch"] .is-armed .ps-eyes { animation: psBlink 4.6s linear infinite; }
 body[data-project="punch"] .ps-shadow { position: absolute; left: 14%; width: 72%; top: 76.5%; height: 12%; background: radial-gradient(50% 50% at 50% 50%, rgba(40, 40, 0, .36), rgba(40, 40, 0, .15) 55%, rgba(40, 40, 0, 0)); }
-body[data-project="punch"] .is-armed .ps-punch { transform: translateY(75%); }
-body[data-project="punch"] .is-armed.is-in .ps-punch { transform: none; transition: transform 1.1s cubic-bezier(.2, 1.35, .36, 1) .1s; }
+body[data-project="punch"] .is-armed .ps-punch { transform: translateY(34%); }
+body[data-project="punch"] .is-armed.is-in .ps-punch { transform: none; transition: transform .85s cubic-bezier(.2, 1.35, .36, 1); }
 body[data-project="punch"] .ps-ic { position: absolute; display: block; width: 6vw; transform: translate3d(calc(var(--mx) * (var(--d) + 1) * -9px), calc(var(--my) * (var(--d) + 1) * -7px + (.5 - var(--e)) * (var(--d) + 1) * 60px), 0); transition: transform .5s ease-out; }
 body[data-project="punch"] .ps-ic img { display: block; width: 100%; height: auto; }
 body[data-project="punch"] .is-armed .ps-ic img { animation: peDrift 11s ease-in-out infinite alternate; }
@@ -29989,11 +29989,6 @@ body[data-project="punch"] .ps-coin { position: absolute; z-index: 2; left: -1re
 
 /* research: night, and the pieces find each other */
 body[data-project="punch"] .ps--research { --pw: min(38vw, 56svh, 38rem); background: linear-gradient(180deg, #050d0a 0, #0a1d14 45%, #11402a 80%, #1d6a3c 100%); color: #f3f8ee; }
-body[data-project="punch"] .ps-stars { position: absolute; inset: 0; background:
-  radial-gradient(1.6px 1.6px at 12% 22%, #fff, transparent), radial-gradient(1.2px 1.2px at 27% 11%, #dfffc4, transparent), radial-gradient(2px 2px at 41% 31%, #fff, transparent), radial-gradient(1.3px 1.3px at 58% 9%, #fff, transparent),
-  radial-gradient(1.8px 1.8px at 73% 26%, #e8ffd2, transparent), radial-gradient(1.2px 1.2px at 88% 13%, #fff, transparent), radial-gradient(1.6px 1.6px at 93% 41%, #fff, transparent), radial-gradient(1.2px 1.2px at 8% 52%, #fff, transparent), radial-gradient(1.4px 1.4px at 81% 58%, #fff, transparent); opacity: .85; }
-body[data-project="punch"] .is-armed .ps-stars { animation: psStars 4.5s ease-in-out infinite alternate; }
-@keyframes psStars { from { opacity: .45; } to { opacity: .95; } }
 body[data-project="punch"] .ps-moon { position: absolute; left: 50%; bottom: -36vh; width: 110vw; aspect-ratio: 1.6; translate: -50% 0; background: radial-gradient(50% 50% at 50% 50%, rgba(190, 255, 120, .34), rgba(150, 240, 110, .13) 48%, rgba(150, 240, 110, 0)); }
 
 
@@ -30009,8 +30004,23 @@ body[data-project="punch"] .is-armed .ps-zz { opacity: 1; transition: opacity .4
 body[data-project="punch"] .ps-zz i { position: absolute; font-style: normal; animation: psZ 2.4s ease-out infinite; } body[data-project="punch"] .ps-zz i:nth-child(2) { animation-delay: .8s; } body[data-project="punch"] .ps-zz i:nth-child(3) { animation-delay: 1.6s; }
 @keyframes psZ { from { transform: translate(0, 0) scale(.6); opacity: 0; } 30% { opacity: 1; } to { transform: translate(2.6rem, -4.5rem) scale(1.3); opacity: 0; } }
 /* one picture, centred: words, a line of help, Punch, and a piece wired in from each side */
+/* a scene holds still for a moment, and then its people ride up on the sheet:
+   nobody is covered before they have been seen (--u: how far the sheet has come) */
+body[data-project="punch"] .ps { --u: 0px; }
+body[data-project="punch"] .ps + .ps-sheet { margin-top: 24vh; margin-top: 24svh; }
+body[data-project="punch"] .ps--summary .ps-art { transform: translate3d(0, calc((1 - var(--e)) * -9vh), 0); }
+body[data-project="punch"] .ps--summary .ps-punch { translate: 0 calc(var(--u) * -1); }
+body[data-project="punch"] :is(.ps--journey, .ps--figma, .ps--research) .ps-art { translate: 0 calc(var(--u) * -.86); }
+body[data-project="punch"] .ps--research .ps-words { transform: translate3d(0, calc(var(--u) * -.86), 0); opacity: calc(1 - var(--c) * 1.1); }
+@media (max-width: 46rem) { body[data-project="punch"] .ps .ps-words { transform: translate3d(0, calc(var(--u) * -.9), 0); opacity: calc(1 - var(--c) * 1.1); } }
+
+/* research: the night */
+body[data-project="punch"] .ps-sky { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; }
+body[data-project="punch"] .ps-haze { position: absolute; inset: 0; background: radial-gradient(60% 13% at 50% 50%, rgba(176, 255, 196, .17), rgba(140, 230, 190, .06) 55%, transparent) 50% 34% / 130% 100% no-repeat; rotate: -21deg; scale: 1.5; }
+body[data-project="punch"] .ps-hills { position: absolute; left: -2%; width: 104%; max-width: none; height: calc(var(--pb) + var(--pw) * .62); bottom: -1px; }
+body[data-project="punch"] .ps-hills path:nth-child(1) { fill: rgba(30, 104, 62, .45); } body[data-project="punch"] .ps-hills path:nth-child(2) { fill: rgba(18, 78, 44, .7); } body[data-project="punch"] .ps-hills path:nth-child(3) { fill: #12492a; }
 body[data-project="punch"] .ps--research { --pb: 3svh; --ink: #ddfb52; }
-body[data-project="punch"] .ps--research .ps-art { transform: translate3d(0, calc((1 - var(--e)) * -9vh - var(--c) * 40vh), 0); }
+body[data-project="punch"] .ps--research .ps-art { transform: translate3d(0, calc((1 - var(--e)) * -9vh), 0); }
 body[data-project="punch"] .ps--research .ps-words { left: 1.25rem; justify-items: center; text-align: center; top: 9svh; gap: .9rem; }
 body[data-project="punch"] .ps--research .ps-h { max-width: 15ch; font-size: min(clamp(2rem, 3.5vw, 3.4rem), 6.8svh); }
 body[data-project="punch"] .ps--research .ps-p { max-width: 36rem; }
@@ -30023,7 +30033,7 @@ body[data-project="punch"] .ps-net path { fill: none; stroke-linecap: round; }
 body[data-project="punch"] .ps-wire { stroke: rgba(221, 251, 82, .42); stroke-width: 2.5; stroke-dasharray: 1; }
 body[data-project="punch"] .ps-beam { stroke: #f4ffd0; stroke-width: 5; stroke-dasharray: .16 3; stroke-dashoffset: .16; opacity: 0; filter: drop-shadow(0 0 8px #ddfb52); }
 body[data-project="punch"] .is-armed .ps-wire { stroke-dashoffset: 1; }
-body[data-project="punch"] .is-armed.is-joined .ps-wire { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.5, 0, .2, 1) calc(.7s + var(--n) * 90ms); }
+body[data-project="punch"] .is-armed.is-joined .ps-wire { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.5, 0, .2, 1) calc(.45s + var(--n) * 90ms); }
 body[data-project="punch"] .ps-bits { position: absolute; inset: 0; white-space: nowrap; font: 500 .92rem/1 'Satoshi', 'Geist', system-ui, sans-serif; }
 body[data-project="punch"] .ps-bits span { position: absolute; left: var(--x); top: var(--y); }
 body[data-project="punch"] .ps-bits u { display: block; translate: -50% -50%; text-decoration: none; padding: 1rem 1.4rem; border-radius: 99px; background: #e9ffd0; color: #0b2012; box-shadow: 0 16px 34px -16px rgba(0, 0, 0, .7); }
@@ -30056,8 +30066,8 @@ body[data-project="punch"] .ps-sel .ps-punch { right: 0; bottom: -2%; width: 100
 body[data-project="punch"] .ps-sel s { position: absolute; width: 10px; height: 10px; background: #fff; box-shadow: 0 0 0 2px #0d99ff; }
 body[data-project="punch"] .ps-sel s:nth-of-type(1) { left: -5px; top: -5px; } body[data-project="punch"] .ps-sel s:nth-of-type(2) { right: -5px; top: -5px; } body[data-project="punch"] .ps-sel s:nth-of-type(3) { left: -5px; bottom: -5px; } body[data-project="punch"] .ps-sel s:nth-of-type(4) { right: -5px; bottom: -5px; }
 body[data-project="punch"] .ps-sel em { position: absolute; left: 50%; top: calc(100% + 12px); translate: -50% 0; padding: .3rem .55rem; border-radius: 4px; background: #0d99ff; color: #fff; font: 500 .8rem/1 'Geist', system-ui, sans-serif; }
-body[data-project="punch"] .is-armed .ps-sel { clip-path: inset(-20px 100% 100% -20px); } body[data-project="punch"] .is-armed.is-in .ps-sel { clip-path: inset(-60px); transition: clip-path 1s cubic-bezier(.5, 0, .1, 1) .25s; }
-body[data-project="punch"] .is-armed .ps-sel .ps-punch { transform: scale(.3); } body[data-project="punch"] .is-armed.is-in .ps-sel .ps-punch { transform: none; transition: transform .9s cubic-bezier(.2, 1.4, .4, 1) .75s; }
+body[data-project="punch"] .is-armed .ps-sel { clip-path: inset(-20px 100% 100% -20px); } body[data-project="punch"] .is-armed.is-in .ps-sel { clip-path: inset(-60px); transition: clip-path 1s cubic-bezier(.5, 0, .1, 1); }
+body[data-project="punch"] .is-armed .ps-sel .ps-punch { transform: scale(.3); } body[data-project="punch"] .is-armed.is-in .ps-sel .ps-punch { transform: none; transition: transform .8s cubic-bezier(.2, 1.4, .4, 1) .3s; }
 body[data-project="punch"] .ps-cur { position: absolute; z-index: 4; left: 0; top: 0; pointer-events: none; font: 500 .85rem/1 'Geist', system-ui, sans-serif; }
 body[data-project="punch"] .ps-cur svg { display: block; width: 1.5rem; height: 1.5rem; fill: #38b52c; stroke: #fff; stroke-width: 1.2; } body[data-project="punch"] .ps-cur span { display: block; width: max-content; margin: -.2rem 0 0 1.1rem; padding: .4rem .65rem; border-radius: 99px; background: #38b52c; color: #fff; }
 body[data-project="punch"] .ps-cur1 { left: 58%; top: 78%; } body[data-project="punch"] .is-armed .ps-cur1 { animation: psCur 13s ease-in-out infinite; }
