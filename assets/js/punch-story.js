@@ -8,12 +8,12 @@
   var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
 
   /* ---------------------------------------------------------------- markup */
-  function punch(id, faces) {
+  function punch(id, faces, extra) {
     return '<div class="ps-punch"><div class="ps-shadow"></div><div class="ps-hop"><div class="ps-breathe">' +
       P.svg('', P.body(id)) +
       P.svg('ps-face', '<g class="ps-look">' + P.cheeks(id) + faces.map(function (f, i) {
         return '<g data-f="' + f + '"' + (i ? ' style="display:none"' : '') + '><g class="ps-eyes">' + P.FACE[f][0] + '</g>' + P.FACE[f][1] + '</g>';
-      }).join('') + '</g>') + '</div></div></div>';
+      }).join('') + '</g>') + '</div></div>' + (extra || '') + '</div>';
   }
   function icons(list) {
     return list.map(function (n, i) { return '<i class="ps-ic ps-ic' + (i + 1) + '" style="--d:' + (i + 1) % 3 + '"><img src="' + IMG + 'end/' + n + '.webp" alt="" loading="lazy" decoding="async"></i>'; }).join('');
@@ -32,15 +32,15 @@
     k: 'Summary', h: 'The hard part is trust, not technology.', live: true,
     p: 'AI already explains money in India. Nobody plans ahead for you, then acts with your approval.',
     art: '<div class="ps-sun"></div>' + icons(['far-salary', 'far-bills', 'far-streaming', 'far-sip', 'far-food']) +
-      punch('pa', ['alert', 'joy', 'calm']) +
-      '<div class="ps-ask"><p aria-live="polite">Salary is in. Move ₹12,000 to savings?</p><div><button type="button" data-say="no">Not now</button><button type="button" data-say="yes">Yes</button></div></div>'
+      punch('pa', ['alert', 'joy', 'calm'], '<div class="ps-tether"><div class="ps-ask"><p aria-live="polite">Salary is in. Move ₹12,000 to savings?</p><div class="ps-btns"><button type="button" data-say="no">Not now</button><button type="button" data-say="yes">Yes</button></div></div></div>')
   }) + sheet(part('summary') + part('tools'));
   H['punch-ch-research'] = scene('research', {
     k: 'Research', h: 'The pieces exist. Nobody has joined them.',
     p: 'India has the rails. What is missing is something that plans ahead and asks first.',
-    art: '<div class="ps-stars"></div><div class="ps-moon"></div><div class="ps-pieces"><b></b>' +
+    art: '<div class="ps-stars"></div><div class="ps-moon"></div>' + icons(['far-bills', 'far-salary', 'far-sip', 'far-food']) + '<svg class="ps-net"></svg>' +
+      punch('pb', ['sleep', 'alert', 'joy']) + '<div class="ps-zz"><i>z</i><i>z</i><i>z</i></div><div class="ps-bits">' +
       ['Account Aggregator', 'UPI AutoPay', 'Reserve Pay', 'AI assistants'].map(function (t, i) { return '<span style="--n:' + i + '"><u>' + t + '</u></span>'; }).join('') + '</div>' +
-      punch('pb', ['sleep', 'alert', 'joy']) + '<div class="ps-zz"><i>z</i><i>z</i><i>z</i></div>'
+      '<div class="ps-note"><span>Salary landed. Plan is ready.</span></div>'
   }) + sheet(part('research'));
   H['punch-ch-journey'] = scene('journey', {
     k: 'Journey map', h: 'Every screen, every step.', p: 'Including the ones where things go wrong.',
@@ -152,24 +152,115 @@
     });
     var later = function (s, ms, fn) { s.timers.push(setTimeout(fn, ms)); };
 
+    /* summary: the bubble rides on Punch. It hangs from a spring, so it sways,
+       lags and settles, and a hop knocks it into the air */
+    function tether(s) {
+      var t = s.el.querySelector('.ps-tether'), hop = s.el.querySelector('.ps-hop'), x = 0, y = 0, a = 0, vx = 0, vy = 0, va = 0, head = 0, last = 0, on = false;
+      s.kick = function (kx, ky, ka) { if (still.matches) return; vx += kx; vy += ky; va += ka; };
+      function frame(now) {
+        if (!s.on || document.hidden) { on = false; return; }
+        var dt = clamp((now - last) / 1000, .001, .034), m = new DOMMatrix(getComputedStyle(hop).transform), was = head, mx = +s.el.style.getPropertyValue('--mx') || 0; last = now;
+        head = m.f + (1 - m.d) * .6 * hop.offsetHeight;
+        var ty = head * .5 + Math.sin(now / 900) * 4 - 4, tx = mx * 12 + Math.sin(now / 1400) * 5, ta = mx * 3 + Math.sin(now / 1700) * 1.2;
+        for (var k = 0; k < 2; k++) { var h = dt / 2;
+          vx += ((tx - x) * 120 - vx * 9) * h; vy += ((ty - y) * 130 - vy * 8) * h; va += ((ta - a) * 110 - va * 7) * h; x += vx * h; y += vy * h; a += va * h; }
+        /* never through the head: it gets hit, and flies */
+        if (y > head + 4) { y = head + 4; vy = Math.min(vy, (head - was) / dt * 1.15); if (vy < -260) va += (mx >= 0 ? 1 : -1) * 26; }
+        t.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + clamp(a, -16, 16).toFixed(2) + 'deg)';
+        requestAnimationFrame(frame);
+      }
+      s.wake = function () { if (on || still.matches) return; on = true; last = performance.now(); requestAnimationFrame(frame); };
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && s.on) s.wake(); });
+      s.wake();
+    }
+    var ASKS = [
+      ['Salary is in. Move ₹12,000 to savings?', 'Done. Rent is still covered.', 'Okay. Nothing moved.'],
+      ['SIP is ₹449 short on the 5th. Top it up?', 'Topped up. It will go through.', 'Okay. I’ll remind you later.'],
+      ['Uber charged ₹214 twice. Get it back?', 'On it. Refund requested.', 'Okay. Leaving it as it is.'],
+      ['Netflix goes up to ₹649. Stop it?', 'Stopped before the charge.', 'Okay. It stays.']
+    ], POKES = ['Hey! Still need your yes.', 'That tickles. Yes or no?', 'I don’t move money by myself.'];
+    function talk(s) {
+      var box = s.el.querySelector('.ps-ask'), line = box.querySelector('p'), who = s.el.querySelector('.ps-punch'), n = 0, poke = 0, busy = false, back = 0, touched = 0;
+      tether(s);
+      var move = function (el, f, o) { return still.matches ? null : el.animate(f, o); };
+      /* new words: the bubble stretches to them */
+      function say(text, cls) {
+        var w = box.offsetWidth, h = box.offsetHeight; box.classList.toggle('is-done', cls === 'done'); line.textContent = text;
+        var w2 = box.offsetWidth, h2 = box.offsetHeight;
+        move(box, [{ width: w + 'px', height: h + 'px' }, { width: w2 + 'px', height: h2 + 'px' }], { duration: 420, easing: 'cubic-bezier(.3, 1.45, .5, 1)' });
+        move(line, [{ opacity: 0, transform: 'translateY(.5em)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+      }
+      function pay(btn) {
+        if (still.matches) return;
+        var p = who.getBoundingClientRect(), b = btn.getBoundingClientRect(), x0 = b.left + b.width / 2 - p.left, y0 = b.top + b.height / 2 - p.top, x1 = p.width * .5, y1 = p.height * .56;
+        for (var i = 0; i < 9; i++) (function (i) {
+          var c = document.createElement('i'); c.className = 'ps-coin'; c.textContent = '₹'; c.setAttribute('aria-hidden', 'true'); who.append(c);
+          var sx = (i - 4) * p.width * .075, up = -p.height * (.1 + (i * 7 % 5) * .03);
+          c.animate([
+            { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(.3)', opacity: 1, easing: 'cubic-bezier(.15,.8,.4,1)' },
+            { transform: 'translate(' + (x0 + sx) + 'px,' + (y0 + up) + 'px) scale(1) rotate(' + (i - 4) * 7 + 'deg)', opacity: 1, offset: .42, easing: 'cubic-bezier(.6,0,.9,.6)' },
+            { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.35) rotate(' + (i - 4) * 14 + 'deg)', opacity: 1 }], { duration: 900, delay: i * 38, fill: 'both' }).onfinish = function () { c.remove(); };
+        })(i);
+      }
+      function next() {
+        busy = false; n = (n + 1) % ASKS.length; s.face('alert');
+        var out = move(box, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-1.4rem) scale(1.06)', opacity: 0 }], { duration: 220, easing: 'ease-in' });
+        var show = function () { box.classList.remove('is-done'); line.textContent = ASKS[n][0]; move(box, [{ transform: 'translateY(1.8rem) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2, 1.6, .4, 1)' }); };
+        if (out) out.onfinish = show; else show();
+      }
+      box.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var b = e.target.closest('button'); if (!b || busy) return;
+        busy = true; touched = performance.now(); clearTimeout(back);
+        var yes = b.dataset.say === 'yes';
+        if (yes) {
+          pay(b); say(ASKS[n][1], 'done'); s.kick(0, -160, 0);
+          setTimeout(function () { s.face('joy'); s.hop(); move(s.el.querySelector('.ps-sun'), [{ transform: 'none' }, { transform: 'scale(1.22)' }, { transform: 'none' }], { duration: 1100, easing: 'ease-out' });
+            [].forEach.call(s.el.querySelectorAll('.ps-ic'), function (c, i) { move(c, [{ translate: '0 0', rotate: '0deg' }, { translate: '0 -2.6rem', rotate: (i % 2 ? 16 : -16) + 'deg' }, { translate: '0 0', rotate: '0deg' }], { duration: 800, delay: i * 50, easing: 'cubic-bezier(.3, .7, .3, 1)' }); }); }, still.matches ? 0 : 860);
+        } else { say(ASKS[n][2], 'done'); s.face('calm'); s.kick(-240, 0, -70); setTimeout(function () { s.kick(300, 0, 80); }, 150); }
+        setTimeout(next, yes ? 4000 : 3000);
+      });
+      /* tapping Punch itself */
+      s.poke = function () {
+        touched = performance.now(); if (busy) return;
+        say(POKES[poke++ % POKES.length]); clearTimeout(back); back = setTimeout(function () { if (!busy) say(ASKS[n][0]); }, 2400);
+      };
+      later(s, still.matches ? 0 : 1200, function () { box.classList.add('is-up'); s.kick(0, -120, 0); });
+      /* left alone, it asks again with a nudge */
+      setInterval(function () { if (s.on && !busy && !document.hidden && performance.now() - touched > 5000) { s.kick(90, -150, 40); } }, 5200);
+    }
+    /* research: a line from every piece into Punch, measured off the page */
+    function net(s) {
+      var g = s.el.querySelector('.ps-net'), q = s.el.querySelector('.ps-punch'), w = s.el.clientWidth, h = s.el.clientHeight, cx = w / 2, cy = q.offsetTop + q.offsetHeight * .56;
+      g.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      g.innerHTML = [].map.call(s.el.querySelectorAll('.ps-bits span'), function (e, i) {
+        var x = e.offsetLeft, y = e.offsetTop, d = 'M' + x + ' ' + y + 'C' + (x + (cx - x) * .55) + ' ' + y + ' ' + (cx - (cx - x) * .3) + ' ' + cy + ' ' + cx + ' ' + cy;
+        return '<path class="ps-wire" style="--n:' + i + '" pathLength="1" d="' + d + '"/><path class="ps-beam" pathLength="1" d="' + d + '"/>';
+      }).join('');
+    }
+    /* and what being joined is for: light runs in, Punch turns it into a line of help */
+    var NOTES = ['Salary landed. Plan is ready.', 'SIP is short by ₹449. Top up?', 'Uber charged twice. Get it back?', 'Netflix goes up next month. Keep it?'];
+    function beat(s) {
+      var note = s.el.querySelector('.ps-note'), line = note.firstChild, i = 0;
+      note.classList.add('is-up');
+      setInterval(function () {
+        if (!s.on || document.hidden) return;
+        [].forEach.call(s.el.querySelectorAll('.ps-beam'), function (b, k) { b.animate([{ strokeDashoffset: .16, opacity: 1 }, { strokeDashoffset: -.8, opacity: 1 }], { duration: 1000, delay: k * 110, easing: 'cubic-bezier(.5, 0, .6, 1)' }); });
+        setTimeout(function () {
+          i = (i + 1) % NOTES.length; line.textContent = NOTES[i];
+          note.animate([{ transform: 'translateY(1.6rem) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
+          var p = s.el.querySelector('.ps-hop'); p.animate([{ transform: 'none' }, { transform: 'scale(1.05, .94)', offset: .3 }, { transform: 'scale(.98, 1.03)', offset: .65 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+        }, 1080);
+      }, 3600);
+    }
+
     /* what each scene does once, as you arrive */
     var ARRIVE = {
-      summary: function (s) {
-        var box = s.el.querySelector('.ps-ask'), line = box.querySelector('p'), ask1 = line.textContent;
-        later(s, 1500, function () { box.classList.add('is-up'); });
-        box.addEventListener('click', function (e) {
-          var b = e.target.closest('button'); if (!b || box.classList.contains('is-done')) return;
-          var yes = b.dataset.say === 'yes';
-          s.face(yes ? 'joy' : 'calm'); if (yes) s.hop();
-          line.textContent = yes ? 'Done. Rent is still covered.' : 'Okay. Nothing moved.';
-          box.classList.add('is-done');
-          setTimeout(function () { box.classList.remove('is-done'); line.textContent = ask1; s.face('alert'); }, 4200);
-        });
-      },
+      summary: function (s) { talk(s); },
       research: function (s) {
         later(s, 900, function () { s.el.classList.add('is-joined'); });
         later(s, 2000, function () { s.face('alert'); });
-        later(s, 2700, function () { s.face('joy'); s.hop(); });
+        later(s, 2700, function () { s.face('joy'); s.hop(); beat(s); });
       },
       journey: function (s) {
         var t0 = performance.now() + 350, D = 4200, host = s.el.querySelector('.ps-road');
@@ -184,18 +275,21 @@
     };
     function finish(s) {
       s.el.classList.add('is-in', 'is-joined');
-      if (s.id === 'research') s.face('joy');
+      if (s.id === 'research') { s.face('joy'); s.el.querySelector('.ps-note').classList.add('is-up'); }
       if (s.id === 'journey') { s.p = 1; road(s.el.querySelector('.ps-road'))(1); }
     }
     list.forEach(function (s) {
+      if (s.id === 'research') net(s);
       if (s.id === 'journey') { s.p = 0; road(s.el.querySelector('.ps-road'))(0); }
       if (still.matches) { finish(s); if (s.id === 'summary') { ARRIVE.summary(s); } return; }
       s.el.classList.add('is-armed');
     });
     var hover = matchMedia('(hover: hover)').matches;
     list.forEach(function (s) {
+      var p = s.el.querySelector('.ps-punch');
+      if (p) p.addEventListener('click', function () { s.hop(); if (s.poke) s.poke(); });
       if (!hover || still.matches) return;
-      var p = s.el.querySelector('.ps-punch'), you = s.el.querySelector('.ps-cur2');
+      var you = s.el.querySelector('.ps-cur2');
       s.el.addEventListener('pointermove', function (e) {
         var b = s.el.getBoundingClientRect();
         s.el.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 2 - 1).toFixed(3)); s.el.style.setProperty('--my', ((e.clientY - b.top) / b.height * 2 - 1).toFixed(3));
@@ -203,7 +297,7 @@
           s.el.style.setProperty('--lx', clamp((e.clientX - r.left - r.width / 2) / (innerWidth * .3), -1, 1).toFixed(3)); s.el.style.setProperty('--ly', clamp((e.clientY - r.top - r.height / 2) / (innerHeight * .4), -1, 1).toFixed(3)); }
         if (you) { you.classList.add('is-live'); you.style.transform = 'translate(' + (e.clientX - b.left + 14) + 'px,' + (e.clientY - b.top + 14) + 'px)'; }
       });
-      if (p) p.addEventListener('click', function () { s.hop(); });
+      
     });
 
     /* ---- the one scroll listener: reads first, then writes ---- */
@@ -216,7 +310,7 @@
       var over = function (y) { return bands.some(function (b) { return y >= b[0] && y <= b[1]; }); };
       list.forEach(function (s, i) {
         var t = tops[i], on = t < vh && lids[i] > 0;
-        if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); }
+        if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); if (on && s.wake) s.wake(); }
         if (!on && !(t <= 0 && !s.seen)) return;
         s.el.style.setProperty('--e', clamp(1 - t / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--c', clamp(1 - lids[i] / vh, 0, 1).toFixed(4));
         if (!s.seen && t < vh * .5) { s.seen = true; if (!still.matches) { s.el.classList.add('is-in'); ARRIVE[s.id](s); } }
@@ -226,7 +320,7 @@
     }
     function ask() { if (!raf) raf = requestAnimationFrame(draw); }
     addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', function () { list.forEach(function (s) { if (s.id === 'journey') road(s.el.querySelector('.ps-road'))(s.p); }); ask(); });
+    addEventListener('resize', function () { list.forEach(function (s) { if (s.id === 'research') net(s); if (s.id === 'journey') road(s.el.querySelector('.ps-road'))(s.p); }); ask(); });
     ask();
 
     /* ---- links by name, old ones included ---- */
