@@ -577,3 +577,12 @@ li a,p a{overflow-wrap:anywhere}
 .ch-night::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:url("../img/punch/end/grain.webp") 0 0/84px;opacity:.3}
 .ch-night .stat span{color:#bccdbf}.ch-night .sub{color:#b2c4b5}
 .phone .bar b{transition:opacity .2s}.phone.is-locked .bar b{opacity:0}
+/* what goes wrong: six problems, one figure each, so it reads at a glance */
+.ch-night ul.wr{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 clamp(26px,2.800vw,38px)}
+.ch-night .wr li{position:relative;display:grid;gap:3px;padding:18px 20px 18px;border:0;border-radius:20px;background:rgba(236,255,214,.07);break-inside:auto}
+.wr svg{position:absolute;right:16px;top:14px;width:58px;height:36px;fill:none;stroke:#ddfb52;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.wr .q{stroke:rgba(236,255,214,.24)}.wr .w{stroke-width:8;stroke-linecap:butt}.wr .h{stroke:#ff8a5c}
+.wr small{font-size:12.5px;color:#b2c4b5;margin-bottom:20px}.ch-night .wr b{font-family:var(--disp);font-weight:560;font-size:clamp(19px,1.600vw,23px);line-height:1.1;letter-spacing:-.04em;color:#fff;white-space:nowrap}.ch-night .wr span{font-size:13px;line-height:1.4;color:#c6d6ca}
+.so{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 28px}.ch-night .so h3{margin:0}.ch-night .so ol{display:flex;list-style:none;margin:0;padding:0;gap:0}
+.ch-night .so li{position:relative;border:0;margin:0;padding:0 34px 0 0;font-size:14px;font-weight:500;color:#fff;white-space:nowrap}.so li:not(:last-child)::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;margin-top:-4px;border:solid #ddfb52;border-width:1.500px 1.500px 0 0;transform:rotate(45deg)}.ch-night .so li:last-child{color:#ddfb52;padding:0}
+.ch-night .so p{grid-column:1/-1;margin:0;font-size:14px;color:#b2c4b5;max-width:none}.so p b{font-weight:500;color:#fff}
+@media (max-width:760px){.ch-night ul.wr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ch-night .wr li{padding:14px 14px 15px;border-radius:18px;align-content:start}.wr svg{position:static;width:46px;height:29px;margin:0 0 10px -2px}.wr small{margin-bottom:2px}.ch-night .wr b{font-size:17px;white-space:normal}.ch-night .wr span{font-size:12.500px}.so{grid-template-columns:1fr}.ch-night .so li{padding-right:24px;font-size:13.500px}.so li:not(:last-child)::after{right:9px}}

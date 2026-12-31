@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=19';
+const CSS = 'assets/css/punch.css?v=20';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4?v=3" poster="assets/media/punch/flows/loop-payday.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4?v=3" poster="assets/media/punch/flows/loop-sip.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4?v=3" poster="assets/media/punch/flows/loop-ask.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4?v=3" poster="assets/media/punch/flows/loop-uber.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4?v=3" poster="assets/media/punch/flows/loop-onboard.jpg?v=3" muted loop playsinline preload="metadata"></video><i class="isl"></i></div></div>
@@ -192,16 +192,20 @@ const PARTS = {
     <div><b>~20%</b><span>trust AI with payments, and half want to approve every AI payment (FIS 2026)</span></div>
   </div>
   <h3>What goes wrong, every month</h3>
-  <p class="sub">From an affinity map of 41 everyday money problems in 9 themes (Figma research page).</p>
-  <ul>
-    <li>EMI due on the 5th, account short by ₹1,200. Salary late by 3 days.</li>
-    <li>Only the card minimum paid: about 42% interest a year. Card use over 30% on statement day hurts the score.</li>
-    <li>Forgotten AutoPays: ₹1,417 a month. ₹1,180 in bank fees this year. 4,200 reward points expiring 31 Jan.</li>
-    <li>Payday weekend: spending triples. Lent ₹5,000 to a friend, forgot.</li>
-    <li>A fake collect request: "pay ₹1 to verify". A big payment to a new payee at 1 am.</li>
-    <li>₹46,000 short of the 80C limit in March. ₹40,000 idle in savings at 3%. Money split across 2 to 3 banks, no single view.</li>
+  <p class="sub">Six of the 41 everyday problems I mapped.</p>
+  <ul class="wr">
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><path class="q" d="M4 26h56"/><path d="M4 26h40"/><path class="h" d="M44 16v20"/></svg><small>EMI day</small><b>₹1,200 short</b><span>Salary came 3 days late</span></li>
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><path class="q w" d="M12 34V26M26 34V26"/><path class="w" d="M42 34V10"/></svg><small>Payday weekend</small><b>3× spending</b><span>In a single weekend</span></li>
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><circle class="q" cx="44" cy="20" r="14"/><circle class="r" cx="44" cy="20" r="14" pathLength="100" stroke-dasharray="42 100" transform="rotate(-90 44 20)"/></svg><small>Card bill</small><b>42% a year</b><span>When only the minimum is paid</span></li>
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><path class="q" d="M30 32a14 14 0 1 1 13 2"/><path d="M36 28l-6 4 5 6"/></svg><small>Forgotten AutoPays</small><b>₹1,417 a month</b><span>On ones nobody remembers</span></li>
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><path class="q" d="M22 8h30a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H32l-8 6v-6h-2a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/><path d="M37 13.500v7M37 25v.200"/></svg><small>Fake request</small><b>“Pay ₹1 to verify”</b><span>A collect request, not a check</span></li>
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><path class="q" d="M6 34h52"/><path d="M6 27c14 0 30-1 50-3"/></svg><small>Idle savings</small><b>₹40,000 idle</b><span>Earning just 3%</span></li>
   </ul>
-  <p>What follows: be useful while read-only first, then suggest, and only act once it has earned it. Give a reason on every card, a record of what the agent did, a way to undo, and a cap in rupees.</p>
+  <div class="so">
+    <h3>So Punch earns trust first</h3>
+    <ol><li>Reads only</li><li>Suggests</li><li>Acts, once trusted</li></ol>
+    <p>Always with <b>a reason</b>, <b>a record</b>, <b>an undo</b> and <b>a cap in rupees</b>.</p>
+  </div>
 
   <h2>From the research board</h2>
   <p>The working boards from the Figma file, as I made them: the first desk research, the mind map, the stickies I clubbed into piles, who is already doing what, and the 41 everyday problems.</p>
