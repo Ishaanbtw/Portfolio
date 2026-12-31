@@ -307,6 +307,7 @@
       var vh = innerHeight, tops = list.map(function (s) { return s.box.getBoundingClientRect().top; }), ends = list.map(function (s) { return s.sheet.getBoundingClientRect(); }), lids = ends.map(function (r) { return r.top; });
       var bands = dark.map(function (d) { return [d.getBoundingClientRect().top + 20, d.querySelector('.ps-sheet').getBoundingClientRect().top]; });
       var mids = inks.map(function (a) { var r = a.getBoundingClientRect(); return r.top + r.height / 2; }), rr = rail.getBoundingClientRect();
+      var app = col.querySelector('[data-part="app"]'), phones = app && app.shadowRoot && app.shadowRoot.querySelector('.phones'), row = phones && rr.height > 90 && rr.width < 400 ? phones.getBoundingClientRect() : null;
       var over = function (y) { return bands.some(function (b) { return y >= b[0] && y <= b[1]; }); };
       list.forEach(function (s, i) {
         var t = tops[i], on = t < vh && lids[i] > 0;
@@ -319,7 +320,7 @@
         s.el.style.setProperty('--e', clamp(1 - t / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--c', clamp(1 - lids[i] / vh, 0, 1).toFixed(4));
         if (!s.seen && t < vh * .5) { s.seen = true; if (!still.matches) { s.el.classList.add('is-in'); ARRIVE[s.id](s); } }
       });
-      inks.forEach(function (a, i) { a.dataset.over = over(mids[i]) ? 'dark' : 'light'; });
+      inks.forEach(function (a, i) { a.dataset.over = over(mids[i]) ? 'dark' : 'light'; a.dataset.hid = row && mids[i] > row.top - 2 && mids[i] < row.bottom - 62 ? '1' : '0'; });
       rail.dataset.over = over(rr.top + rr.height / 2) ? 'dark' : 'light';
     }
     function ask() { if (!raf) raf = requestAnimationFrame(draw); }

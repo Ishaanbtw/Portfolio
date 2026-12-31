@@ -29902,7 +29902,12 @@ body[data-project="punch"] #overview .sec__heading {
 body[data-project="punch"] #overview .sec__body { max-width: 44rem; }
 body[data-project="punch"] #overview .sec__body p { font-size: clamp(.92rem, 1vw, .95rem); line-height: 1.55; }
 @media (max-width: 760px) { body[data-project="punch"] #overview .blk-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; } body[data-project="punch"] #overview .blk-facts > div { margin: 0; } body[data-project="punch"] #overview .blk-facts dt { font-size: .85rem; } }
-body[data-project="punch"] #overview > .blk-raw { margin-top: clamp(22rem, 38vw, 29rem); }
+body[data-project="punch"] #overview { --phh: 434.9px; } @media (max-width: 640px) { body[data-project="punch"] #overview { --phh: 304.4px; } }
+body[data-project="punch"] #overview > .blk-raw { margin-top: calc(var(--phh) + 96px + 2.25rem); }
+/* the menu steps aside, a line at a time, while a phone passes behind it */
+body[data-project="punch"] #rail :is(.rail__link, .rail__back) { transition: color .3s, opacity .22s; }
+body[data-project="punch"] #rail [data-hid="1"] { opacity: 0; pointer-events: none; }
+body[data-project="punch"] #rail .rail__mk { transition: opacity .2s; } body[data-project="punch"] #rail:has(.is-active[data-hid="1"]) .rail__mk { opacity: 0 !important; }
 body[data-project="punch"] #overview .ps-sheet { padding-top: 0; }
 
 /* THE HERO'S BLUR HAS NO COLOUR OF ITS OWN. Six layers, each stronger and each
@@ -30076,7 +30081,6 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
 /* phones */
 @media (max-width: 46rem) {
   body[data-project="punch"] .ps-sheet { border-radius: 2rem; padding-top: 4rem; padding-bottom: 5.5rem; }
-  body[data-project="punch"] #overview > .blk-raw { margin-top: 17rem; }
   body[data-project="punch"] .ps { --pw: min(100vw, 52svh); }
   body[data-project="punch"] .ps-words { top: 4.5rem; gap: .9rem; }
   body[data-project="punch"] .ps-h { font-size: min(8.6vw, 5.4svh); }

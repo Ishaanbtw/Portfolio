@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=8';
+const CSS = 'assets/css/punch.css?v=9';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
@@ -505,8 +505,8 @@ const build = () => {
   track.style.animationDelay = (-frac * T) + 's';
 };
 build();
-let rz = 0, lastW = innerWidth;
-addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) < 60) return; clearTimeout(rz); rz = setTimeout(() => { lastW = innerWidth; build(); }, 300); });
+let rz = 0, lastW = wide();
+new ResizeObserver(() => { if (Math.abs(wide() - lastW) < 60) return; clearTimeout(rz); rz = setTimeout(() => { lastW = wide(); build(); }, 120); }).observe(root.querySelector('.phones'));
 
 // The story reel opens over the page instead of a new tab.
 (() => {

@@ -2995,7 +2995,7 @@ window.SITE = {
         preview: 'bloom' },
       /* ---------------------------------------------------------------- Punch
          A five day exploration: an AI money agent for India that plans ahead
-         and asks first. Last in the right column.
+         and asks first. Last in the wide left column, under Onefinnet Talent.
 
          THE THUMBNAIL is a 20.7s, 60fps seamless loop drawn from the app's
          own screens and the Rive character: PUNCH on green, Punch knocks the
@@ -3007,7 +3007,7 @@ window.SITE = {
          punch-journey.html. The live app is the Expo web build in /punch-app. */
       { title: 'Punch', meta: 'Agentic personal finance app, 2026',
         href: '#punch',
-        col: 'b', ratio: 1.7778,
+        col: 'a', ratio: 1.7778,
         thumb: 'assets/media/punch/punch-loop-thumb.mp4',
         thumbPoster: 'assets/media/punch/punch-loop-thumb.webp',
         preview: 'words', line: 'Asks first',
