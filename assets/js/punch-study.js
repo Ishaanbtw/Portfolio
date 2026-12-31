@@ -11,7 +11,7 @@
    so they cover the whole window, over the rail and the corner tools. */
 (function () {
 'use strict';
-const CSS = 'assets/css/punch.css?v=10';
+const CSS = 'assets/css/punch.css?v=11';
 const PARTS = {
 'app': `<section class="phones" aria-label="Punch flows, recorded in the iOS app">
   <div class="track"><div class="ph"><video src="assets/media/punch/flows/loop-payday.mp4" poster="assets/media/punch/flows/loop-payday.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-sip.mp4" poster="assets/media/punch/flows/loop-sip.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-ask.mp4" poster="assets/media/punch/flows/loop-ask.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-uber.mp4" poster="assets/media/punch/flows/loop-uber.jpg" muted loop playsinline preload="metadata"></video></div><div class="ph"><video src="assets/media/punch/flows/loop-onboard.mp4" poster="assets/media/punch/flows/loop-onboard.jpg" muted loop playsinline preload="metadata"></video></div></div>
@@ -109,16 +109,23 @@ const PARTS = {
   <p class="small">The first three are built. Acting alone unlocks only after a track record, within a cap.</p>
 
   <h2>What you can try</h2>
-  <table>
-    <tr><th>Flow</th><th>What happens</th></tr>
-    <tr><td><b>Onboarding</b></td><td>Confirms your SIM with one SMS, finds your banks through the Account Aggregator, and you choose which accounts Punch can see.</td></tr>
-    <tr><td><b>Payday plan</b></td><td>Punch notices you move ₹12,000 to savings and ₹5,000 to an emergency fund by hand every salary day. It drafts the plan; you change any amount, add a transfer or choose when it runs, then slide to approve and enter your PIN.</td></tr>
-    <tr><td><b>SIP top-up</b></td><td>Your SIP is about to bounce. Punch offers to top up the account from savings before the debit, with your OK.</td></tr>
-    <tr><td><b>Netflix AutoPay</b></td><td>The price goes up next month. Punch stops the AutoPay before it charges.</td></tr>
-    <tr><td><b>Uber refund</b></td><td>A double charge. Punch files the refund and tells you when the money is back.</td></tr>
-    <tr><td><b>Ask Punch</b></td><td>"Can I buy a phone on EMI?" Punch shows what it does to your plans before you decide.</td></tr>
-    <tr><td><b>Beyond the app</b></td><td>Only urgent things reach the Lock Screen (Live Activities, widgets), plus WhatsApp nudges and an email launch campaign.</td></tr>
-  </table>
+  <p>Six flows to tap through in the live app, and one that lives outside it.</p>
+  <div class="bento">
+    <a class="bt bt-on" href="#try" data-try="start"><div class="bx" aria-hidden="true"><div class="sms"><s></s><b>SMS sent from your SIM</b></div><div class="wal"><img src="assets/img/punch/cards/hdfc.webp" alt="" loading="lazy"><img src="assets/img/punch/cards/sbi.webp" alt="" loading="lazy"><i class="kk k1">Added</i><i class="kk k2">Added</i><div class="pk"><img src="assets/img/punch/punch-logo.svg" alt=""></div></div></div>
+      <div class="bw"><h3>Onboarding</h3><p>One SMS confirms your SIM. The Account Aggregator finds your banks, and you choose which accounts Punch can see.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    <a class="bt bt-pay" href="#try" data-try="payday"><div class="bx" aria-hidden="true"><div class="sal"><small>Salary landed</small><b>₹85,000</b></div><svg class="fl" viewBox="0 0 400 90" preserveAspectRatio="none"><path pathLength="1" d="M200 0C200 60 100 30 100 90"/><path pathLength="1" d="M200 0C200 60 300 30 300 90"/><path class="dr" pathLength="1" d="M200 0C200 60 100 30 100 90"/><path class="dr" pathLength="1" d="M200 0C200 60 300 30 300 90"/></svg><div class="jar j1"><u></u><small>Savings</small><b>₹12,000</b></div><div class="jar j2"><u></u><small>Emergency fund</small><b>₹5,000</b></div></div>
+      <div class="bw"><h3>Payday plan</h3><p>You move ₹12,000 to savings and ₹5,000 to an emergency fund by hand every salary day. Punch drafts the plan. Change an amount, add a transfer or choose when it runs, then slide to approve and enter your PIN.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    <a class="bt bt-sip" href="#try" data-try="sip"><div class="bx" aria-hidden="true"><div class="gz"><span>HDFC</span><span class="sw"><em>₹449 short</em><em>Covered</em></span></div><div class="gg"><u></u><u class="ad"></u><i></i></div><div class="gz dim"><span>₹4,551</span><span>SIP ₹5,000</span></div></div>
+      <div class="bw"><h3>SIP top-up</h3><p>About to bounce. Punch offers a top-up from savings before the debit, with your OK.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    <a class="bt bt-net" href="#try" data-try="netflix"><div class="bx" aria-hidden="true"><div class="px"><span>₹499</span><span>₹649</span></div><div class="tg"><small>AutoPay</small><i><u></u></i></div></div>
+      <div class="bw"><h3>Netflix AutoPay</h3><p>The price goes up next month. Punch stops the AutoPay before it charges.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    <a class="bt bt-ub" href="#try" data-try="uber"><div class="bx" aria-hidden="true"><div class="rc rc1"><span>Uber</span><b>₹214</b></div><div class="rc rc2"><span>Uber, again</span><b>₹214</b></div><div class="rs"><i></i><i></i><i></i><span><em>Filed</em><em>Uber replied</em><em>Back in SBI</em></span></div></div>
+      <div class="bw"><h3>Uber refund</h3><p>A double charge. Punch files the refund and tells you when the money is back.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    <a class="bt bt-ask" href="#try" data-try="ask"><div class="bx" aria-hidden="true"><div class="qq">Can I buy a phone on EMI?</div><div class="an"><div class="fa"></div><b>You can, but Goa moves to May</b><div class="bars"><span><s></s><u></u></span><span><s></s><u></u></span><span><s></s><u></u></span></div><small>₹6,600 a month takes ₹220 off every day</small></div></div>
+      <div class="bw"><h3>Ask Punch</h3><p>"Can I buy a phone on EMI?" Punch shows what it does to your plans before you decide.</p><span class="open"><b>Try it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    <a class="bt bt-lk" href="#journey"><div class="bx" aria-hidden="true"><time>9:14</time><div class="la"><b>Moving your plan</b><div><i></i><i></i></div></div></div>
+      <div class="bw"><h3>Beyond the app</h3><p>Only urgent things reach the Lock Screen (Live Activities, widgets), plus WhatsApp nudges and an email launch campaign.</p><span class="open"><b>See it</b><svg viewBox="0 0 16 16"><path d="M4 12l8-8M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+  </div>
 
   <h2>Design decisions that matter</h2>
   <ul>
@@ -511,6 +518,18 @@ new ResizeObserver(() => { if (Math.abs(wide() - lastW) < 60) return; clearTimeo
 })();
 },
 
+/* the tiles move only while someone can see them; a tap opens that moment in the live phone */
+summary(root) {
+  const P = window.PunchEnd && window.PunchEnd.parts, fa = root.querySelector('.fa');
+  if (P) fa.innerHTML = P.svg('', P.body('bt') + P.cheeks('bt') + P.FACE.joy.join(''));
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .25 });
+  root.querySelectorAll('.bt').forEach((t) => { if (!calm.matches) io.observe(t); });
+  root.querySelector('.bento').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-try]'); if (!t || e.metaKey || e.ctrlKey) return;
+    document.dispatchEvent(new CustomEvent('punch-try', { detail: t.dataset.try }));
+  });
+},
+
 /* the trust ladder builds itself a step at a time, and Punch hops up as far as it is allowed today */
 research(root) {
   const el = root.querySelector('.risk'), who = el.querySelector('.who'), P = window.PunchEnd && window.PunchEnd.parts;
@@ -560,6 +579,25 @@ try(root) {
   }
   /* the clock and the battery follow the app: light on its dark screens, dark on its light ones */
   addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.punchBar) ph.classList.toggle('on-light', e.data.punchBar === 'dark'); });
+  /* open one moment: a fresh copy of the app, tapped through to it the way a person would */
+  const ROW = { payday: 'Set up', sip: 'Top up ₹500', uber: 'Get it back', netflix: 'Review', ask: 'Ask Punch anything' };
+  let run = 0;
+  document.addEventListener('punch-try', async (e) => {
+    const me = ++run, flow = e.detail, nap = (ms) => new Promise((r) => setTimeout(r, ms)); io.disconnect();
+    scr.innerHTML = '<iframe src="/punch-app" title="Punch app" allow="clipboard-write"></iframe>'; ph.classList.remove('on-light');
+    if (flow === 'start') return;
+    const f = scr.firstChild; f.classList.add('hid');
+    const tap = async (text) => {
+      for (let i = 0; i < 60 && me === run; i++, await nap(120)) {
+        let d = null; try { d = f.contentDocument; } catch (x) { return false; }
+        const hit = d && [...d.querySelectorAll('div,span')].find((n) => !n.children.length && n.textContent.trim() === text && n.getBoundingClientRect().width);
+        if (hit) { hit.click(); return true; }
+      }
+      return false;
+    };
+    if (await tap('Skip')) { await nap(500); await tap(ROW[flow]); await nap(650); }
+    if (me === run) f.classList.remove('hid');
+  });
   const io = new IntersectionObserver((es) => {
     if (!es.some((e) => e.isIntersecting)) return;
     io.disconnect();
@@ -606,7 +644,7 @@ const count = (el, delay) => {
    heading, words, heading, words; here each heading and what follows it become
    one block, and the block says how it wants to be laid out (punch.css). */
 const LAYOUT = {
-  summary: ['numbers', 'quote', 'side', 'flows', 'cards', 'side', 'side', 'side small'],
+  summary: ['numbers', 'quote', 'side', 'bento', 'cards', 'side', 'side', 'side small'],
   research: ['cards', 'full', 'night', 'full', 'gaps', 'risk', 'cards', 'side small'],
 };
 const compose = (root, k) => {
