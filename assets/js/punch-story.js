@@ -304,7 +304,7 @@
     var raf = 0, dark = [col.querySelector('#overview'), col.querySelector('#research')];
     function draw() {
       raf = 0;
-      var vh = innerHeight, tops = list.map(function (s) { return s.box.getBoundingClientRect().top; }), lids = list.map(function (s) { return s.sheet.getBoundingClientRect().top; });
+      var vh = innerHeight, tops = list.map(function (s) { return s.box.getBoundingClientRect().top; }), ends = list.map(function (s) { return s.sheet.getBoundingClientRect(); }), lids = ends.map(function (r) { return r.top; });
       var bands = dark.map(function (d) { return [d.getBoundingClientRect().top + 20, d.querySelector('.ps-sheet').getBoundingClientRect().top]; });
       var mids = inks.map(function (a) { var r = a.getBoundingClientRect(); return r.top + r.height / 2; }), rr = rail.getBoundingClientRect();
       var over = function (y) { return bands.some(function (b) { return y >= b[0] && y <= b[1]; }); };
@@ -312,6 +312,10 @@
         var t = tops[i], on = t < vh && lids[i] > 0;
         if (on !== s.on) { s.on = on; s.el.classList.toggle('is-on', on); if (on && s.wake) s.wake(); }
         if (!on && !(t <= 0 && !s.seen)) return;
+        /* a scene never reaches its sheet's bottom corners: what shows there is
+           the next section. Its foot is cut while the sheet still covers it */
+        var foot = Math.max(0, Math.min(vh, ends[i].bottom) - ends[i].bottom + 160); foot = ends[i].top < vh - foot ? foot : 0;
+        if (foot !== s.foot) { s.foot = foot; s.el.style.clipPath = foot ? 'inset(0 0 ' + foot + 'px 0)' : ''; }
         s.el.style.setProperty('--e', clamp(1 - t / vh, 0, 1).toFixed(4)); s.el.style.setProperty('--c', clamp(1 - lids[i] / vh, 0, 1).toFixed(4));
         if (!s.seen && t < vh * .5) { s.seen = true; if (!still.matches) { s.el.classList.add('is-in'); ARRIVE[s.id](s); } }
       });

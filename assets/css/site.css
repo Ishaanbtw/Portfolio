@@ -29795,7 +29795,7 @@ body[data-project="punch"] .endcard {
 }
 body[data-project="punch"] .endcard::before, body[data-project="punch"] .endcard::after { display: none; }
 body[data-project="punch"] .endcard__in { position: relative; z-index: 3; padding-top: clamp(9rem, 27svh, 17rem); gap: 1.5rem; pointer-events: none; }
-body[data-project="punch"] .endcard__h { color: #0b1a0e; font-size: min(clamp(3rem, 7.6vw, 7.5rem), 13svh); }
+body[data-project="punch"] .endcard__h { color: #0b1a0e; font-size: min(clamp(2.6rem, 5.4vw, 5.25rem), 10svh); }
 body[data-project="punch"] .endcard__meta { color: #1f3a1c; font-size: 1rem; line-height: 1.55; max-width: 27rem; }
 body[data-project="punch"] .pe, body[data-project="punch"] .pe-l, body[data-project="punch"] .pe-glow, body[data-project="punch"] .pe-grain, body[data-project="punch"] .pe-bits { position: absolute; inset: 0; }
 body[data-project="punch"] .pe { z-index: 1; overflow: hidden; }
@@ -29845,7 +29845,7 @@ body[data-project="punch"] .pe-armed:not(.pe-run) :is(.pe-glow, .pe-i) { animati
 @media (max-width: 46rem) {
   body[data-project="punch"] .endcard { --pw: min(118vw, 62svh); min-height: 90vh; min-height: 90svh; }
   body[data-project="punch"] .endcard__in { padding-top: 6.5rem; gap: 1.1rem; }
-  body[data-project="punch"] .endcard__h { font-size: min(15.5vw, 4.5rem); }
+  body[data-project="punch"] .endcard__h { font-size: min(12vw, 3.4rem); }
   body[data-project="punch"] .endcard__meta { font-size: .9375rem; }
   body[data-project="punch"] .pe-p { right: auto; left: calc(50% - var(--pw) / 2); bottom: calc(var(--pw) * -.02); }
   body[data-project="punch"] .pe-glow { right: -30vw; width: 160vw; top: 25%; }
@@ -29897,11 +29897,11 @@ body[data-project="punch"].ps-ready .ps:not(.is-on) { visibility: hidden; }
 body[data-project="punch"] #overview { background: none; box-shadow: none; clip-path: none; padding-top: clamp(4rem, 10vh, 6.5rem); }
 body[data-project="punch"] #overview::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 8rem; left: calc(var(--bl, 0px) * -1); width: var(--bw, 100%); background: #101012; }
 body[data-project="punch"] #overview .sec__heading {
-  font-family: 'Satoshi', 'Geist', ui-sans-serif, system-ui, sans-serif; font-weight: 560; font-size: clamp(2.1rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -.045em; max-width: 14ch; margin: .6rem 0 1.4rem; text-wrap: balance;
+  font-family: 'Satoshi', 'Geist', ui-sans-serif, system-ui, sans-serif; font-weight: 560; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.05; letter-spacing: -.045em; max-width: 14ch; margin: .6rem 0 1.4rem; text-wrap: balance;
 }
 body[data-project="punch"] #overview .sec__body { max-width: 44rem; }
-body[data-project="punch"] #overview .sec__body p { font-size: clamp(1rem, 1.12vw, 1.06rem); line-height: 1.55; }
-@media (max-width: 760px) { body[data-project="punch"] #overview .blk-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; } body[data-project="punch"] #overview .blk-facts > div { margin: 0; } }
+body[data-project="punch"] #overview .sec__body p { font-size: clamp(.92rem, 1vw, .95rem); line-height: 1.55; }
+@media (max-width: 760px) { body[data-project="punch"] #overview .blk-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; } body[data-project="punch"] #overview .blk-facts > div { margin: 0; } body[data-project="punch"] #overview .blk-facts dt { font-size: .85rem; } }
 body[data-project="punch"] #overview > .blk-raw { margin-top: clamp(22rem, 38vw, 29rem); }
 body[data-project="punch"] #overview .ps-sheet { padding-top: 0; }
 
@@ -29928,9 +29928,9 @@ body[data-project="punch"] .ps-words {
   position: absolute; z-index: 2; left: var(--bl, 1.25rem); right: 1.25rem; top: clamp(7rem, 21svh, 13rem); display: grid; gap: 1.4rem; pointer-events: none;
   transform: translate3d(0, calc(var(--c) * -16vh), 0); opacity: calc(1 - var(--c) * 1.25);
 }
-body[data-project="punch"] .ps-k { font: 500 1rem/1.2 'Satoshi', 'Geist', system-ui, sans-serif; letter-spacing: -.01em; opacity: .62; }
-body[data-project="punch"] .ps-h { margin: 0; font-family: 'Satoshi', 'Geist', ui-sans-serif, system-ui, sans-serif; font-weight: 560; font-size: min(clamp(2.4rem, 4.9vw, 4.75rem), 10svh); line-height: .98; letter-spacing: -.05em; max-width: 11ch; text-wrap: balance; }
-body[data-project="punch"] .ps-p { margin: 0; font: 400 clamp(.95rem, 1.12vw, 1.06rem)/1.5 'Satoshi', 'Geist', system-ui, sans-serif; max-width: 25rem; opacity: .8; }
+body[data-project="punch"] .ps-k { font: 500 .9rem/1.2 'Satoshi', 'Geist', system-ui, sans-serif; letter-spacing: -.01em; opacity: .62; }
+body[data-project="punch"] .ps-h { margin: 0; font-family: 'Satoshi', 'Geist', ui-sans-serif, system-ui, sans-serif; font-weight: 560; font-size: min(clamp(2rem, 3.6vw, 3.5rem), 7.6svh); line-height: .98; letter-spacing: -.05em; max-width: 11ch; text-wrap: balance; }
+body[data-project="punch"] .ps-p { margin: 0; font: 400 clamp(.9rem, 1vw, .97rem)/1.5 'Satoshi', 'Geist', system-ui, sans-serif; max-width: 25rem; opacity: .8; }
 body[data-project="punch"] .ps-w { display: inline-block; }
 body[data-project="punch"] .is-armed :is(.ps-w, .ps-k, .ps-p) { opacity: 0; transform: translateY(.45em); filter: blur(14px); }
 body[data-project="punch"] .is-armed.is-in :is(.ps-w, .ps-k, .ps-p) { opacity: 1; transform: none; filter: blur(0); transition: opacity .7s ease-out, transform 1s cubic-bezier(.2, .8, .2, 1), filter .8s ease-out; transition-delay: calc(var(--i, 0) * 65ms); }
@@ -29964,13 +29964,13 @@ body[data-project="punch"] .ps--summary .ps-ic3 { left: 91%; top: 24%; } body[da
 
 body[data-project="punch"] .ps-tether { position: absolute; z-index: 3; left: 50%; top: 26.5%; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
 body[data-project="punch"] .ps-ask {
-  position: absolute; bottom: .55rem; left: 0; translate: -50% 0; box-sizing: border-box; width: 17.5rem; max-width: 84vw; padding: 1rem 1.05rem; border-radius: 1.6rem; background: #fffdf4; cursor: default; -webkit-user-select: none; user-select: none;
-  box-shadow: 0 0 0 1px rgba(90, 60, 0, .06), 0 30px 60px -26px rgba(110, 70, 0, .5); font: 500 1.05rem/1.35 'Satoshi', 'Geist', system-ui, sans-serif; color: #1d1503; transform-origin: 50% 110%;
+  position: absolute; bottom: .55rem; left: 0; translate: -50% 0; box-sizing: border-box; width: 16rem; max-width: 84vw; padding: 1rem 1.05rem; border-radius: 1.6rem; background: #fffdf4; cursor: default; -webkit-user-select: none; user-select: none;
+  box-shadow: 0 0 0 1px rgba(90, 60, 0, .06), 0 30px 60px -26px rgba(110, 70, 0, .5); font: 500 .95rem/1.35 'Satoshi', 'Geist', system-ui, sans-serif; color: #1d1503; transform-origin: 50% 110%;
 }
 body[data-project="punch"] .ps-ask::after { content: ""; position: absolute; left: 50%; bottom: -.45rem; width: 1.2rem; height: 1.2rem; margin-left: -.6rem; border-radius: 0 0 .35rem 0; background: inherit; transform: rotate(45deg); }
 body[data-project="punch"] .ps-ask p { position: relative; z-index: 1; margin: 0 .2rem .8rem; text-wrap: balance; }
 body[data-project="punch"] .ps-btns { position: relative; z-index: 1; display: flex; gap: .5rem; }
-body[data-project="punch"] .ps-ask button { flex: 1; height: 2.75rem; border: 0; border-radius: 99px; font: inherit; font-size: .95rem; color: #1d1503; background: rgba(60, 40, 0, .08); cursor: pointer; transition: transform .35s cubic-bezier(.2, 1.8, .4, 1), background .2s; }
+body[data-project="punch"] .ps-ask button { flex: 1; height: 2.75rem; border: 0; border-radius: 99px; font: inherit; font-size: .88rem; color: #1d1503; background: rgba(60, 40, 0, .08); cursor: pointer; transition: transform .35s cubic-bezier(.2, 1.8, .4, 1), background .2s; }
 body[data-project="punch"] .ps-ask button[data-say="yes"] { background: #111; color: #fff; }
 @media (hover: hover) { body[data-project="punch"] .ps-ask button:hover { transform: scale(1.05); } body[data-project="punch"] .ps-ask button[data-say="yes"]:hover { background: #2c9c25; } }
 body[data-project="punch"] .ps-ask button:active { transform: scale(.9, .84); transition-duration: .08s; }
@@ -29980,7 +29980,7 @@ body[data-project="punch"] .is-armed .ps-ask:not(.is-up) { opacity: 0; transform
 body[data-project="punch"] .is-armed .ps-ask.is-up { transition: opacity .3s, transform .7s cubic-bezier(.2, 1.6, .4, 1); }
 body[data-project="punch"] .ps-coin { position: absolute; z-index: 2; left: -1rem; top: -1rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 28%, #fff6c0, #ffd84d 45%, #f0b10e); box-shadow: inset 0 0 0 2px rgba(160, 100, 0, .22), 0 6px 14px -6px rgba(110, 70, 0, .6); font: 700 1rem/1 'Satoshi', system-ui, sans-serif; color: #7a4d00; pointer-events: none; }
 @media (max-height: 520px) and (min-width: 46.01rem) { body[data-project="punch"] .ps-ask { width: 15rem; padding: .65rem .75rem; font-size: .88rem; } body[data-project="punch"] .ps-ask p { margin-bottom: .5rem; } body[data-project="punch"] .ps-ask button { height: 2.1rem; } }
-@media (max-width: 46rem) { body[data-project="punch"] .ps-ask { padding: .8rem .85rem; font-size: .98rem; } body[data-project="punch"] .ps-ask p { margin-bottom: .6rem; } body[data-project="punch"] .ps-ask button { height: 2.6rem; } }
+@media (max-width: 46rem) { body[data-project="punch"] .ps-ask { padding: .8rem .85rem; font-size: .92rem; } body[data-project="punch"] .ps-ask p { margin-bottom: .6rem; } body[data-project="punch"] .ps-ask button { height: 2.6rem; } }
 
 /* research: night, and the pieces find each other */
 body[data-project="punch"] .ps--research { --pw: min(38vw, 56svh, 38rem); background: linear-gradient(180deg, #050d0a 0, #0a1d14 45%, #11402a 80%, #1d6a3c 100%); color: #f3f8ee; }
@@ -30007,7 +30007,7 @@ body[data-project="punch"] .ps-zz i { position: absolute; font-style: normal; an
 body[data-project="punch"] .ps--research { --pb: 3svh; --ink: #ddfb52; }
 body[data-project="punch"] .ps--research .ps-art { transform: translate3d(0, calc((1 - var(--e)) * -9vh - var(--c) * 40vh), 0); }
 body[data-project="punch"] .ps--research .ps-words { left: 1.25rem; justify-items: center; text-align: center; top: 9svh; gap: .9rem; }
-body[data-project="punch"] .ps--research .ps-h { max-width: 15ch; font-size: min(clamp(2.4rem, 4.6vw, 4.5rem), 8.4svh); }
+body[data-project="punch"] .ps--research .ps-h { max-width: 15ch; font-size: min(clamp(2rem, 3.5vw, 3.4rem), 6.8svh); }
 body[data-project="punch"] .ps--research .ps-p { max-width: 36rem; }
 body[data-project="punch"] .ps--research .ps-punch { right: calc(50% - var(--pw) / 2); bottom: var(--pb); }
 body[data-project="punch"] .ps--research .ps-shadow { background: radial-gradient(50% 50% at 50% 50%, rgba(0, 20, 8, .6), rgba(0, 20, 8, .25) 55%, rgba(0, 20, 8, 0)); }
@@ -30019,7 +30019,7 @@ body[data-project="punch"] .ps-wire { stroke: rgba(221, 251, 82, .42); stroke-wi
 body[data-project="punch"] .ps-beam { stroke: #f4ffd0; stroke-width: 5; stroke-dasharray: .16 3; stroke-dashoffset: .16; opacity: 0; filter: drop-shadow(0 0 8px #ddfb52); }
 body[data-project="punch"] .is-armed .ps-wire { stroke-dashoffset: 1; }
 body[data-project="punch"] .is-armed.is-joined .ps-wire { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.5, 0, .2, 1) calc(.7s + var(--n) * 90ms); }
-body[data-project="punch"] .ps-bits { position: absolute; inset: 0; white-space: nowrap; font: 500 1.05rem/1 'Satoshi', 'Geist', system-ui, sans-serif; }
+body[data-project="punch"] .ps-bits { position: absolute; inset: 0; white-space: nowrap; font: 500 .92rem/1 'Satoshi', 'Geist', system-ui, sans-serif; }
 body[data-project="punch"] .ps-bits span { position: absolute; left: var(--x); top: var(--y); }
 body[data-project="punch"] .ps-bits u { display: block; translate: -50% -50%; text-decoration: none; padding: 1rem 1.4rem; border-radius: 99px; background: #e9ffd0; color: #0b2012; box-shadow: 0 16px 34px -16px rgba(0, 0, 0, .7); }
 body[data-project="punch"] .ps-bits span:nth-child(1) { --x: 19%; --y: 50%; --a: translate(-4vw, -16svh) rotate(-16deg); } body[data-project="punch"] .ps-bits span:nth-child(2) { --x: 25%; --y: 78%; --a: translate(-10vw, 10svh) rotate(12deg); }
@@ -30028,7 +30028,7 @@ body[data-project="punch"] .is-armed .ps-bits span { transform: var(--a); }
 body[data-project="punch"] .is-armed.is-joined .ps-bits span { transform: none; transition: transform 1.15s cubic-bezier(.3, 1.2, .4, 1) calc(var(--n) * 70ms); }
 body[data-project="punch"] .is-armed .ps-bits u { animation: psBob 4.6s ease-in-out calc(var(--n) * -1.3s) infinite alternate; }
 @keyframes psBob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
-body[data-project="punch"] .ps-note { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(var(--pb) + var(--pw) * .8); display: grid; justify-items: center; opacity: calc(1 - var(--c) * 5); font: 500 1.05rem/1.2 'Satoshi', 'Geist', system-ui, sans-serif; }
+body[data-project="punch"] .ps-note { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(var(--pb) + var(--pw) * .8); display: grid; justify-items: center; opacity: calc(1 - var(--c) * 5); font: 500 .95rem/1.2 'Satoshi', 'Geist', system-ui, sans-serif; }
 body[data-project="punch"] .ps-note span { padding: .85rem 1.25rem; border-radius: 1.3rem; background: rgba(255, 255, 255, .13); color: #f6ffe9; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); white-space: nowrap; }
 body[data-project="punch"] .is-armed .ps-note:not(.is-up) { opacity: 0; transform: translateY(1.6rem) scale(.7); } body[data-project="punch"] .is-armed .ps-note.is-up { transition: opacity .3s, transform .7s cubic-bezier(.2, 1.5, .4, 1); }
 
@@ -30079,8 +30079,8 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
   body[data-project="punch"] #overview > .blk-raw { margin-top: 17rem; }
   body[data-project="punch"] .ps { --pw: min(100vw, 52svh); }
   body[data-project="punch"] .ps-words { top: 4.5rem; gap: .9rem; }
-  body[data-project="punch"] .ps-h { font-size: min(10.4vw, 6.4svh); }
-  body[data-project="punch"] .ps-p { font-size: 1rem; max-width: 21rem; }
+  body[data-project="punch"] .ps-h { font-size: min(8.6vw, 5.4svh); }
+  body[data-project="punch"] .ps-p { font-size: .92rem; max-width: 20rem; }
   body[data-project="punch"] .ps-ic { width: 13vw; }
   body[data-project="punch"] .ps--summary .ps-punch { right: calc(50% - var(--pw) / 2); bottom: calc(var(--pw) * -.06); }
   body[data-project="punch"] .ps--summary .ps-ic2 { left: 80%; top: 4%; } body[data-project="punch"] .ps--summary .ps-ic3 { left: 82%; top: 38%; } body[data-project="punch"] .ps--summary :is(.ps-ic1, .ps-ic4, .ps-ic5) { display: none; }
@@ -30094,7 +30094,7 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
 }
 /* a phone lying down, and other low windows */
 @media (max-height: 520px) and (min-width: 46.01rem) {
-  body[data-project="punch"] .ps { min-height: 22rem; } body[data-project="punch"] .ps .ps-words { top: 4rem; gap: .7rem; } body[data-project="punch"] .ps .ps-h { font-size: min(4.8vw, 12svh); } body[data-project="punch"] .ps-p { font-size: .95rem; max-width: 20rem; }
+  body[data-project="punch"] .ps { min-height: 22rem; } body[data-project="punch"] .ps .ps-words { top: 4rem; gap: .7rem; } body[data-project="punch"] .ps .ps-h { font-size: min(3.9vw, 10svh); } body[data-project="punch"] .ps-p { font-size: .95rem; max-width: 20rem; }
 
 }
 /* short laptops */
@@ -30107,27 +30107,27 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
 }
 /* a tablet held upright: words above, Punch below, like a phone */
 @media (min-width: 46.01rem) and (max-aspect-ratio: 1/1) {
-  body[data-project="punch"] .ps { --pw: 72vw; } body[data-project="punch"] .ps .ps-words { top: 12svh; } body[data-project="punch"] .ps .ps-h { font-size: 8vw; } body[data-project="punch"] .ps--summary .ps-punch { right: 14vw; }
+  body[data-project="punch"] .ps { --pw: 72vw; } body[data-project="punch"] .ps .ps-words { top: 12svh; } body[data-project="punch"] .ps .ps-h { font-size: 6vw; } body[data-project="punch"] .ps--summary .ps-punch { right: 14vw; }
  body[data-project="punch"] .ps--summary .ps-ic { width: 10vw; } body[data-project="punch"] .ps--summary :is(.ps-ic1, .ps-ic4) { display: none; }
  body[data-project="punch"] .ps--journey .ps-words { top: 11svh; }
   body[data-project="punch"] .ps--figma { --pw: 60vw; } body[data-project="punch"] .ps-sel { right: 20vw; top: auto; bottom: 11svh; translate: none; }
 }
 /* small phones: the headline and Punch, nothing between them */
 @media (max-width: 46rem) and (max-height: 760px) {
-  body[data-project="punch"] .ps { min-height: 0; --pw: min(100vw, 48svh); } body[data-project="punch"] .ps .ps-words { top: 3.4rem; gap: .6rem; } body[data-project="punch"] .ps .ps-h { font-size: min(9.8vw, 6.4svh); }
+  body[data-project="punch"] .ps { min-height: 0; --pw: min(100vw, 48svh); } body[data-project="punch"] .ps .ps-words { top: 3.4rem; gap: .6rem; } body[data-project="punch"] .ps .ps-h { font-size: min(8.6vw, 5.8svh); }
   body[data-project="punch"] .ps:not(.ps--journey) .ps-p, body[data-project="punch"] .ps--summary .ps-ic { display: none; } body[data-project="punch"] .ps--figma { --pw: min(76vw, 42svh); } body[data-project="punch"] .ps-sel { bottom: 7.5rem; }
 }
 /* research, on the other shapes of screen */
 @media (max-height: 520px) and (min-width: 46.01rem) {
-  body[data-project="punch"] .ps--research { --pw: min(34vw, 54svh); --pb: 0svh; } body[data-project="punch"] .ps--research .ps-words { top: 3.2rem; } body[data-project="punch"] .ps--research .ps-h { font-size: min(4.2vw, 10svh); max-width: none; } body[data-project="punch"] .ps--research :is(.ps-p, .ps-ic) { display: none; }
+  body[data-project="punch"] .ps--research { --pw: min(34vw, 54svh); --pb: 0svh; } body[data-project="punch"] .ps--research .ps-words { top: 3.2rem; } body[data-project="punch"] .ps--research .ps-h { font-size: min(3.6vw, 8.6svh); max-width: none; } body[data-project="punch"] .ps--research :is(.ps-p, .ps-ic) { display: none; }
   body[data-project="punch"] .ps-bits { font-size: .85rem; } body[data-project="punch"] .ps-bits u { padding: .7rem 1rem; } body[data-project="punch"] .ps-note { font-size: .85rem; } body[data-project="punch"] .ps-note span { padding: .55rem .9rem; }
 }
 @media (min-width: 46.01rem) and (max-aspect-ratio: 1/1) {
-  body[data-project="punch"] .ps.ps--research { --pw: 58vw; --pb: 13svh; } body[data-project="punch"] .ps.ps--research .ps-h { font-size: 7vw; } body[data-project="punch"] .ps.ps--research .ps-words { top: 11svh; }
+  body[data-project="punch"] .ps.ps--research { --pw: 58vw; --pb: 13svh; } body[data-project="punch"] .ps.ps--research .ps-h { font-size: 5.6vw; } body[data-project="punch"] .ps.ps--research .ps-words { top: 11svh; }
   body[data-project="punch"] .ps-bits span:nth-child(1) { --y: 44%; } body[data-project="punch"] .ps-bits span:nth-child(4) { --y: 44%; } body[data-project="punch"] .ps-bits span:nth-child(2) { --y: 84%; } body[data-project="punch"] .ps-bits span:nth-child(3) { --y: 84%; } body[data-project="punch"] .ps--research .ps-ic { width: 7vw; }
 }
 @media (max-width: 46rem) {
-  body[data-project="punch"] .ps.ps--research { --pw: min(76vw, 38svh); --pb: 17svh; } body[data-project="punch"] .ps.ps--research .ps-words { top: 4.2rem; } body[data-project="punch"] .ps.ps--research .ps-h { font-size: min(10vw, 6.2svh); max-width: 13ch; }
+  body[data-project="punch"] .ps.ps--research { --pw: min(76vw, 38svh); --pb: 17svh; } body[data-project="punch"] .ps.ps--research .ps-words { top: 4.2rem; } body[data-project="punch"] .ps.ps--research .ps-h { font-size: min(8.6vw, 5.4svh); max-width: 13ch; }
   body[data-project="punch"] .ps--research .ps-ic { width: 11vw; } body[data-project="punch"] .ps--research .ps-ic1 { left: 4%; top: 41%; } body[data-project="punch"] .ps--research .ps-ic2 { left: 85%; top: 40%; } body[data-project="punch"] .ps--research :is(.ps-ic3, .ps-ic4) { display: none; }
   body[data-project="punch"] .ps-bits { font-size: .85rem; } body[data-project="punch"] .ps-bits u { padding: .7rem .95rem; } body[data-project="punch"] .ps-note { font-size: .92rem; bottom: calc(var(--pb) + var(--pw) * 1.1); } body[data-project="punch"] .ps-note span { padding: .65rem 1rem; }
   body[data-project="punch"] .ps-bits span:nth-child(1) { --x: 27%; --y: 52%; } body[data-project="punch"] .ps-bits span:nth-child(4) { --x: 76%; --y: 52%; } body[data-project="punch"] .ps-bits span:nth-child(2) { --x: 25%; --y: 83%; } body[data-project="punch"] .ps-bits span:nth-child(3) { --x: 75%; --y: 83%; }
