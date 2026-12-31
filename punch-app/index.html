@@ -35,7 +35,32 @@ if (self !== top) (function () {
     var all = Array.from(held.values()); held.clear(); all.forEach(function (f) { raf(f); });
   });
 })();
-</script><!-- framed by the case study, the app leaves room for the Dynamic Island: "self!==top" in entry-*-bar.js --></head>
+</script><!-- framed by the case study, the app leaves room for the Dynamic Island: "self!==top" in entry-*-bar.js --><style>
+/* small repairs for the web build, which the phone does not need */
+input.r-qsz3a2.r-ytfskt{width:90px;flex:1 1 90px}                                   /* the plan's amounts: room for minus and plus */
+svg.r-1p0dtai.r-1d2f490.r-u8s1d.r-zchlnj.r-ipm5af{width:100%;height:100%}  /* the Lock Screen wallpaper fills the screen */
+div:has(>input[role=switch])>div:nth-of-type(2){background:#fff!important}div:has(>input[role=switch]:not(:checked))>div:first-of-type{background:#cfcfcf!important} /* switches in the app's own colours */
+.pw-under{display:flex!important}
+.pw-under::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38);animation:pwIn .35s both;z-index:9}
+.pw-sheet{top:var(--top)!important;border-radius:32px 32px 0 0;overflow:hidden;animation:pwUp .5s cubic-bezier(.2,.9,.25,1) both}
+@keyframes pwIn{from{opacity:0}}@keyframes pwUp{from{transform:translateY(100%)}}
+</style><script>
+/* on iOS the PIN is a sheet over the screen it belongs to; the web build shows it as a whole page, so it is put back into a sheet here */
+addEventListener('DOMContentLoaded', function () {
+  var TOP = { 'payday-pin': 16, 'noticed-pin': 16, 'pay-to': 14.4, upi: 28 };
+  function sheet() {
+    var top = TOP[location.pathname.split('/').pop()], was = document.querySelector('.pw-sheet'), hit = null;
+    if (top) hit = Array.prototype.filter.call(document.querySelectorAll('div'), function (d) { return (d.offsetWidth === 40 || d.offsetWidth === 36) && d.offsetHeight === 5 && !d.children.length; }).pop();
+    for (; hit && !(hit.previousElementSibling && getComputedStyle(hit).position === 'absolute' && hit.offsetWidth === innerWidth && hit.previousElementSibling.querySelector('div')); ) hit = hit.parentElement;
+    if (was && was !== hit) { was.classList.remove('pw-sheet'); }
+    Array.prototype.forEach.call(document.querySelectorAll('.pw-under'), function (u) { if (!hit || u !== hit.previousElementSibling) u.classList.remove('pw-under'); });
+    if (!hit) return;
+    if (!hit.classList.contains('pw-sheet')) { hit.style.setProperty('--top', top + '%'); hit.classList.add('pw-sheet'); }
+    if (!hit.previousElementSibling.classList.contains('pw-under')) hit.previousElementSibling.classList.add('pw-under');
+  }
+  new MutationObserver(sheet).observe(document.getElementById('root'), { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+});
+</script></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
