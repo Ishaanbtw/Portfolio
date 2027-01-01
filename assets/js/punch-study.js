@@ -491,6 +491,14 @@ const cardIO = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) { v.classList.add('on'); vid.play().catch(() => {}); } else vid.pause();
 }), {threshold: 0.1});
 cards.forEach((c) => cardIO.observe(c.querySelector('.vid')));
+// Each flow and the phones in the strip fill their buffer a screen and a half before they are reached, so they open moving.
+const soonIO = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  soonIO.unobserve(e.target);
+  e.target.querySelectorAll('video').forEach((v) => { v.preload = 'auto'; });
+}), {rootMargin: '150% 0px'});
+cards.forEach((c) => soonIO.observe(c.querySelector('.vid')));
+soonIO.observe(root.querySelector('.phones'));
 // Corner "View" chip on each card (shown on hover by CSS).
 cards.forEach((c) => { const v = c.querySelector('.vid'); const t = document.createElement('span'); t.className = 'vtag'; t.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>View'; v.appendChild(t); });
 // A phone in the strip opens the same flow, growing out of that phone.

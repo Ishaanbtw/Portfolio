@@ -96,7 +96,12 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=wip230">
+<!-- site.css begins by importing this, and a browser only finds that out once
+     the whole stylesheet is down. Asked for here, the two arrive together. The
+     address must stay the same as the one on the stylesheet's first line. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&amp;family=Instrument+Serif:ital@0;1&amp;family=Swanky+and+Moo+Moo&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=wip234">
 <!-- Punch\'s own styles, used only inside the study\'s shadow roots -->
 <link rel="stylesheet" href="assets/css/punch-summary.css?v=6">
 <link rel="preload" href="assets/css/punch.css?v=20" as="style">
@@ -174,11 +179,11 @@
     <main id="main"></main>
   </div>
 
-  <script src="assets/js/content.js?v=wip227"></script>
-  <script src="assets/js/punch-study.js?v=wip233"></script>
+  <script src="assets/js/content.js?v=wip234"></script>
+  <script src="assets/js/punch-study.js?v=wip234"></script>
   <script src="assets/js/punch-end.js?v=5"></script>
   <script src="assets/js/punch-story.js?v=13"></script>
   <script src="assets/js/punch-summary.js?v=5"></script>
-  <script src="assets/js/site.js?v=wip226"></script>
+  <script src="assets/js/site.js?v=wip234"></script>
 </body>
 </html>

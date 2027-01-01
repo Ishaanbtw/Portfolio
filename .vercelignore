@@ -35,3 +35,7 @@ preview.command
 
 # the image checklist for the X0 study — a working note, not a page
 X0-IMAGE-CHECKLIST.md
+
+# the dated copies of the code kept beside it. Nothing on the site loads them,
+# and every deploy was storing them again.
+*.bak-*
