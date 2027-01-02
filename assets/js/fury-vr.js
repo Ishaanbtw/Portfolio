@@ -62,9 +62,6 @@ export function mount(host) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  /* asking the driver whether each shader compiled makes the page stand still
-     until it has answered; these are known to */
-  renderer.debug.checkShaderErrors = false;
   const scene = new THREE.Scene();
   const SKY = new THREE.Color('#aab6cb');
   scene.background = SKY;
@@ -132,7 +129,7 @@ export function mount(host) {
     return a + (b - a) * k;
   }
 
-  let lastFocus = -1, ready = false;
+  let lastFocus = -1;
   function frame(t) {
     raf = 0;
     cur += (target - cur) * 0.12;
@@ -196,19 +193,13 @@ export function mount(host) {
 
   new IntersectionObserver((es) => {
     inView = es[0].isIntersecting;
-    if (inView) { measure(); if (ready && !raf) raf = requestAnimationFrame(frame); }
+    if (inView) { measure(); if (!raf) raf = requestAnimationFrame(frame); }
     else panels.forEach((pn) => pn.play(false));
   }, { rootMargin: '200px 0px' }).observe(run);
 
   host.classList.add('is-3d');
   size(); measure(); cur = target;
-  /* THE SHADERS ARE BUILT BEFORE THE FIRST DRAWING, off to the side. Left to
-     the first `render` they are built inside one frame, in the middle of the
-     scroll that brought the room near, and the page stops for as long as that
-     takes. The room is 1200px away when this starts. */
-  const go = () => { ready = true; if (!raf) raf = requestAnimationFrame(frame); };
-  const late = setTimeout(go, 4000);
-  renderer.compileAsync(scene, camera).then(() => { clearTimeout(late); if (!ready) go(); }, go);
+  raf = requestAnimationFrame(frame);
 }
 
 /* ================================================================ ROOM */

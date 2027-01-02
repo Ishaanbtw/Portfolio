@@ -326,14 +326,9 @@
         if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
         return;
       }
-      /* nothing can sound until the visitor has tapped or pressed a key, and
-         opening the audio device is slow: a scroll alone must not pay for it */
-      const ua = navigator.userActivation;
-      if (ua && !ua.hasBeenActive) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       this.ctx = new AC();
-      this.born = performance.now();
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       this.bus = this.ctx.createGain();
       /* deliberately quiet — audio should only confirm, never announce */
@@ -359,18 +354,7 @@
        Pitch wobbles a few percent per hit so repeats never feel mechanical. */
     voice({ freq = 520, gain = 0.1, dur = 0.07, bright = 2600, type = 'sine', drop = 0.55, noise = 0.5, attack = 0.004 }) {
       this.wake();
-      if (!this.ctx) return;
-      if (this.ctx.state !== 'running') {
-        /* the tap that opened the audio is heard too, once it is open */
-        if (this.owed || performance.now() - this.born > 300) return;
-        this.owed = true;
-        this.ctx.resume().then(() => {
-          if (this.ctx.state === 'running' && performance.now() - this.born < 600) {
-            this.voice({ freq, gain, dur, bright, type, drop, noise, attack });
-          }
-        }).catch(() => {});
-        return;
-      }
+      if (!this.ctx || this.ctx.state !== 'running') return;
 
       const t = this.ctx.currentTime;
       const detune = 1 + (Math.random() - 0.5) * 0.06;
@@ -878,7 +862,7 @@
 
       /* the two writes in shell() are only live while the deck is out; this
          keeps them right if you scroll or resize while it is */
-      const keep = () => { this.at = this.y(); this.shell(); };
+      const keep = () => this.shell();
       addEventListener('scroll', keep, { passive: true });
       addEventListener('resize', keep, { passive: true });
     },
@@ -906,14 +890,6 @@
        `shell()` below. Everything that wants to know how far down the page it is
        still asks here. One place, so there is one answer. */
     y() { return window.scrollY || document.documentElement.scrollTop || 0; },
-    /* THE SAME NUMBER, WITHOUT MAKING THE BROWSER LAY THE PAGE OUT TO GET IT.
-       `scrollY` forces a layout when anything has been written since the last
-       one, and every frame loop on this page writes. This is the value the
-       scroll event reported, which is the one the frame is being drawn for.
-       Only for code that runs once per frame; anything that has just scrolled
-       the page itself still asks `y()`. */
-    at: null,
-    yf() { return this.at == null ? this.y() : this.at; },
 
     to(top, smooth) {
       window.scrollTo({ top, behavior: smooth && !REDUCED ? 'smooth' : 'instant' });
@@ -1200,9 +1176,6 @@
        the pointer has actually moved. CSS gates hover behind :not(.hover-cold). */
     hoverCold() {
       const root = document.documentElement;
-      /* a phone has no cursor to be resting on anything, and lifting this
-         class at the first touch restyled the page as the scroll began */
-      if (PHONE) return;
       root.classList.add('hover-cold');
       let fx = -1, fy = -1;
       const arm = () => {
@@ -1874,107 +1847,16 @@
      whichever arrives first, and the preview beneath is never seen.       */
   const VIDEO_EXT = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
 
-  /* ======================================================== 4c. ahead ====
-     EVERYTHING BELOW IS ON ITS WAY BEFORE YOU GET THERE, AND NOTHING BELOW
-     COMPETES WITH WHAT YOU ARE LOOKING AT.
-
-     Left to themselves the two halves of that fight: every video on the page
-     asked for its file at boot, so on a weak connection six of them shared it
-     and none arrived, while pictures marked lazy were not asked for until the
-     scroll was nearly on them. So there is one queue. What is on screen starts
-     at once; once the page itself has loaded, the rest is fetched nearest
-     first, a few pictures and one film at a time, and the order is worked out
-     again after each one so it follows the reader.
-
-     A film in the queue is a <video data-ahead>. Its files sit in `data-src`
-     (on it, or on its <source>s) until `arm` hands them over, which is also
-     what anything that is about to play it calls. */
-  /* THE SAME FILM IN THE FORMAT THE DEVICE HAS A CHIP FOR. Safari can play
-     WebM but most iPhones and many Macs do it in software, which takes the
-     processor away from the scroll. H.264 is hardware on all of them, so
-     there the mp4 is offered first. Everybody else keeps the authored order. */
-  const WEBKIT = 'webkitPresentationMode' in HTMLVideoElement.prototype;
-  const bestFirst = (list) => {
-    const l = list.filter(Boolean);
-    return WEBKIT ? [...l.filter((f) => !/\.webm/i.test(f)), ...l.filter((f) => /\.webm/i.test(f))] : l;
-  };
-
-  const Ahead = {
-    busyI: 0, busyV: 0, on: false,
-    arm(v) {
-      if (!v || v.dataset.ahead === undefined) return;
-      v.removeAttribute('data-ahead');
-      const parts = [v, ...v.querySelectorAll('source')].filter((n) => n.dataset.src);
-      parts.forEach((n) => { n.src = n.dataset.src; n.removeAttribute('data-src'); });
-      v.preload = v.dataset.big === undefined ? 'auto' : 'metadata';
-      if (parts.length) v.load();
-    },
-    start() {
-      if (this.on) return;
-      const c = navigator.connection;
-      /* somebody who has asked their phone to save data is not sent films they
-         may never scroll to; those still load as they come near */
-      this.lean = !!(c && c.saveData);
-      const go = () => setTimeout(() => {
-        this.on = true;
-        this.next();
-        let t = 0;
-        const soon = () => { clearTimeout(t); t = setTimeout(() => this.next(), 300); };
-        new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
-        App.onScroll(soon);
-      }, 400);
-      if (document.readyState === 'complete') go();
-      else addEventListener('load', go, { once: true });
-    },
-    near(q) {
-      const vh = innerHeight;
-      return $$(q).map((n) => {
-        const r = n.getBoundingClientRect();
-        /* no box at all is a picture for another theme or another screen */
-        if (!r.width && !r.height) return null;
-        const d = r.top > vh ? r.top - vh : r.bottom < 0 ? -r.bottom * 2 : 0;
-        return this.lean && d > vh * 2 ? null : { n, d };
-      }).filter(Boolean).sort((a, b) => a.d - b.d);
-    },
-    next() {
-      if (!this.on || document.hidden) return;
-      if (this.busyI < 4) {
-        this.near('img[loading="lazy"]').slice(0, 4 - this.busyI).forEach(({ n }) => {
-          n.loading = 'eager';
-          if (n.complete && n.naturalWidth) return;
-          this.hold(n, ['load', 'error'], 'busyI', 15000);
-        });
-      }
-      if (this.busyV < 1) {
-        const v = this.near('video[data-ahead]')[0];
-        if (v) { this.arm(v.n); this.hold(v.n, ['canplaythrough', 'suspend', 'error'], 'busyV', 20000); }
-      }
-    },
-    hold(n, evs, key, ms) {
-      let t = 0;
-      this[key]++;
-      const done = () => {
-        clearTimeout(t);
-        evs.forEach((e) => n.removeEventListener(e, done));
-        this[key]--;
-        this.next();
-      };
-      evs.forEach((e) => n.addEventListener(e, done));
-      t = setTimeout(done, ms);
-    },
-  };
-
-
   function mountThumbVideo(item, media, src) {
     const sheet = item.thumbFit === 'sheet';
 
     const vid = el('video', {
       class: `wcard__thumb wcard__thumb--${sheet ? 'sheet' : 'cover'}`,
-      loop: '', muted: '', playsinline: '',
-      /* the file is handed over by `Ahead`: straight away for a card on
-         screen, in turn for the ones below it. The poster is the film's own
-         opening frame, so what is there until then is the same picture. */
-      preload: 'none', 'data-ahead': '',
+      ...(item.still ? {} : { autoplay: '' }), loop: '', muted: '', playsinline: '',
+      /* 'auto', not 'metadata': the file is a few hundred KB and it is the
+         only thing on the card. Fetching just the header saved nothing and
+         pushed the first frame further out. */
+      preload: 'auto',
       'aria-hidden': 'true',
       tabindex: '-1',
     });
@@ -1983,7 +1865,7 @@
     vid.muted = true;
     vid.defaultMuted = true;
     if (item.thumbPoster) vid.poster = item.thumbPoster;
-    vid.dataset.src = src;
+    vid.src = src;
 
     const host = sheet ? el('div', { class: 'wcard__poster' }, '') : vid;
     if (sheet) host.appendChild(vid);
@@ -2078,14 +1960,12 @@
        under the wake sheet or off screen: it waits on frame one until the page
        is uncovered and the tile is in view, and goes back to frame one when it
        leaves, so every arrival starts on the logo. */
-    const gated = 'IntersectionObserver' in window;
-    let gateOpen = !item.still && !gated;
+    let gateOpen = !item.still;
     const sync = () => {
       try {
         if (still.matches || !gateOpen) { vid.pause(); return; }
         /* play() is a promise in browsers and a no-op in jsdom, so neither the
            rejection nor the missing return value can be assumed away */
-        Ahead.arm(vid);
         const p = vid.play();
         if (p && p.catch) p.catch(() => {});
       } catch (err) { /* autoplay refused; the poster still stands in */ }
@@ -2115,19 +1995,9 @@
         vid.pause();
         try { vid.currentTime = 0; } catch (err) { /* not seekable yet */ }
       }, { threshold: 0.35 }).observe(media);
-    } else if (gated) {
-      /* ALREADY MOVING WHEN IT ARRIVES, AND STOPPED ONCE IT IS GONE. Six films
-         decoding at once is more than a phone can do, and five of them were
-         for cards nobody could see. One starts most of a screen before it is
-         reached, so it is never caught standing still. */
-      new IntersectionObserver((entries) => {
-        gateOpen = entries[entries.length - 1].isIntersecting;
-        sync();
-      }, { rootMargin: '75% 0px' }).observe(media);
-    } else {
+    } else if (item.still) {
       gateOpen = true;
       vid.autoplay = true;
-      Ahead.arm(vid);
     }
 
     media.appendChild(host);
@@ -2383,11 +2253,8 @@
       if (typeof Preview !== 'undefined' && (Preview.shown || Preview.sp)) return false;
       let moving = false;
 
-      /* every card is measured before any card is moved: reading one after
-         writing another made the browser lay the grid out once per card */
-      const rects = this.cards.map((c) => c.el.getBoundingClientRect());
-      this.cards.forEach((c, i) => {
-        const r = rects[i];
+      this.cards.forEach((c) => {
+        const r = c.el.getBoundingClientRect();
         let target;
         if (r.top > vh) target = 0;
         else if (r.bottom < 0) target = 1;
@@ -5584,9 +5451,7 @@
       };
       addEventListener('scroll', () => {
         scrolledAt = performance.now();
-        /* only if there is something lit: this rewrote the line under the map
-           on every step of every scroll, anywhere on the page */
-        if (!pinned && host.classList.contains('has-lit')) clear();
+        if (!pinned) clear();
       }, { passive: true });
       canvas.addEventListener('pointerover', (e) => {
         if (e.pointerType === 'touch' || pinned) return;
@@ -5752,8 +5617,8 @@
       const P = SCENE.PILL;
       if (s.video) {
         return `<div class="fg-obj fg-obj--video">` +
-            `<video class="fg-obj__vid" data-ahead data-src="${url(s.video)}"${s.poster ? ` poster="${url(s.poster)}"` : ''}` +
-            ` data-bgloop muted loop playsinline preload="none" aria-hidden="true"></video>` +
+            `<video class="fg-obj__vid" src="${url(s.video)}"${s.poster ? ` poster="${url(s.poster)}"` : ''}` +
+            ` autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` +
             `<div class="fg-obj__shade"></div>` +
           `</div>` +
           `<div class="scn__in scn__in--foot">` +
@@ -5971,8 +5836,8 @@
         chart: '<path d="M4 20v-5M9 20v-8M14 20v-5M19 20V10M4 11.5l5-4 5 3 6-6M16 4.5h4v4"/>',
         coins: '<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/>',
       };
-      const src = REDUCED ? '' : bestFirst([s.film, s.film2]).map((f) =>
-        `<source data-src="${url(f)}" type="${/\.webm(#|$)/i.test(f) ? 'video/webm' : 'video/mp4'}">`).join('');
+      const src = REDUCED ? '' : [s.film, s.film2].filter(Boolean).map((f) =>
+        `<source src="${url(f)}" type="${/\.webm$/i.test(f) ? 'video/webm' : 'video/mp4'}">`).join('');
       const cards = (s.cards || []).map((c, i) =>
         `<li class="fg-ins__card beat" style="--at:${(0.16 + i * 0.06).toFixed(3)};--cx:${c.x};--cy:${c.y}">` +
           `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c.i] || ICON.bank}</svg>` +
@@ -6002,8 +5867,8 @@
          `films` is tried in order, so a new cut can be dropped in by name
          and the old one still plays until it exists. */
       if (s.layout === 'plate') {
-        const films = REDUCED ? '' : bestFirst(s.films || []).map((f) =>
-          `<source data-src="${url(f)}" type="${/\.webm(#|$)/i.test(f) ? 'video/webm' : 'video/mp4'}">`).join('');
+        const films = REDUCED ? '' : (s.films || []).map((f) =>
+          `<source src="${url(f)}" type="${/\.webm$/i.test(f) ? 'video/webm' : 'video/mp4'}">`).join('');
         return `<div class="fg-insp">` +
             `<div class="fg-insp__copy">` +
               (s.kicker ? `<span${AT(0.02)} class="fg-kick beat beat--lead">${esc(s.kicker)}</span>` : '') +
@@ -6015,7 +5880,7 @@
             `</div>` +
             `<figure${AT(0)} class="fg-insp__fig beat beat--lead">` +
               `<div class="fg-insp__plate">` +
-                `<video data-bgloop data-ahead muted loop playsinline preload="none"` +
+                `<video data-bgloop muted loop playsinline preload="metadata"` +
                   ` disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"` +
                   `${s.poster ? ` poster="${url(s.poster)}"` : ''}>${films}</video>` +
               `</div>` +
@@ -6025,7 +5890,7 @@
       }
       return `<div class="fg-ins__bg" aria-hidden="true">` +
           `<div class="fg-ins__frame">` +
-            `<video class="fg-ins__vid" data-bgloop data-ahead muted loop playsinline preload="none"` +
+            `<video class="fg-ins__vid" data-bgloop muted loop playsinline preload="metadata"` +
               ` disablepictureinpicture disableremoteplayback tabindex="-1"` +
               `${s.poster ? ` poster="${url(s.poster)}"` : ''}>${src}</video>` +
           `</div>` +
@@ -7297,8 +7162,8 @@
        pauses when it leaves, so sound never carries on off screen). */
     video: (s) => s.play ? (
         `<div class="fg-vid fg-vid--play${s.caption ? ' fg-vid--cap' : ''}" data-play>` +
-          `<video data-ahead data-big data-src="${url(s.src)}"${s.poster ? ` poster="${url(s.poster)}"` : ''}` +
-          ` muted loop playsinline preload="none" aria-label="${esc(s.alt || '')}"></video>` +
+          `<video src="${url(s.src)}"${s.poster ? ` poster="${url(s.poster)}"` : ''}` +
+          ` muted loop playsinline preload="metadata" aria-label="${esc(s.alt || '')}"></video>` +
         `</div>` +
         `<button type="button" class="fg-sound" aria-pressed="false" aria-label="Turn sound on">` +
           `<svg class="fg-sound__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>` +
@@ -7623,11 +7488,10 @@
             const v = e.target;
             if (e.isIntersecting) {
               v.muted = true;
-              Ahead.arm(v);
               const pr = v.play();
               if (pr && pr.catch) pr.catch(() => {});
             } else v.pause();
-          }), { rootMargin: '75% 0px' });
+          }), { rootMargin: '25% 0px' });
           loops.forEach((v) => { v.muted = true; v.defaultMuted = true; io.observe(v); });
         }
       }
@@ -7695,19 +7559,7 @@
         if (!v) return;
         v.muted = true;
         let seen = false;
-        const go = () => { Ahead.arm(v); const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
-        /* a screen and a half out it starts filling its buffer, so it opens
-           on a picture that moves */
-        if (!REDUCED) {
-          const pre = new IntersectionObserver((es) => {
-            if (!es[es.length - 1].isIntersecting) return;
-            pre.disconnect();
-            v.removeAttribute('data-big');
-            Ahead.arm(v);
-            v.preload = 'auto';
-          }, { rootMargin: '150% 0px' });
-          pre.observe(box);
-        }
+        const go = () => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
         const io = new IntersectionObserver((es) => es.forEach((e) => {
           seen = e.intersectionRatio > 0.33;
           if (seen && (!REDUCED || !v.muted)) go(); else if (!seen) v.pause();
@@ -7748,7 +7600,6 @@
            the showcase holds at the moment card 1 meets the phone for long
            enough for the tap pulse to be seen, and then eases on to wherever
            the scroll has got to. */
-        latch: n.matches('.scn--board, .scn--steps, .scn--shipped, .scn--rivals'),
         gate: n.classList.contains('scn--showcase') ? { at: 0.11, cap: 0.17, ms: 1800 } : null,
         /* AND THE CARDS ARE NOT ALLOWED TO BE SCROLLED PAST EITHER. `gate`
            holds the tap so the pulse is always seen; everything after it was
@@ -7869,8 +7720,7 @@
         /* how much scrolling the scene actually holds for. A scene exactly
            one screen tall holds for nothing and passes through, which is the
            right behaviour for the ones that are not pinned. */
-        s.h = s.n.offsetHeight;
-        s.len = Math.max(1, s.h - vh);
+        s.len = Math.max(1, s.n.offsetHeight - vh);
       });
       const last = this.scenes[this.scenes.length - 1];
       this.first = this.scenes[0] ? this.scenes[0].top : 0;
@@ -7884,14 +7734,8 @@
     },
 
     tick() {
-      const y = App.yf();
+      const y = App.y();
       const vh = this.vh || innerHeight;
-      /* THE PHONE'S INDEX IS MEASURED BEFORE ANYTHING IS WRITTEN, while the
-         layout is still clean and the answers are free. Asked at the foot of
-         this function, after the scenes had been moved, every one of those
-         questions made the browser style and lay out the page again. */
-      const seen = PHONE && this.nav && this.nav.read ? this.nav.read() : null;
-      if (Project.sections) Project.look(vh);
       /* WHICH ACT IS ON SCREEN, and it used to be dead. `act` was assigned
          the scene's id on every frame and read by nothing — the last of the
          act rail, left behind when the rail went. It carries the chapter
@@ -7907,13 +7751,7 @@
         /* off screen by more than a screen in either direction — leave it
            alone. Its last written value is already its end state. */
         const rTop = s.top - y;
-        if (s.latch) {
-          let m = s.n.__pm || 0;
-          if (rTop > vh) m = 0;
-          else if (s.p > m) m = s.p;
-          if (m !== s.n.__pm) { s.n.__pm = m; s.n.style.setProperty('--pm', m.toFixed(4)); }
-        }
-        if (rTop > vh * 1.4 || rTop + s.h < -vh * 0.4) return;
+        if (rTop > vh * 1.4 || rTop + s.n.offsetHeight < -vh * 0.4) return;
 
         let p = (y - s.top) / s.len;
         p = p < 0 ? 0 : p > 1 ? 1 : p;
@@ -8022,8 +7860,6 @@
         if (!this.still && Math.abs(p - s.p) > 0.002) {
           s.p = p;
           s.n.style.setProperty('--p', p.toFixed(4));
-          if (s.latch && p > (s.n.__pm || 0) && rTop <= vh) { s.n.__pm = p; s.n.style.setProperty('--pm', p.toFixed(4)); }
-          if (s.gate) s.n.classList.toggle('is-tapping', p > 0.105 && p < 0.205);
           /* THE VIDEO IS SEEKED, NOT PLAYED. `fastSeek` where it exists,
              because assigning `currentTime` on every frame of a scroll is
              the one thing that makes a scrubbed video stutter. */
@@ -8058,7 +7894,7 @@
          index was left standing over Index / Previous / Next, which is a
          contents page over a navigation block. Once the film's last pixel is
          above the reading line the film is over, and the index says so. */
-      if (this.nav) this.nav.set(y + vh * 0.5 > this.end ? -1 : ord, tone, seen);
+      if (this.nav) this.nav.set(y + vh * 0.5 > this.end ? -1 : ord, tone);
 
       if (this.bar) {
         const fp = Math.min(1, Math.max(0, (y - this.first) / this.total));
@@ -8214,33 +8050,7 @@
        on screen and that scene's tone. Everything here is guarded on a change,
        because this runs on every frame of every scroll and the three writes
        below happen nine, two and two times in the length of the page. */
-    read() {
-      if (!this.rail) return null;
-      const vh = innerHeight;
-      const hero = document.querySelector('.fhero');
-      const on = hero && hero.getBoundingClientRect().bottom > vh * 0.5 ? '0' : '1';
-      let tone = 'light';
-      if (on === '0') tone = 'dark';
-      else {
-        /* one scene there is the answer; only where two overlap does the
-           browser have to be asked which of them is in front */
-        const m = App.yf() + vh * 0.5;
-        const over = Film.scenes.filter((s) => s.top <= m && s.top + s.h > m);
-        const mid = over.length === 1 ? over[0].n
-          : document.elementsFromPoint(innerWidth / 2, vh * 0.5).find((n) => n.classList && n.classList.contains('scn'));
-        if (mid && mid.classList.contains('scn--dark')) tone = 'dark';
-      }
-      let k = 0;
-      if (this.pin < 0) {
-        this.navs.forEach((n, j) => {
-          const e = document.getElementById(n.id);
-          if (e && e.offsetParent !== null && e.getBoundingClientRect().top <= vh * 0.45) k = j;
-        });
-      }
-      return { on, tone, k };
-    },
-
-    set(ord, tone, seen) {
+    set(ord, tone) {
       if (!this.rail) return;
       /* ON A PHONE THE FILM'S RUNNING ORDER IS NOT THE PAGE. Several scenes
          scroll like a page there instead of pinning, so where you are is read
@@ -8248,11 +8058,24 @@
          part of the screen, and the ink of whichever scene is under its
          middle. */
       if (PHONE) {
-        const now = seen || this.read();
-        if (now.on !== this.on) { this.on = now.on; this.rail.dataset.on = now.on; }
-        if (now.tone !== this.tone) { this.tone = now.tone; this.rail.dataset.tone = now.tone; }
+        const vh = innerHeight;
+        const hero = document.querySelector('.fhero');
+        const onP = hero && hero.getBoundingClientRect().bottom > vh * 0.5 ? '0' : '1';
+        if (onP !== this.on) { this.on = onP; this.rail.dataset.on = onP; }
+        let t = 'light';
+        if (onP === '0') t = 'dark';
+        else {
+          const mid = document.elementsFromPoint(innerWidth / 2, vh * 0.5).find((n) => n.classList && n.classList.contains('scn'));
+          if (mid && mid.classList.contains('scn--dark')) t = 'dark';
+        }
+        if (t !== this.tone) { this.tone = t; this.rail.dataset.tone = t; }
         if (this.pin >= 0) return;
-        this.paint(now.k);
+        let k = 0;
+        this.navs.forEach((n, j) => {
+          const e = document.getElementById(n.id);
+          if (e && e.offsetParent !== null && e.getBoundingClientRect().top <= vh * 0.45) k = j;
+        });
+        this.paint(k);
         return;
       }
 
@@ -8699,7 +8522,7 @@
         });
         v.muted = true; v.defaultMuted = true;
         [shot.video, shot.video2].filter(Boolean).forEach((src) => v.appendChild(el('source', {
-          src: url(src), type: /\.webm(#|$)/i.test(src) ? 'video/webm' : 'video/mp4' })));
+          src: url(src), type: /\.webm$/i.test(src) ? 'video/webm' : 'video/mp4' })));
         const still = window.matchMedia('(prefers-reduced-motion: reduce)');
         const sync = () => {
           try {
@@ -8862,11 +8685,11 @@
       const PH = !!(d.phoneFilm && matchMedia('(max-width: 760px) and (orientation: portrait)').matches);
       if (PH) { h.classList.add('fhero--phone'); if (d.phonePoster) v.poster = url(d.phonePoster); }
       if (!REDUCED) {
-        bestFirst(PH ? [d.phoneFilm, d.phoneFilm2] : [d.film, d.film2]).forEach((f) => {
+        (PH ? [d.phoneFilm, d.phoneFilm2] : [d.film, d.film2]).forEach((f) => {
           if (!f) return;
           v.appendChild(el('source', {
             src: url(f),
-            type: /\.webm(#|$)/i.test(f) ? 'video/webm' : 'video/mp4',
+            type: /\.webm$/i.test(f) ? 'video/webm' : 'video/mp4',
           }));
         });
       }
@@ -9212,21 +9035,6 @@
       });
     },
 
-    /* What `tick` needs to know about the page this frame. The film asks for it
-       first, before it moves anything, so that the answer is not asked again
-       of a page that has just been written to. */
-    look(vh) {
-      const t = document.timeline ? document.timeline.currentTime : performance.now();
-      if (this._seen && this._seen.t === t) return this._seen;
-      const line = vh * 0.34;
-      let next = 0;
-      for (let i = 0; i < this.sections.length; i++) {
-        if (this.sections[i].getBoundingClientRect().top <= line) next = i;
-      }
-      this._seen = { t, next, bridge: this.bridgeEl ? this.bridgeEl.getBoundingClientRect() : null };
-      return this._seen;
-    },
-
     /* Scroll spy. The active section is the last one whose top has passed a
        line a third of the way down the viewport — so the highlight changes when
        a heading reaches reading position, not when it merely appears. */
@@ -9237,13 +9045,8 @@
          scroll. Hung off the frame loop that was already running for the scroll
          spy rather than a listener of its own: this is one boolean per frame
          against a number the loop has anyway. */
-      /* THE MEASURING COMES FIRST, before this function or anything it calls
-         writes a style, so the browser lays the page out once and not once
-         per section. */
-      const { next, bridge } = this.look(vh);
-
       if (this.heroEl) {
-        const gone = App.yf() > 40;
+        const gone = App.y() > 40;
         if (gone !== this._cue) {
           this._cue = gone;
           this.heroEl.classList.toggle('is-past', gone);
@@ -9253,7 +9056,7 @@
            because it has been answered, but the dock should not come sliding
            back in over the artwork after 41 pixels. It waits until most of the
            hero has actually gone. See the note in the stylesheet. */
-        const up = App.yf() < vh * 0.6;
+        const up = App.y() < vh * 0.6;
         if (up !== this._dock) {
           this._dock = up;
           document.body.classList.toggle('phero-up', up);
@@ -9266,7 +9069,7 @@
            film is already sitting in the bridge's light by the time any of
            the bridge is on screen. Quantised to 3 decimals and written only
            when it actually changes: this runs every frame of every scroll. */
-        const hb = REDUCED ? 0.55 : Math.min(1, Math.max(0, App.yf() / (vh * 0.85)));
+        const hb = REDUCED ? 0.55 : Math.min(1, Math.max(0, App.y() / (vh * 0.85)));
         if (hb !== this._hb) {
           this._hb = hb;
           this.heroEl.style.setProperty('--hb', hb.toFixed(3));
@@ -9289,22 +9092,22 @@
          NO DURATION AND NO EASING. Stop scrolling and the field stops; scroll
          back and it comes back down. */
       if (this.bridgeEl) {
-        const r = bridge;
+        const r = this.bridgeEl.getBoundingClientRect();
         const bp = REDUCED
           ? 0.5
           : Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh)));
         const q = Math.round(bp * 1000) / 1000;
         if (q !== this._bp) {
           this._bp = q;
-          /* HANDED TO THE THREE ELEMENTS THAT PAINT IT, AND TO NOBODY ELSE. On
-             the root this number belonged to every element on the page, so each
-             frame of the hero's scroll restyled all four thousand of them. The
-             sum is the one `:root` makes in section 44b. */
-          const c = `calc(44svh + ${q} * 55svh)`;
-          $$('.fhero__bloom, .bridge__field, .film__spill').forEach((n) => n.style.setProperty('--bf-c', c));
+          document.documentElement.style.setProperty('--bp', q);
         }
       }
       if (!this.sections.length) return false;
+      const line = vh * 0.34;
+      let next = 0;
+      for (let i = 0; i < this.sections.length; i++) {
+        if (this.sections[i].getBoundingClientRect().top <= line) next = i;
+      }
       if (next !== this.active) {
         this.active = next;
         this.links.forEach((a, i) => {
@@ -18644,44 +18447,13 @@
         const stage = scn && scn.querySelector('.scn__stage');
         if (!stage) return;
         scn.classList.add('m-play-scn');
-        const put = (n, v) => { n.style.setProperty('--p', v.toFixed(4)); n.style.setProperty('--pm', v.toFixed(4)); };
-        put(stage, REDUCED ? 1 : 0);
+        const set = (v) => { stage.style.setProperty('--p', v.toFixed(4)); stage.style.setProperty('--pm', v.toFixed(4)); };
+        set(REDUCED ? 1 : 0);
         if (REDUCED) return;
-        /* ONE PIECE AT A TIME. Written on the stage, every step of the clock
-           restyled the whole map, hundreds of nodes, to move the two or three
-           that are arriving. Each piece knows when it starts (`--at`) and how
-           fast it comes (`--fg-rise`), so the clock is handed only to the ones
-           on their way: same numbers, same moments. */
-        let parts = null;
-        const list = () => [...stage.querySelectorAll('.beat, .fg-ia__e')].map((n) => {
-          const cs = getComputedStyle(n);
-          const at = parseFloat(cs.getPropertyValue('--at')), rise = parseFloat(cs.getPropertyValue('--fg-rise'));
-          return { n, at, end: at + 1 / rise + 0.0002, done: false };
-        });
-        /* and the clock runs on out of sight, but nothing is drawn there */
-        let v = 0, shown = true;
-        const write = () => {
-          if (!parts) return put(stage, v);
-          for (const q of parts) {
-            if (q.done || v <= q.at) continue;
-            put(q.n, v);
-            q.done = v >= q.end;
-          }
-        };
-        const set = (x) => { v = x; if (shown || x >= 1) write(); };
         const io = new IntersectionObserver((es) => {
           if (!es.some((e) => e.isIntersecting)) return;
           io.disconnect();
-          if (id === 'x0-ia') {
-            const l = list();
-            if (l.every((q) => q.at >= 0 && q.end < Infinity)) parts = l;
-          }
-          const eye = new IntersectionObserver((e2) => {
-            shown = e2[e2.length - 1].isIntersecting;
-            if (shown) write();
-          }, { rootMargin: '25% 0px' });
-          eye.observe(stage);
-          RivalsPhone.tween(0, 1, this.SCENES[id], set, () => eye.disconnect(), true);
+          RivalsPhone.tween(0, 1, this.SCENES[id], set, null, true);
         }, { threshold: 0.6 });
         /* WATCH THE WORDS, NOT THE FRAME. The frame is taller than the text
            and centred around it, so a quarter of the frame on screen meant
@@ -25832,28 +25604,14 @@
        during a drag routes pointerup to whichever element captured it, and a
        cancel or a focus loss mid-press would otherwise leave the cursor stuck
        in the grabbing state. */
-    /* only while the sticker tool is out: the rule reaches every element on
-       the page, so writing it on each touch restyled all of them, twice */
-    const hold = (on) => {
-      if (on && document.body.dataset.tool !== 'sticker') return;
-      document.body.classList.toggle('is-holding', on);
-    };
+    const hold = (on) => document.body.classList.toggle('is-holding', on);
     addEventListener('pointerdown', () => hold(true));
     addEventListener('pointerup', () => hold(false));
     addEventListener('pointercancel', () => hold(false));
     addEventListener('blur', () => hold(false));
 
     /* first gesture unlocks audio */
-    /* ON A TOUCH SCREEN THE FINGER LANDING IS USUALLY A SCROLL, and opening
-       the audio device there froze the page for the first moments of it. A
-       touch wakes the sound when it turns out to be a tap: a scroll ends in
-       `pointercancel` and never gets here. */
-    const unlock = (e) => {
-      if (e.type === 'pointerdown' && e.pointerType === 'touch') return;
-      Sound.wake();
-      ['pointerdown', 'pointerup', 'keydown'].forEach((n) => removeEventListener(n, unlock));
-    };
-    addEventListener('pointerup', unlock);
+    const unlock = () => { Sound.wake(); removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock); };
     addEventListener('pointerdown', unlock);
     addEventListener('keydown', unlock);
 
@@ -26152,7 +25910,6 @@
        thread, and a stutter in the one part of the page whose entire job is to
        look smooth is worth more than the time it costs to wait. See Boot.go. */
     Boot.go();
-    Ahead.start();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -26161,8 +25918,18 @@
 
 /* ---- TapPulse: while card 1 is held against the back of the phone, a soft
    signal pulses out from behind it. On only inside the hold window. */
-/* It used to poll the page on every frame for ever. `Film.tick` is the only
-   thing that moves that number, so the class is set there. */
+(() => {
+  const tick = () => {
+    const all = document.querySelectorAll('.scn--showcase');
+    if (!all.length) { setTimeout(tick, 1000); return; }   // a page without the phone has nothing to do every frame
+    all.forEach((sec) => {
+      const p = parseFloat(sec.style.getPropertyValue('--p')) || 0;
+      sec.classList.toggle('is-tapping', p > 0.105 && p < 0.205);
+    });
+    requestAnimationFrame(tick);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tick);
+})();
 
 /* ---- RailMark: the case-study rail gets the landing sidebar's travelling
    square. One 5px mark in the list, sprung to the end of the hovered word,
@@ -26277,45 +26044,19 @@
    --pm holds the furthest --p reached; scrolling back up no longer
    un-reveals. It resets only once the scene is fully below the window
    again, so a reader arriving from above sees it build afresh. ---- */
-/* It had a loop of its own that measured those scenes on every frame for
-   ever, moving or not. `Film.tick` already knows where each scene is, so it
-   keeps the number now; look for `latch` there. */
-
-/* ---- Rest: a loop nobody can see does not run. Marquees, drifting tiles,
-   spinning rings: every endless animation on the page was being worked out on
-   every frame, including the ones thirty screens away, and that is time taken
-   from the scroll. Each block's loops are held while the block is more than a
-   screen away and carry on from where they were as it comes back, all of a
-   block's together so nothing in it falls out of step. ---- */
-(function Rest() {
-  if (!('IntersectionObserver' in window) || !document.getAnimations) return;
-  const HOME = '.scn, .blk, .sec, .onward, .wcard, .phero, .fhero, section, article, figure';
-  const sets = new Map();
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const set = sets.get(e.target);
-    if (!set) return;
-    set.off = !e.isIntersecting;
-    set.forEach((n) => n.toggleAttribute('data-rest', set.off));
-  }), { rootMargin: '100% 0px' });
-  const scan = () => {
-    sets.forEach((set, home) => { if (!home.isConnected) { io.unobserve(home); sets.delete(home); } });
-    document.getAnimations().forEach((a) => {
-      const fx = a.effect, n = fx && fx.target;
-      if (!n || !a.animationName || fx.getTiming().iterations !== Infinity) return;
-      const home = n.closest(HOME);
-      if (!home) return;
-      let set = sets.get(home);
-      if (!set) { set = new Set(); set.off = false; sets.set(home, set); io.observe(home); }
-      if (set.has(n)) return;
-      set.add(n);
-      if (set.off) n.setAttribute('data-rest', '');
+(function RevealLatch() {
+  const tick = () => {
+    document.querySelectorAll('.scn--board, .scn--steps, .scn--shipped, .scn--rivals').forEach((n) => {
+      const p = parseFloat(n.style.getPropertyValue('--p')) || 0;
+      const r = n.getBoundingClientRect();
+      let m = n.__pm || 0;
+      if (r.top > innerHeight) m = 0;
+      else if (p > m) m = p;
+      if (m !== n.__pm) { n.__pm = m; n.style.setProperty('--pm', m.toFixed(4)); }
     });
+    requestAnimationFrame(tick);
   };
-  let t = 0;
-  const soon = () => { clearTimeout(t); t = setTimeout(scan, 500); };
-  if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
-  addEventListener('scroll', soon, { passive: true });
-  new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
+  requestAnimationFrame(tick);
 })();
 
 /* ONE WAY BACK, FROM THE FIRST FRAME TO THE LAST. On a film-hero study the
@@ -26347,21 +26088,17 @@
     const rb = document.querySelector('.rail .rail__back');
     const root = document.documentElement;
     if (!hb || !rb || getComputedStyle(hb).display === 'none') {
-      /* `remove` announces a change even when there is nothing to take off,
-         and there are watchers on this page that answer every change */
-      root.classList.toggle('has-fback', false);
-      if (rb) rb.classList.toggle('is-handed', false);
+      root.classList.remove('has-fback');
+      if (rb) rb.classList.remove('is-handed');
       return;
     }
-    root.classList.toggle('has-fback', true);
+    root.classList.add('has-fback');
     const docked = rb.getBoundingClientRect().top <= hb.getBoundingClientRect().top + 1;
     hb.classList.toggle('is-docked', docked);
     rb.classList.toggle('is-handed', !docked);
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
-  /* in the scroll event itself, where the page has just been laid out and
-     asking where things are costs nothing */
-  addEventListener('scroll', update, { passive: true });
+  addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   new MutationObserver(ask).observe(document.documentElement, { childList: true, subtree: true });
   ask();
@@ -26499,17 +26236,9 @@
     document.documentElement.classList.toggle('has-pnav', !!want);
     if (!want) { if (bar) { bar.remove(); bar = null; sig = ''; } return; }
     const s = proj + '|' + ls.map(label).join('|');
-    if (s !== sig || !bar || !bar.isConnected) { if (bar) bar.remove(); bar = build(ls); sig = s; was = null; }
-    /* THIS RUNS ON EVERY FRAME OF A SCROLL, so it asks its questions first,
-       and if the answers are the ones it had last time it is finished. */
-    const i = cur(), show = past();
-    const ow = $('.onward'), bg = $('.onward__big');
-    const end = !!(ow && bg && ow.getClientRects().length && ow.getBoundingClientRect().top < innerHeight - 8);
-    const mid = bar.querySelector('.pnav__track');
-    const now = [i, show, end, innerWidth, mid.parentNode.clientWidth, mid.children[i] ? mid.children[i].offsetWidth : 0, bg ? bg.getAttribute('href') : '', bar.className, document.documentElement.classList.contains('pnav-on')].join('|');
-    if (now === was) return;
-    was = null;
+    if (s !== sig || !bar || !bar.isConnected) { if (bar) bar.remove(); bar = build(ls); sig = s; }
     bar.dataset.tone = DARK[proj] ? 'dark' : 'light';
+    const i = cur();
     bar.style.setProperty('--i', i);
     bar.querySelectorAll('.pnav__t').forEach((t, j) => t.classList.toggle('is-on', j === i));
     bar.querySelectorAll('.pnav__dash i').forEach((d, j) => d.classList.toggle('is-on', j === i));
@@ -26518,10 +26247,13 @@
     steps[0].disabled = i === 0; steps[1].disabled = i === ls.length - 1;
     const tr = bar.querySelector('.pnav__track'), on = tr.children[i];
     if (on) tr.style.transform = `translate3d(${(tr.parentNode.clientWidth / 2 - on.offsetLeft - on.offsetWidth / 2).toFixed(1)}px,0,0)`;
+    const show = past();
     bar.classList.toggle('is-on', show);
     document.documentElement.classList.toggle('pnav-on', show);
     /* THE END: once the closing block (a spacer on phones) comes into view,
        the pill turns into its large line: Next, Previous or the index */
+    const ow = $('.onward'), bg = $('.onward__big');
+    const end = !!(ow && bg && ow.getClientRects().length && ow.getBoundingClientRect().top < innerHeight - 8);
     if (bg) {
       const g = $('.pnav__go', bar), k = $('.onward__k', bg).textContent, t = bg.dataset.title;
       if (g.getAttribute('href') !== bg.getAttribute('href')) {
@@ -26537,11 +26269,9 @@
       steps[0].setAttribute('aria-label', end ? 'Back to top' : 'Previous section');
     }
     if (end) steps[0].disabled = false;
-    was = [i, show, end, innerWidth, mid.parentNode.clientWidth, mid.children[i] ? mid.children[i].offsetWidth : 0, bg ? bg.getAttribute('href') : '', bar.className, document.documentElement.classList.contains('pnav-on')].join('|');
   }
-  let was = null;
   const ask = () => { if (!raf) raf = requestAnimationFrame(sync); };
-  addEventListener('scroll', sync, { passive: true });
+  addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   mq.addEventListener ? mq.addEventListener('change', ask) : mq.addListener(ask);
   new MutationObserver(ask).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
