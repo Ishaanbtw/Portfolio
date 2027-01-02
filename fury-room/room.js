@@ -708,12 +708,15 @@ const SESSIONS = [
   { name: 'Music practice', make: 'music', lead: 'This is your opportunity to play for the people in front of you', set: 'Club Settings', who: 'Band', dim: 'Only Stage' },
   { name: 'Dating', make: 'dating', lead: 'This is your opportunity to talk to someone new, at your own pace', set: 'Beach Settings', who: 'People', dim: 'Night' },
   { name: 'Public Speaking', lead: 'This is your opportunity to present a topic to the class in front of you', set: 'Auditorium Settings', who: 'Audience', dim: 'Only Stage' }];
-$('#cards').innerHTML = SESSIONS.map((n, i) => `<button class="card" aria-pressed="${i === 5}"><img src="img/s${i + 1}.webp" alt="" draggable="false"><span>${n.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8-9"/></svg></button>`).join('');
-$$('.card').forEach((c, i) => c.addEventListener('click', () => setWorld(i)));
+/* Public Speaking is the one you can step into; the others are shown but switched off.
+   Their rooms are still in sessions.js: add a session's number to OPEN to bring it back */
+const OPEN = [5];
+$('#cards').innerHTML = [5, 0, 1, 2, 3, 4].map((i) => { const on = OPEN.includes(i), t = on ? 'button' : 'div'; return `<${t} class="card${i === 5 ? ' hero' : ''}${on ? '' : ' off'}" data-i="${i}"${on ? ` aria-pressed="${i === 5}"` : ''}><img src="img/${i === 5 ? 'hall' : 's' + (i + 1)}.webp" alt="" draggable="false"><span>${SESSIONS[i].name}</span>${on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8-9"/></svg>' : ''}</${t}>`; }).join('');
+$$('button.card').forEach((c) => c.addEventListener('click', () => (+c.dataset.i === chosen ? go(2) : setWorld(+c.dataset.i))));
 /* choosing a session: your eyes close, the world around you changes, they open */
 let chosen = 5, turnNo = 0; const built = new Map([[5, hallWorld]]), wait = (ms) => new Promise((f) => setTimeout(f, ms)), lids = $('#lids');
 function label(i) {
-  const s = SESSIONS[i]; $$('.card').forEach((c, k) => c.setAttribute('aria-pressed', k === i)); $('#p3 h2').textContent = s.name; $('#p3').setAttribute('aria-label', s.name); $('#p3 .lead').textContent = s.lead;
+  const s = SESSIONS[i]; $$('button.card').forEach((c) => c.setAttribute('aria-pressed', +c.dataset.i === i)); $('#p3 h2').textContent = s.name; $('#p3').setAttribute('aria-label', s.name); $('#p3 .lead').textContent = s.lead;
   $('#p3 .talk').src = i === 5 ? 'img/talk.webp' : `img/s${i + 1}.webp`; $('#p3 .talk').alt = s.name; $('#p5 h3').textContent = s.set;  const [a, b] = $$('.sets p'); a.textContent = s.who; b.textContent = s.dim; a.parentNode.setAttribute('aria-label', s.who); b.parentNode.setAttribute('aria-label', s.dim);
 }
 async function setWorld(i) {
