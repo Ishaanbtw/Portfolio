@@ -100,6 +100,43 @@ export function mount(host) {
     panels.forEach((pn) => pn.place(R));
   }
 
+  /* THE PUSH THROUGH THE LENS, IN SAFARI. It paints a growing drawing again at
+     every size, and at 42 times this one stood still for half a second a frame.
+     So there a picture of the headset does the growing, drawn once and well
+     above screen size; the drawing itself is what you see at rest. Everywhere
+     else the drawing grows as it always did. */
+  let still = null;
+  async function picture() {
+    const box = document.createElement('div');
+    box.className = 'fvr__quest'; box.style.visibility = 'hidden';
+    const full = Math.min(3000, quest.clientWidth * 1.125 * Math.min(devicePixelRatio || 1, 3) * 2.5);
+    for (const [part, size] of [['body', 1], ['glass', 0.5]]) {
+      const w = Math.round(full * size), h = Math.round(w * 500 / 720);
+      const svg = quest.cloneNode(true);
+      svg.removeAttribute('class'); svg.removeAttribute('style');
+      svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      svg.setAttribute('viewBox', '-40 -40 720 500'); // room for the glow and the shadow
+      svg.setAttribute('width', w); svg.setAttribute('height', h);
+      const g = svg.querySelector('.fvr__glass'); g.removeAttribute('style');
+      if (part === 'body') g.remove();
+      else Array.from(svg.children).forEach((n) => { if (n !== g && n.tagName !== 'defs') n.remove(); });
+      svg.querySelectorAll('path, circle, rect').forEach((n) => {
+        // as the stylesheet has it: outlines are measured on the screen
+        n.style.vectorEffect = 'non-scaling-stroke';
+        n.style.strokeWidth = (parseFloat(n.getAttribute('stroke-width')) || 1) * w / (quest.clientWidth * 1.125);
+      });
+      const im = new Image();
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      await im.decode();
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.style.cssText = 'position:absolute;left:-6.25%;top:-9.5238%;width:112.5%;height:119.0476%';
+      c.getContext('2d').drawImage(im, 0, 0, w, h);
+      box.appendChild(c);
+    }
+    quest.after(box);
+    return box;
+  }
+
   /* ---------- the clock ---------- */
   let target = 0, cur = 0, inView = false, raf = 0, enter = 0;
   let lookX = 0, lookY = 0, lx = 0, ly = 0;
@@ -162,6 +199,14 @@ export function mount(host) {
       world.style.webkitMaskImage = 'none'; world.style.maskImage = 'none';
       world.style.opacity = '1';
     }
+    if (still) {
+      const on = s > 1.001, gone = p >= 0.185;
+      quest.style.visibility = on ? 'hidden' : '';
+      still.style.visibility = on && !gone ? 'visible' : 'hidden';
+      still.style.transform = gone ? 'none' : quest.style.transform;
+      still.style.opacity = quest.style.opacity;
+      still.lastChild.style.opacity = glass.style.opacity;
+    }
     host.style.setProperty('--vig', String(1 - P(p, 0.17, 0.27)));
 
     /* the tour */
@@ -202,6 +247,7 @@ export function mount(host) {
 
   host.classList.add('is-3d');
   size(); measure(); cur = target;
+  if ('GestureEvent' in window) picture().then((el) => { still = el; }, () => {});
   /* THE SHADERS ARE BUILT BEFORE THE FIRST DRAWING, off to the side. Left to
      the first `render` they are built inside one frame, in the middle of the
      scroll that brought the room near, and the page stops for as long as that

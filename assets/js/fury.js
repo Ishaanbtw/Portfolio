@@ -1447,7 +1447,6 @@
 
     var wasShown = true;
     function paint(p) {
-      host.style.setProperty('--p', p.toFixed(4));
       var s = p < 0.45 ? 0 : p < 0.86 ? 1 : 2;
       steps.forEach(function (el, i) { el.classList.toggle('is-on', i === s); });
       rail.forEach(function (el, i) { el.classList.toggle('is-on', i <= s); });
@@ -1828,7 +1827,7 @@ window.STUDY_HTML.protoTherapy = window.FURY_PROTO.html('therapy');
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      import(new URL('assets/js/fury-vr.js?v=6', document.baseURI).href)
+      import(new URL('assets/js/fury-vr.js?v=7', document.baseURI).href)
         .then(function (m) { m.mount(host); })
         .catch(function (e) { if (window.console) console.warn('fury-vr', e); });
     }, { rootMargin: '1200px 0px' });
