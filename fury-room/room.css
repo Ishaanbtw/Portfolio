@@ -103,15 +103,11 @@ kbd { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 8px; display
 .timer { position: absolute; right: clamp(14px, 3vw, 40px); top: clamp(14px, 3.4vh, 36px); margin: 0; padding: 0 20px; height: 48px; display: grid; place-items: center; border-radius: 24px; background: rgba(24,25,32,.92); box-shadow: inset 0 0 0 1px var(--line); color: #fff; font: 600 20px/1 Sora, sans-serif; letter-spacing: .02em; font-variant-numeric: tabular-nums; opacity: 0; translate: 0 -20px; transition: opacity .4s, translate .6s var(--ease); pointer-events: none; }
 [data-stage="4"] .timer, [data-stage="5"] .timer { opacity: 1; translate: 0; }
 
-.hud { position: absolute; inset: auto 0 0; padding: 60px clamp(16px, 3vw, 40px) clamp(14px, 3vh, 30px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; background: linear-gradient(transparent, rgba(14,18,32,.62)); pointer-events: none; transition: opacity .5s .5s; }
+.hud { position: absolute; inset: auto 0 0; padding: 60px clamp(16px, 3vw, 40px) clamp(14px, 3vh, 30px); display: flex; align-items: flex-end; justify-content: flex-end; gap: 24px; background: linear-gradient(transparent, rgba(14,18,32,.62)); pointer-events: none; transition: opacity .5s .5s; }
 [data-stage="0"] .hud { opacity: 0; visibility: hidden; }
 .hud p { margin: 0; max-width: 30em; font-size: 15.5px; line-height: 1.4; text-align: right; text-wrap: balance; }
-.hud nav { display: flex; gap: 2px; padding: 4px; border-radius: 26px; background: rgba(24,25,32,.92); box-shadow: inset 0 0 0 1px var(--line); pointer-events: auto; }
-.hud nav button { min-height: 44px; padding: 0 15px; border-radius: 22px; font: 600 14px/1 Sora, sans-serif; color: #d5d6e0; transition: background .25s; }
-.hud nav button[aria-current=true] { background: var(--pink); color: #fff; }
-.hint { position: absolute; left: clamp(16px, 3vw, 40px); bottom: calc(clamp(14px, 3vh, 30px) + 64px); margin: 0; padding: 8px 16px 8px 9px; border-radius: 18px; display: flex; align-items: center; gap: 9px; background: rgba(24,25,32,.92); box-shadow: inset 0 0 0 1px var(--line); font: 600 13.5px/1 Sora, sans-serif; color: #d5d6e0; pointer-events: none; transition: opacity .5s, visibility 0s; } .hint .keys { margin: 0; } .hint .keys + .keys, .hint .keys:nth-of-type(2) { margin-left: 8px; }
+.hint { position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(14px, 3vh, 30px); margin: 0; padding: 8px 16px 8px 9px; border-radius: 18px; display: flex; align-items: center; gap: 9px; background: rgba(24,25,32,.92); box-shadow: inset 0 0 0 1px var(--line); font: 600 13.5px/1 Sora, sans-serif; color: #d5d6e0; pointer-events: none; transition: opacity .5s, visibility 0s; } .hint .keys { margin: 0; } .hint .keys + .keys, .hint .keys:nth-of-type(2) { margin-left: 8px; }
 [data-stage="0"] .hint, [data-stage="5"] .hint, .walked .hint, .held .hint, .entering .hint { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
-@media (hover: hover) { .hud nav button:not([aria-current=true]):hover { background: rgba(255,255,255,.2); } }
 
 .tag { position: absolute; left: 0; top: 0; height: 0; width: 0; visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s .25s; } .tag.on { visibility: visible; opacity: 1; transition-delay: .1s, 0s; }
 .tag b { position: absolute; left: 0; bottom: 14px; translate: -50% 0; height: 48px; padding: 0 22px; border-radius: 24px; display: grid; place-items: center; white-space: nowrap; background: #fff; color: #14060a; font: 600 15px/1 Sora, sans-serif; box-shadow: 0 14px 30px -8px rgba(8,10,24,.6); animation: bob 1.8s ease-in-out infinite; transition: background .2s, color .2s; }
@@ -125,13 +121,13 @@ kbd { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 8px; display
 .tools button:has(svg) { padding: 0; }
 @media (hover: hover) { .tools button:hover { background: var(--pink); } }
 
-@media (min-width: 761px) and (min-height: 561px) { .held .hud p { position: absolute; left: clamp(16px, 3vw, 40px); bottom: calc(clamp(14px, 3vh, 30px) + 122px); text-align: left; text-shadow: 0 1px 8px rgba(8,10,24,.8); } .held:not([data-stage="5"]) .tools { left: clamp(16px, 3vw, 40px); bottom: calc(clamp(14px, 3vh, 30px) + 62px); translate: 0 0; } .held[data-stage="5"] .hud p { display: none; } }
+@media (min-width: 761px) and (min-height: 561px) { .held .hud p { position: absolute; left: clamp(16px, 3vw, 40px); bottom: calc(clamp(14px, 3vh, 30px) + 60px); text-align: left; text-shadow: 0 1px 8px rgba(8,10,24,.8); } .held:not([data-stage="5"]) .tools { left: clamp(16px, 3vw, 40px); bottom: clamp(14px, 3vh, 30px); translate: 0 0; } .held[data-stage="5"] .hud p { display: none; } }
 .laser { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #beam { fill: #ff2b4f; } #dot { fill: #fff; stroke: var(--pink); stroke-width: 3; }
 .fail { position: absolute; inset: auto 20px 20px; text-align: center; }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .panel { width: min(92vw, 560px); margin-bottom: 96px; padding-inline: 16px; }
+  .panel { width: min(92vw, 560px); margin-bottom: 84px; padding-inline: 16px; }
   .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
   .card.hero { height: clamp(170px, 31vh, 300px); } .card.hero span { font-size: 24px; } .card.off { height: clamp(58px, 10vh, 92px); grid-column: span 2; } .card.off:nth-child(-n+3) { grid-column: span 3; }
   .how > div { padding: 0 8px; } .how p { font-size: 13px; }
@@ -141,19 +137,23 @@ kbd { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 8px; display
   .sets { margin: 10px 0; gap: 8px; } #vol { height: 36px; } .panel { border-radius: 26px; }
   .hud { flex-direction: column-reverse; align-items: center; gap: 6px; padding-bottom: 12px; }
   .hud p { text-align: center; font-size: 14px; max-width: 25em; padding: 8px 16px; border-radius: 14px; background: rgba(24,25,32,.92); } .hud { padding-inline: 10px; }
-  .hud nav { width: 100%; justify-content: space-between; gap: 0; padding: 3px; } .hud nav button { padding: 0 clamp(4px, 2vw, 10px); font-size: clamp(11px, 3.1vw, 13px); }
   [data-stage="5"] .hud p, [data-stage="1"] .hud p { display: none; }
-  [data-stage="5"] .panel, [data-stage="1"] .panel { margin-bottom: 72px; }
-  .tools { bottom: 126px; } .tools button { padding: 0 15px; }
+  [data-stage="5"] .panel, [data-stage="1"] .panel { margin-bottom: 0; } [data-stage="5"] .panel { margin-bottom: 16px; }
+  .tools { bottom: 68px; } .tools button { padding: 0 15px; }
   .timer { height: 44px; font-size: 18px; padding: 0 18px; }
 }
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
-  .hud p { display: none; } .hud { padding-bottom: 4px; } .panel { margin-bottom: 46px; } .pill { height: 42px; } 
+  .hud p { display: none; } .hud { padding-bottom: 4px; } .panel { margin-bottom: 0; } .pill { height: 42px; } 
   .how { margin: 8px 0; } .how svg { width: 34px; } .link { min-height: 36px; margin-top: 2px; } .side { width: 48vw; } .side h2, .sets { margin-block: 2px; } .side .pill { margin-top: 0; } .sets { gap: 4px; } .how p { margin-bottom: 6px; } .hint { display: none; }
-  .tools { bottom: 56px; }
+  .tools { bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .tag b { animation: none; } .panel, .panel.on, .card, .card img, .tools, .timer { transition-duration: .01s; } }
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) { #p1 .cards { margin-top: 12px; } #p1 .cards + .pill { margin-top: 16px; } }
 .card.hero { margin-bottom: 4px; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) { .card.hero { height: clamp(140px, 25vh, 300px); } .card.off { height: clamp(50px, 8.5vh, 92px); } .card.off span { left: 9px; right: 4px; } #p1 .cards + .pill { margin-top: 18px; } }
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) { #p1 { padding-block: 12px; } #p1 .cards { margin-top: 8px; } #p1 .cards + .pill { margin-top: 10px; } .card.hero { height: 27vh; } .card.off { height: 42px; } .card.off span { white-space: normal; font-size: 10.5px; line-height: 1.15; left: 8px; right: 4px; bottom: 6px; } }
+/* in the room there is no panel to go back from, so the way back sits in the corner */
+.leave { z-index: 3; left: clamp(16px, 3vw, 40px); top: clamp(14px, 3.4vh, 36px); width: 48px; height: 48px; background: rgba(24,25,32,.92); box-shadow: inset 0 0 0 1px var(--line); opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s, background .2s; }
+[data-stage="4"] .leave { opacity: 1; visibility: visible; transition-delay: 0s; }
+.touch .leave { left: 14px; top: 14px; width: 44px; height: 44px; } .touch[data-stage="4"] .motion { left: 66px; }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .motion { font-size: 12px; gap: 5px; padding: 0 11px 0 8px; } .motion svg { width: 18px; } .touch[data-stage="5"] .motion { display: none; } }

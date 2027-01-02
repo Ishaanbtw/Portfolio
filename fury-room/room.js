@@ -594,6 +594,7 @@ function survey(w) {
 }
 const stand = () => { walk.x = walk.z = walk.vx = walk.vz = walk.y = walk.far = 0; };
 function step(dt) {
+  quiet();
   const free = !TOUCH && S.stage >= 1 && S.stage <= 5 && !S.going && tt >= 1 && world.map; walk.ix = free ? (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) : 0; walk.iz = free ? (keys.has('KeyS') ? 1 : 0) - (keys.has('KeyW') ? 1 : 0) : 0;
   if (!free) { walk.vx = walk.vz = 0; return; }
   const o = POSE[S.stage], yaw = o.yaw + look.yaw + gyro.yaw, l = Math.hypot(walk.ix, walk.iz) || 1, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.4 : 1.9) / l, sn = Math.sin(yaw), cs = Math.cos(yaw);
@@ -604,8 +605,15 @@ function step(dt) {
   walk.x += dx; walk.z += dz; walk.done += Math.hypot(dx, dz); walk.far = Math.hypot(walk.x, walk.z); if (walk.done > 1.2) app.classList.add('walked');
 }
 const typing = (e) => e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('input:not([type=range]), textarea, select, [contenteditable]'));
-addEventListener('keydown', (e) => { if (!S.stage || TOUCH || typing(e)) return; if (WALK[e.code] || e.code.startsWith('Shift')) { keys.add(e.code); } });
-addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear()); document.addEventListener('visibilitychange', () => keys.clear());
+/* A browser is not always told that a key was let go: on a Mac, never while Cmd is
+   down (so, every screenshot). Cmd stops you, and so does a held key that falls quiet */
+const held = { code: '', at: 0, rep: false, known: new Set() }, allUp = () => { keys.clear(); held.code = ''; };
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.key === 'Meta') return allUp(); if (!S.stage || TOUCH || typing(e)) return;
+  if (WALK[e.code]) { keys.add(e.code); held.code = e.code; held.at = performance.now(); held.rep = e.repeat; if (e.repeat) held.known.add(e.code); } else { held.code = ''; if (e.code.startsWith('Shift')) keys.add(e.code); } /* a second key ends the first one's repeats */
+});
+addEventListener('keyup', (e) => { if (e.metaKey || e.key === 'Meta') return allUp(); keys.delete(e.code); if (held.code === e.code) held.code = ''; }); ['blur', 'pagehide', 'contextmenu'].forEach((n) => addEventListener(n, allUp)); document.addEventListener('visibilitychange', allUp);
+const quiet = () => { if (held.code && performance.now() - held.at > (held.rep ? 700 : held.known.has(held.code) ? 2600 : Infinity)) { keys.delete(held.code); held.code = ''; } };
 
 /* where the eye should be, before any move between places is mixed in */
 function wantPose(p, q) {
@@ -622,7 +630,6 @@ function go(n) {
   if (n === 5) { if (!S.heldTo) grab(true); orbit.tr = item.r * 1.2; orbit.ty = 0; orbit.tp = 0; }
   if (n < 4 && S.heldTo) grab(false);
   $$('.panel').forEach((p) => { const on = p.id === 'p' + n; p.classList.toggle('on', on); p.classList.remove('live'); p.inert = !on; });
-  $$('#steps button').forEach((b, i) => b.setAttribute('aria-current', i + 1 === n));
   say(n);
 }
 const say = (n) => { $('#cap').textContent = n === 4 ? (S.heldTo ? (TOUCH ? `Drag the ${item.name} to turn it. Tap ${item.doing}.` : `Drag the ${item.name} to turn it. Click ${item.doing}.`) : `${TOUCH ? 'Tap' : 'Click'} the ${item.name} to pick it up.`) : CAPS[n][1]; };
@@ -736,7 +743,6 @@ function shakeOff(now) { // phones keep the hall and the room you are in, nothin
 }
 /* a picture that is lost on the way is asked for again */
 $$('#ui img').forEach((im) => { let n = 0; const again = () => { if (n++ < 3) setTimeout(() => { im.src = im.src.split('?')[0] + '?r=' + n; }, 500 * n); }; im.addEventListener('error', again); if (im.complete && !im.naturalWidth) again(); });
-$('#steps').innerHTML = CAPS.slice(1).map((c, i) => `<button data-go="${i + 1}">${c[0]}</button>`).join('');
 $$('[data-go]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
 const sets = () => $$('.opt').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === (b.dataset.set === 'fill' ? S.fillTo : S.darkTo))));
 $$('.opt').forEach((b) => b.addEventListener('click', () => { S[b.dataset.set === 'fill' ? 'fillTo' : 'darkTo'] = +b.dataset.v; sets(); shade(); })); S.fillTo = 1; sets();
