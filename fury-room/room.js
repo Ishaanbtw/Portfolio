@@ -8,7 +8,7 @@
 
    Stages: 0 headset, 1 sessions, 2 tutorial, 3 walkthrough, 4 explore, 5 customise */
 import * as THREE from '../assets/js/vendor/three.module.min.js';
-import { makeHand } from './grip.js';
+import { makeHand, handReady } from './grip.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
 const app = $('#app'), canvas = $('#gl'), ui = $('#ui');
@@ -452,7 +452,7 @@ const REST = { p: V(0.09, TY + BALL + 0.0008, TZ + 0.06), q: new THREE.Quaternio
 const HELD = { p: V(0, 1.5, TZ), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.16, 0.1, 0.2)) };
 
 /* the thing you can pick up. Each session has its own; the mic is the first */
-const micItem = { g: mic, rest: REST, held: HELD, mid: MID0, r: 0.33, zoom: [0.13, 0.85], hit: micParts.hit, tapHit: micParts.swHit, outline: micParts.outline.material, name: 'microphone', doing: 'its switch', grip: { at: [0, -0.122, 0], a: 0.0152 },
+const micItem = { g: mic, rest: REST, held: HELD, mid: MID0, r: 0.33, zoom: [0.13, 0.85], hit: micParts.hit, tapHit: micParts.swHit, outline: micParts.outline.material, name: 'microphone', doing: 'its switch', grip: { at: [0, -0.114, 0], pose: 0 },
   tap() { micParts.on = !micParts.on; micParts.led.material.color.set(micParts.on ? '#c8ff5a' : '#3a1420'); if (audio) audio.thump(); },
   tick(T, dt, near) { if (near !== micParts.near) { micParts.near = near; micParts.close.visible = near; micParts.far.visible = !near; } micParts.knob.position.y = damp(micParts.knob.position.y, micParts.on ? 0.0042 : -0.0022, 16, dt); } };
 /* how each world is lit: by day, and with the second setting switched on */
@@ -530,7 +530,7 @@ const itemLayer = (n) => { item.layer = n; item.g.traverse((o) => o.layers.set(n
 
 /* every item gets a hand shaped to it, made once, when its room is */
 function glove(it) {
-  if (it.glove) return; const { at: p = [0, 0, 0], ry = 0, rz = 0, ...shape } = it.grip || {}, h = makeHand(THREE, { ...shape, fine: LOW ? 0.85 : 1 }), g = new THREE.Group(), slide = new THREE.Group();
+  if (it.glove) return; const { at: p = [0, 0, 0], ry = 0, rz = 0, ...shape } = it.grip || {}, h = makeHand(THREE, { ...shape, fine: LOW ? 0 : 1 }), g = new THREE.Group(), slide = new THREE.Group();
   g.position.set(...p); g.rotation.set(0, ry, rz); slide.add(h); g.add(slide); g.visible = false; it.g.add(g); it.glove = g; it.slide = slide; it.away = h.userData.away; g.traverse((o) => { o.userData.ghost = true; });
 }
 /* ------------------------------------------------------- putting it on screen */
@@ -879,6 +879,7 @@ const b0 = performance.now();
 /* the room is drawn into a picture, the thing in your hand straight to the
    screen: those are two different sets of shaders, so both are made ahead */
 async function warm() {
+  await handReady;
   glove(item); item.glove.visible = true; halo.visible = true; item.g.position.copy(item.held.p); item.tick(0, 0.01, true); item.outline.opacity = 0.01; item.outline.visible = true;
   itemLayer(0); camera.layers.set(0); renderer.setRenderTarget(rtRoom); const one = renderer.compileAsync(scene, camera);
   itemLayer(NEAR); camera.layers.set(NEAR); renderer.setRenderTarget(null); const two = renderer.compileAsync(scene, camera);
