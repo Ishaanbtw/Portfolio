@@ -1070,8 +1070,8 @@ window.SITE = {
                (`insight-v2.mp4`) plays as soon as it is in the folder and the
                old film covers until then. */
             { id: 'x0-market', kind: 'insight', dur: 170, layout: 'plate',
-              films: ['assets/media/x0/insight-v2.mp4', 'assets/media/x0/insight.webm', 'assets/media/x0/insight.mp4'],
-              poster: 'assets/media/x0/insight.webp',
+              films: ['assets/media/x0/insight.webm', 'assets/media/x0/insight.mp4'],
+              poster: 'assets/media/x0/insight-open.webp',
               kicker: 'The insight',
               h: 'Mobile isn’t a platform decision.',
               h2: 'It’s where the money already lives.',
@@ -2039,8 +2039,8 @@ window.SITE = {
                further down, so it is not deleted). */
             { id: 'x0-tap', nav: 'Product', act: 'IV · Product', kind: 'video', dur: 170, dark: true,
               play: true, caption: true,
-              src: 'assets/media/x0/x0-promo.mp4',
-              poster: 'assets/media/x0/x0-promo.webp',
+              src: 'assets/media/x0/x0-promo.mp4#t=3.03',
+              poster: 'assets/media/x0/x0-promo-open.webp',
               alt: 'Cypherock X0 launch film: the card, the secure element, supported tokens and the app',
               h: 'This is what replaced the hardware.',
               p: 'Everything about it is designed around a hand doing something physical: tap the card on the phone, hold, done.',
@@ -2131,7 +2131,7 @@ window.SITE = {
                behind it gone. The object no longer needs the title. No
                flourish on the last frame. */
             { id: 'x0-end', kind: 'object', dur: 120, dark: true, rest: true,
-              video: 'assets/media/x0/x0-end.mp4', poster: 'assets/media/x0/x0-end.webp',
+              video: 'assets/media/x0/x0-end.mp4', poster: 'assets/media/x0/x0-end-open.webp',
               still: true,
               h: 'Glad you made it here.',
               meta: 'That\u2019s the Cypherock X0 mobile app and its design system. I also designed the X0 hardware cards, the packaging and everything that goes inside the box.' },
@@ -2170,7 +2170,7 @@ window.SITE = {
            apart into a ring, slows to an orbit, and gathers them back.
            Source: .tools/talent-vortex/flow.html. Plays muted on a loop. */
         thumb: 'assets/media/onefinnet/talent-flow4.mp4',
-        thumbPoster: 'assets/media/onefinnet/talent-flow4.webp',
+        thumbPoster: 'assets/media/onefinnet/talent-flow4-open.webp',
         preview: 'words', line: 'Shortlisted',
         /* --- THE CHAPTER COVER ------------------------------------------
 
@@ -2801,8 +2801,8 @@ window.SITE = {
         col: 'b', ratio: 1.6,
         /* a silent teaser loop from the hero film: the headset seats, the
            thoughts blur away, red turns to blue. The full film is inside. */
-        thumb: 'assets/media/fury/fury-thumb.mp4',
-        thumbPoster: 'assets/media/fury/fury-thumb.webp',
+        thumb: 'assets/media/fury/fury-thumb.mp4#t=2.33',
+        thumbPoster: 'assets/media/fury/fury-thumb-open.webp',
         preview: 'words', line: 'Step into confidence',
         brief: {
           tagline: 'Helping socially anxious people build confidence, one step deeper at a time: from phone, to Cardboard, to headset.',
@@ -2857,13 +2857,13 @@ window.SITE = {
              Source: .tools/fury-film/film.html */
           hero: {
             kind: 'film',
-            film: 'assets/media/fury/fury-film.webm',
-            film2: 'assets/media/fury/fury-film.mp4',
-            poster: 'assets/media/fury/fury-film.webp',
+            film: 'assets/media/fury/fury-film.webm#t=2.02',
+            film2: 'assets/media/fury/fury-film.mp4#t=2.02',
+            poster: 'assets/media/fury/fury-film-open.webp',
             /* the portrait cut, full screen on phones (.tools/fury-film/film-v9.html, ?v=1) */
-            phoneFilm: 'assets/media/fury/fury-film-phone.webm',
-            phoneFilm2: 'assets/media/fury/fury-film-phone.mp4',
-            phonePoster: 'assets/media/fury/fury-film-phone.webp',
+            phoneFilm: 'assets/media/fury/fury-film-phone.webm#t=2.02',
+            phoneFilm2: 'assets/media/fury/fury-film-phone.mp4#t=2.02',
+            phonePoster: 'assets/media/fury/fury-film-phone-open.webp',
             tone: 'night',
             ground: '#18181c',
             /* the document caption at the foot of the film, same as Talent */
@@ -2991,7 +2991,7 @@ window.SITE = {
         still: true,
         col: 'b', ratio: 1.6,
         thumb: 'assets/media/x1/x1-vault-thumb.mp4?v=2',
-        thumbPoster: 'assets/media/x1/x1-vault-thumb.webp?v=2',
+        thumbPoster: 'assets/media/x1/x1-vault-thumb-open.webp?v=2',
         preview: 'bloom' },
       /* ---------------------------------------------------------------- Punch
          A five day exploration: an AI money agent for India that plans ahead
@@ -3009,7 +3009,7 @@ window.SITE = {
         href: '#punch',
         col: 'a', ratio: 1.7778,
         thumb: 'assets/media/punch/punch-loop-thumb.mp4',
-        thumbPoster: 'assets/media/punch/punch-loop-thumb.webp',
+        thumbPoster: 'assets/media/punch/punch-loop-thumb-open.webp',
         preview: 'words', line: 'Asks first',
         brief: {
           tagline: 'An AI money agent that plans ahead, and always asks first.',
@@ -3058,9 +3058,9 @@ window.SITE = {
             kind: 'film',
             tone: 'light',
             film: 'assets/media/punch/punch-loop.mp4',
-            poster: 'assets/media/punch/punch-loop.webp',
+            poster: 'assets/media/punch/punch-loop-open.webp',
             phoneFilm: 'assets/media/punch/punch-loop-phone.mp4',
-            phonePoster: 'assets/media/punch/punch-loop-phone.webp',
+            phonePoster: 'assets/media/punch/punch-loop-phone-open.webp',
             ground: '#f0f0f0',
             caption: {
               name: 'Punch',
@@ -3128,7 +3128,7 @@ window.SITE = {
            model of the card (front and back from the source artwork), 15s,
            seamless loop. Source scene: .tools/x0-card-film/card2.html (shot-based reel) */
         thumb: 'assets/media/x0/x0-card-reel4-thumb.mp4',
-        thumbPoster: 'assets/media/x0/x0-card-reel4-thumb.webp',
+        thumbPoster: 'assets/media/x0/x0-card-reel4-thumb-open.webp',
         preview: 'fan',
         colours: ['#d9dadd', '#c9cacd', '#b8b9bd', '#a7a8ad'],
         brief: {
@@ -3172,7 +3172,7 @@ window.SITE = {
             /* mp4 first: the webm is VP9 profile 1, which phones fail to decode */
             film: 'assets/media/x0/x0-card-reel4.mp4',
             film2: 'assets/media/x0/x0-card-reel4.webm',
-            poster: 'assets/media/x0/x0-card-reel4.webp',
+            poster: 'assets/media/x0/x0-card-reel4-open.webp',
             ground: '#060607',
             h: 'X0 Cards',
             meta: [

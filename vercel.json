@@ -1,7 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "npx -y esbuild@0.28.2 assets/js/*.js --minify --charset=utf8 --outdir=assets/js --allow-overwrite && npx -y esbuild@0.28.2 assets/css/*.css --minify-whitespace --charset=utf8 --outdir=assets/css --allow-overwrite || true",
+  "installCommand": "",
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
@@ -41,7 +42,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "public, max-age=600, must-revalidate"
         }
       ]
     },
@@ -50,7 +51,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "public, max-age=600, must-revalidate"
         }
       ]
     },
@@ -69,6 +70,33 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=31536000"
+        }
+      ]
+    },
+    {
+      "source": "/punch-app/_expo/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/punch-app/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }

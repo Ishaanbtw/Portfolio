@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&family=Instrument+Serif:ital@0;1&family=Swanky+and+Moo+Moo&display=swap');
-
 /* ==========================================================================
    1. TOKENS
    ========================================================================== */
@@ -1919,7 +1917,7 @@ body.pile-hold * { cursor: grabbing; }
    the same time as `is-on`, and only ever after a file has actually arrived,
    so the fallback path is untouched: a thumbnail that fails is removed before
    this class is ever added. */
-.wcard__media.is-covered .pv { opacity: 0; }
+.wcard__media.is-covered .pv { opacity: 0; display: none; /* and it stops: seventy little loops were still running under the films */ }
 
 /* The reveal itself, skipped. A cached poster — the common case, since
    index.html preloads it — is present before the card has painted once, and
@@ -30188,3 +30186,20 @@ body[data-project="punch"] .rail [data-over="dark"] { color: rgba(255, 255, 255,
 /* never change the question under someone's pointer */
 @media (hover: hover) { body[data-project="punch"] .ps--summary:has(.ps-ask:hover) .ps-beats i::after { animation-play-state: paused !important; } }
 body[data-project="punch"] .ps--summary:has(:focus-visible) .ps-beats i::after { animation-play-state: paused !important; }
+
+/* A loop that is more than a screen away is held. See `Rest` in site.js. */
+[data-rest], [data-rest]::before, [data-rest]::after { animation-play-state: paused !important; }
+
+/* THE SCROLL POSITION STOPS HERE. A scene's `--p` is handed down to every
+   element inside it, so each step of the scroll restyled hundreds of nodes
+   that never read it: the map's written list, the words inside its boxes, the
+   drifting component tiles. Giving those a fixed value of their own ends the
+   hand-down at their door. Nothing under these selectors uses the values. */
+.fg-ia__list, .fg-ia__n > *, .fg-ia__g > *, .fg-ia__key > *,
+.fg-sys__loop, .fg-sys__track, .fg-kept__needs > * {
+  --p: 0; --pm: 0; --in: 0; --out: 0; --o: 0;
+}
+
+/* the bobbing arrow is never what the page holds its place by: the browser was
+   correcting the scroll for its bob, a few pixels in the middle of a swipe */
+.phero__cue, .fhero__cue { overflow-anchor: none; }

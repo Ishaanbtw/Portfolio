@@ -91,7 +91,20 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=wip229">
+<!-- Two safeguards, and neither does anything on a normal visit. If Google's
+     font list hangs, the page stops waiting for it after four seconds and the
+     fonts join when they come. If the site's own script or stylesheet is lost
+     on the way, the page asks once more instead of staying empty. -->
+<script>
+(function(){var d=document;
+setTimeout(function(){var l=d.getElementById('gf');if(l&&!l.sheet){l.onload=function(){l.media='all'};l.media='print'}},4000);
+addEventListener('error',function(e){var n=e.target;if(!n||!/^(SCRIPT|LINK)$/.test(n.tagName)||!/\/assets\/(js|css)\//.test(n.src||n.href))return;
+try{var k='asked-again';if(Date.now()-(+sessionStorage.getItem(k)||0)<60000)return;sessionStorage.setItem(k,Date.now())}catch(x){return}
+var go=function(){location.reload()};navigator.onLine===false?addEventListener('online',go):setTimeout(go,800)},true)})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" id="gf" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&amp;family=Instrument+Serif:ital@0;1&amp;family=Swanky+and+Moo+Moo&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=wip235">
 <!-- The mark follows the reader's system theme, not the site's. favicon.svg
      carries the media query inside it, which Chrome and Firefox honour;
      Safari renders SVG favicons but ignores their CSS, so the dark copy is
@@ -151,7 +164,7 @@
     </main>
   </div>
 
-  <script src="assets/js/content.js?v=wip227"></script>
-  <script src="assets/js/site.js?v=wip226"></script>
+  <script src="assets/js/content.js?v=wip235"></script>
+  <script src="assets/js/site.js?v=wip235"></script>
 </body>
 </html>
