@@ -949,8 +949,8 @@
 
     /* ------------------------------------------------------------ VR screens */
     /* INSIDE THE HEADSET. A pinned, scroll-driven scene (see fury-vr.js): a
-       Quest 2 in white line, the push through its lens, then the real VR
-       screens floating around you in the auditorium. Phones without WebGL and
+       modelled Quest 2, the push through its lens, then the real 3D room
+       (fury-room/) with the VR screens hanging in the auditorium. Phones without WebGL and
        reduced motion keep the flat rows below, which are also what search
        engines and screen readers read. */
     vr: (function () {
@@ -960,14 +960,10 @@
          ['vr-explore.webp', 1163, 548, 'Have fun exploring &amp; <em>interacting</em> with objects in the environment.', 'Picking up a microphone from a table, with a five-minute timer'],
          ['vr-customise.webp', 1163, 546, '<b>Adjust a range of settings</b> within environments to match preferences.', 'Customise environment: audience, only stage, volume']];
       var TITLES = ['Sessions', 'Tutorial', 'Walkthrough', 'Explore', 'Customise'];
-      /* a Quest-style headset from the wearer's side: graphite shell, foam
-         gasket, and two lenses you can already see the room through */
-      var quest = '<svg class="fvr__quest" viewBox="0 0 640 420" aria-hidden="true"><defs><linearGradient id="fqShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a43"/><stop offset=".45" stop-color="#1d1d22"/><stop offset="1" stop-color="#0e0e11"/></linearGradient><linearGradient id="fqRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient><linearGradient id="fqFoam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2e35"/><stop offset="1" stop-color="#18181c"/></linearGradient><radialGradient id="fqCav" cx=".5" cy=".45" r=".65"><stop offset="0" stop-color="#030304"/><stop offset=".7" stop-color="#0a0a0c"/><stop offset="1" stop-color="#17171b"/></radialGradient><radialGradient id="fqGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8f7dff" stop-opacity=".22"/><stop offset=".55" stop-color="#f52d5d" stop-opacity=".06"/><stop offset="1" stop-color="#f52d5d" stop-opacity="0"/></radialGradient><linearGradient id="fqSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c33"/><stop offset="1" stop-color="#121215"/></linearGradient><radialGradient id="fqHouse" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#050506"/><stop offset=".86" stop-color="#26262d"/><stop offset="1" stop-color="#121215"/></radialGradient><radialGradient id="fqGlass" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#b9a8ff" stop-opacity=".04"/><stop offset=".65" stop-color="#5a3fc0" stop-opacity=".08"/><stop offset="1" stop-color="#140b33" stop-opacity=".6"/></radialGradient><linearGradient id="fqStrap" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#202026"/><stop offset="1" stop-color="#202026" stop-opacity="0"/></linearGradient><filter id="fqBlur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter><filter id="fqSoft"><feGaussianBlur stdDeviation="2.2"/></filter><mask id="fqHoles" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="420"><rect width="640" height="420" fill="#fff"/><circle cx="252" cy="212" r="41" fill="#000"/><circle cx="388" cy="212" r="41" fill="#000"/></mask></defs><ellipse cx="320" cy="216" rx="330" ry="210" fill="url(#fqGlow)"/><ellipse cx="320" cy="366" rx="236" ry="16" fill="#000" opacity=".7" filter="url(#fqBlur)"/><path d="M286 112 L292 30 Q320 20 348 30 L354 112 Z" fill="url(#fqStrap)"/><path d="M300 106 L304 44 M336 44 L340 106" stroke="#fff" stroke-opacity=".06" fill="none"/><g mask="url(#fqHoles)"><rect x="58" y="160" width="58" height="104" rx="22" fill="url(#fqSide)" stroke="url(#fqRim)" stroke-width="1"/><rect x="524" y="160" width="58" height="104" rx="22" fill="url(#fqSide)" stroke="url(#fqRim)" stroke-width="1"/><rect x="92" y="100" width="456" height="232" rx="80" fill="url(#fqShell)" stroke="url(#fqRim)" stroke-width="1.6"/><path d="M150 108 Q320 92 490 108" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" filter="url(#fqSoft)"/><rect x="104" y="112" width="432" height="208" rx="70" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/><path d="M200 124 H440 C492 124 516 156 516 200 V246 C516 288 494 310 452 310 H384 C370 310 364 296 358 284 C350 268 338 262 320 262 C302 262 290 268 282 284 C276 296 270 310 256 310 H188 C146 310 124 288 124 246 V200 C124 156 148 124 200 124 Z" fill="url(#fqFoam)" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/><path d="M206 140 H434 C478 140 498 166 498 204 V242 C498 276 480 292 450 292 H392 C384 292 378 282 372 270 C362 250 344 244 320 244 C296 244 278 250 268 270 C262 282 256 292 248 292 H190 C160 292 142 276 142 242 V204 C142 166 162 140 206 140 Z" fill="url(#fqCav)"/><circle cx="252" cy="212" r="58" fill="url(#fqHouse)"/><circle cx="388" cy="212" r="58" fill="url(#fqHouse)"/><circle cx="252" cy="212" r="58" fill="none" stroke="#fff" stroke-opacity=".14"/><circle cx="388" cy="212" r="58" fill="none" stroke="#fff" stroke-opacity=".14"/><path d="M294 270 C304 258 336 258 346 270" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/><circle cx="320" cy="168" r="3.2" fill="#050506" stroke="#fff" stroke-opacity=".25"/></g><g class="fvr__glass"><circle cx="252" cy="212" r="41" fill="url(#fqGlass)"/><circle cx="388" cy="212" r="41" fill="url(#fqGlass)"/><g fill="none" stroke="#fff" stroke-opacity=".08"><circle cx="252" cy="212" r="30"/><circle cx="252" cy="212" r="19"/><circle cx="388" cy="212" r="30"/><circle cx="388" cy="212" r="19"/></g><path d="M222 196 A34 34 0 0 1 244 180 M358 196 A34 34 0 0 1 380 180" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><circle cx="252" cy="212" r="41" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/><circle cx="388" cy="212" r="41" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/></g><circle data-lens="l" cx="252" cy="212" r="41" fill="none"/><circle data-lens="r" cx="388" cy="212" r="41" fill="none"/></svg>';
       return '<div class="fvr">' +
         '<div class="fvr__run" aria-hidden="true"><div class="fvr__pin">' +
-          '<div class="fvr__world"><canvas></canvas><i class="fvr__vig"></i></div>' +
+          '<div class="fvr__world"></div>' +
           '<div class="fvr__intro"><p class="fvr__kick">Or, on a Quest 2.</p><p class="fvr__sub">Scroll to step inside</p></div>' +
-          quest +
           '<p class="fvr__hint"><i></i>Scroll</p>' +
           '<div class="fvr__hud">' +
             '<p class="fvr__count"><b>01</b> / 0' + V.length + '</p>' +
@@ -975,7 +971,6 @@
               return '<p class="fvr__cap"><span>' + TITLES[i] + '</span>' + v[3] + '</p>';
             }).join('') + '</div>' +
           '</div>' +
-          '<i class="fvr__fade"></i>' +
         '</div></div>' +
         '<div class="fy-vr fvr__flat">' +
           V.map(function (v, i) {
@@ -1813,8 +1808,7 @@
 window.STUDY_HTML.protoOnboarding = window.FURY_PROTO.html('onboarding');
 window.STUDY_HTML.protoTherapy = window.FURY_PROTO.html('therapy');
 
-/* INSIDE THE HEADSET: load the 3D scene (fury-vr.js + three.js, ~200 KB
-   gzipped) only when the VR chapter is about to scroll in. Without WebGL or
+/* INSIDE THE HEADSET: load the 3D room (fury-vr.js, then fury-room/) only when the VR chapter is about to scroll in. Without WebGL or
    with reduced motion nothing loads and the flat rows stay. */
 (function () {
   var tries = 0;
@@ -1827,10 +1821,10 @@ window.STUDY_HTML.protoTherapy = window.FURY_PROTO.html('therapy');
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      import(new URL('assets/js/fury-vr.js?v=7', document.baseURI).href)
+      import(new URL('assets/js/fury-vr.js?v=8', document.baseURI).href)
         .then(function (m) { m.mount(host); })
         .catch(function (e) { if (window.console) console.warn('fury-vr', e); });
-    }, { rootMargin: '1200px 0px' });
+    }, { rootMargin: '2400px 0px' });
     io.observe(host);
   })();
 })();

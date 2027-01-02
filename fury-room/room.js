@@ -20,6 +20,12 @@ const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* INSIDE THE CASE STUDY (fury.html, through assets/js/fury-vr.js) the page's scroll
+   is the clock: see `tour`. On its own the room is walked through with its buttons */
+const EMBED = new URLSearchParams(location.search).has('embed') && window.parent !== window;
+if (EMBED) document.documentElement.classList.add('embed');
+/* there, the page is being scrolled while this is built: in short pieces, so it never stops */
+const breathe = () => new Promise((f) => setTimeout(f, 24));
 const LOW = TOUCH || Math.min(innerWidth, innerHeight) < 600;
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
@@ -29,7 +35,7 @@ let renderer;
    the page then opens itself again, twice at most, before it gives up */
 function again(e) {
   let n = 9; try { n = +sessionStorage.getItem('room:again') || 0; sessionStorage.setItem('room:again', n + 1); } catch (x) { /* private mode */ }
-  if (n < 2) setTimeout(() => location.reload(), 900); else { $('#fail').hidden = false; $('.intro div').hidden = true; } if (e) throw e;
+  if (n < 2) setTimeout(() => location.reload(), 900); else { $('#fail').hidden = false; $('.intro div').hidden = true; window.FURYROOM = { dead: true }; } if (e) throw e;
 }
 canvas.addEventListener('webglcontextlost', () => again());
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { again(e); }
@@ -124,6 +130,7 @@ function studio(wall, floor, lamp) {
 const REFL = { cool: studio('#8d9dbd', '#3a4664', '#ffffff') }, reflect = (k) => REFL[k] || (REFL[k] = studio(...{ warm: ['#a98f78', '#4a3324', '#fff0dc'], club: ['#3a1614', '#1c0d0a', '#ffd2a0'], dusk: ['#d9a5a0', '#8c7468', '#ffd9b8'] }[k]));
 scene.environment = REFL.cool;
 
+if (EMBED) await breathe();
 /* --------------------------------------------------------------- lights */
 const SKY = new THREE.Color('#9dabc6'), NIGHT = new THREE.Color('#0b1022'), air = SKY.clone();
 scene.fog = new THREE.Fog(air, 14, 46);
@@ -141,6 +148,7 @@ const face = new THREE.PointLight('#fff6ea', 0, 0.72, 2); face.position.set(-0.3
 sun.shadow.autoUpdate = key.shadow.autoUpdate = false;
 const reshadow = () => { sun.shadow.needsUpdate = key.shadow.needsUpdate = true; };
 
+if (EMBED) await breathe();
 /* ---------------------------------------------------------------- room */
 const A = 0.86, ROWS = LOW ? 10 : 12, R0 = 9.9, DR = 1.02, RISE = 0.37, AISLES = [-0.33, 0.33];
 const rowR = (r) => R0 + r * DR, rowY = (r) => -1 + r * RISE;
@@ -367,6 +375,7 @@ const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 1.7, 5.9, 48, 1, t
   fragmentShader: 'varying vec2 u;varying vec3 n,e;uniform float o;void main(){float k=pow(abs(dot(normalize(n),normalize(e))),2.2);gl_FragColor=vec4(vec3(1.,.93,.84)*k*pow(u.y,1.6)*o,1.);}' }));
 shaft.position.set(-0.6, 2.95, -1.0); shaft.rotation.set(-0.3, 0, -0.27, 'XYZ'); root.add(shaft);
 
+if (EMBED) await breathe();
 /* ---------------------------------------------------------- microphone
    Real size, in metres. The grille is woven: every wire is its own tube,
    passing over and under the next. */
@@ -467,6 +476,7 @@ const hallWorld = { ground: hallGround, area: [-22, 22, -22, 6], low: -1, high: 
   tick(T, dt, dark) { shaft.material.uniforms.o.value = 0.3 * dark; shaft.visible = dark > 0.01; } };
 let world = hallWorld, item = micItem;
 
+if (EMBED) await breathe();
 /* ---------------------------------------------------------- controller */
 /* a Quest 2 controller, after the product photos on the Fury page: a dark oval
    face, a wide flat band that rises in front of it, and a grip that drops away */
@@ -497,6 +507,7 @@ const hand = new THREE.Group(), tip = new THREE.Object3D(), pad = {};
   tip.position.set(0, 0, -0.062); hand.add(tip); camera.add(hand);
 })();
 
+if (EMBED) await breathe();
 /* -------------------------------------------- the headset, from inside it */
 const quest = new THREE.Group();
 const LENS = 0.0325, LR = 0.0245;
@@ -533,6 +544,7 @@ function glove(it) {
   if (it.glove) return; const { at: p = [0, 0, 0], ry = 0, rz = 0, ...shape } = it.grip || {}, h = makeHand(THREE, { ...shape, fine: LOW ? 0 : 1 }), g = new THREE.Group(), slide = new THREE.Group();
   g.position.set(...p); g.rotation.set(0, ry, rz); slide.add(h); g.add(slide); g.visible = false; it.g.add(g); it.glove = g; it.slide = slide; it.away = h.userData.away; g.traverse((o) => { o.userData.ghost = true; });
 }
+if (EMBED) await breathe();
 /* ------------------------------------------------------- putting it on screen */
 const RT = (s) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: s, depthBuffer: s > 0 });
 const rtRoom = RT(4), rtA = RT(0), rtB = RT(0);
@@ -551,6 +563,7 @@ const pOut = pass({ t: { value: null }, b: { value: null }, blur: { value: 0 }, 
 const draw = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(flatScene, flat); };
 
 /* --------------------------------------------------------------- state */
+const tourAt = { p: null, yaw: 0, pitch: 0 }, spot = () => (EMBED && tourAt.p ? tourAt : POSE[S.stage]);
 const S = { stage: 0, held: 0, heldTo: 0, fill: 1, fillTo: 1, dark: 0, darkTo: 0, blur: 0, blurTo: 0, intro: 0, going: false, secs: 300 };
 const look = { yaw: 0, pitch: 0, tx: 0, ty: 0 }, orbit = { yaw: 0, pitch: 0.06, ty: 0, tp: 0.06, r: 0.44, tr: 0.44 };
 const gyro = { on: false, yaw: 0, pitch: 0, y0: null, p0: 0, ty: 0, tp: 0 };
@@ -573,11 +586,13 @@ addEventListener('resize', size);
    the floor (or null where there is none), and a map of everything between knee
    and head height, read from the real geometry, keeps you out of the furniture */
 const walk = { x: 0, z: 0, vx: 0, vz: 0, ix: 0, iz: 0, y: 0, far: 0, done: 0 }, keys = new Set(), CELL = 0.1, BODY = 0.36, WALK = { KeyW: 1, KeyA: 1, KeyS: 1, KeyD: 1 };
-function survey(w) {
+async function survey(w) {
   const t0 = performance.now(), [x0, x1, z0, z1] = w.area, nx = Math.ceil((x1 - x0) / CELL), nz = Math.ceil((z1 - z0) / CELL), solid = [new Uint8Array(nx * nz), new Uint8Array(nx * nz)], a = V(0, 0, 0), b = V(0, 0, 0), c = V(0, 0, 0), p = V(0, 0, 0), m = new THREE.Matrix4();
   w.root.updateMatrixWorld(true);
-  w.root.traverse((o) => {
-    if (!o.isMesh || !o.geometry || [].concat(o.material)[0].depthWrite === false || [].concat(o.material)[0].isShaderMaterial || o.userData.ghost) return; for (let q = o; q; q = q.parent) if (q === w.item.g) return;
+  const all = []; w.root.traverse((o) => all.push(o)); let since = performance.now();
+  for (const o of all) {
+    if (EMBED && performance.now() - since > 6) { await breathe(); since = performance.now(); }
+    if (!o.isMesh || !o.geometry || [].concat(o.material)[0].depthWrite === false || [].concat(o.material)[0].isShaderMaterial || o.userData.ghost) continue; let mine = false; for (let q = o; q; q = q.parent) if (q === w.item.g) mine = true; if (mine) continue;
     const g = o.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, seen = new Set(), pts = [], put = (v) => { const k = `${Math.round(v.x * 12)},${Math.round(v.y * 5)},${Math.round(v.z * 12)}`; if (!seen.has(k)) { seen.add(k); pts.push(v.x, v.y, v.z); } };
     for (let i = 0; i < n; i += 3) {
       a.fromBufferAttribute(P, I ? I.getX(i) : i); b.fromBufferAttribute(P, I ? I.getX(i + 1) : i + 1); c.fromBufferAttribute(P, I ? I.getX(i + 2) : i + 2); const ab = a.distanceTo(b), bc = b.distanceTo(c), ca = c.distanceTo(a); if (ab > bc && ab > ca) { p.copy(a); a.copy(c); c.copy(p); } else if (ca > bc) { p.copy(a); a.copy(b); b.copy(p); } const ku = Math.min(160, Math.ceil(a.distanceTo(b) / 0.13)), kv = Math.min(160, Math.ceil(a.distanceTo(c) / 0.13)), k = Math.max(ku, kv);
@@ -586,7 +601,8 @@ function survey(w) {
     }
     const grid = solid[o.userData.people ? 1 : 0], count = o.isInstancedMesh ? o.count : 1;
     for (let i = 0; i < count; i++) { if (o.isInstancedMesh) { o.getMatrixAt(i, m); m.premultiply(o.matrixWorld); } else m.copy(o.matrixWorld); for (let k = 0; k < pts.length; k += 3) { p.set(pts[k], pts[k + 1], pts[k + 2]).applyMatrix4(m); const ix = Math.floor((p.x - x0) / CELL), iz = Math.floor((p.z - z0) / CELL); if (ix < 0 || iz < 0 || ix >= nx || iz >= nz || grid[iz * nx + ix]) continue; const h = w.ground(p.x, p.z); if (h !== null && p.y > h + 0.35 && p.y < h + 1.75) grid[iz * nx + ix] = 1; } }
-  });
+  }
+  if (EMBED) await breathe();
   /* how far every spot is from the nearest thing, with and without people */
   const dist = [0, 1].map((who) => { const f = new Float32Array(nx * nz).fill(9); for (let i = 0; i < f.length; i++) if (solid[0][i] || (who && solid[1][i])) f[i] = 0; const D = CELL, E = CELL * Math.SQRT2, at = (x, z) => (x < 0 || z < 0 || x >= nx || z >= nz ? 9 : f[z * nx + x]); for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) { const i = z * nx + x; f[i] = Math.min(f[i], at(x - 1, z) + D, at(x, z - 1) + D, at(x - 1, z - 1) + E, at(x + 1, z - 1) + E); } for (let z = nz - 1; z >= 0; z--) for (let x = nx - 1; x >= 0; x--) { const i = z * nx + x; f[i] = Math.min(f[i], at(x + 1, z) + D, at(x, z + 1) + D, at(x + 1, z + 1) + E, at(x - 1, z + 1) + E); } return f; });
   w.map = { clear: (x, z) => { const ix = Math.floor((x - x0) / CELL), iz = Math.floor((z - z0) / CELL); return ix < 0 || iz < 0 || ix >= nx || iz >= nz ? 0 : dist[S.fillTo > 0 ? 1 : 0][iz * nx + ix]; } };
@@ -597,7 +613,7 @@ function step(dt) {
   quiet();
   const free = !TOUCH && S.stage >= 1 && S.stage <= 5 && !S.going && tt >= 1 && world.map; walk.ix = free ? (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) : 0; walk.iz = free ? (keys.has('KeyS') ? 1 : 0) - (keys.has('KeyW') ? 1 : 0) : 0;
   if (!free) { walk.vx = walk.vz = 0; return; }
-  const o = POSE[S.stage], yaw = o.yaw + look.yaw + gyro.yaw, l = Math.hypot(walk.ix, walk.iz) || 1, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.4 : 1.9) / l, sn = Math.sin(yaw), cs = Math.cos(yaw);
+  const o = spot(), yaw = o.yaw + look.yaw + gyro.yaw, l = Math.hypot(walk.ix, walk.iz) || 1, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.4 : 1.9) / l, sn = Math.sin(yaw), cs = Math.cos(yaw);
   walk.vx = damp(walk.vx, (walk.ix * cs + walk.iz * sn) * sp, 9, dt); walk.vz = damp(walk.vz, (walk.iz * cs - walk.ix * sn) * sp, 9, dt);
   const X = o.p.x + walk.x, Z = o.p.z + walk.z, h0 = world.ground(X, Z) ?? 0, c0 = world.map.clear(X, Z), ok = (x, z) => { const h = world.ground(x, z); if (h === null || Math.abs(h - h0) > 0.3) return false; const c = world.map.clear(x, z); return c >= BODY || (c0 < BODY && c >= c0 && c > 0); };
   let dx = walk.vx * dt, dz = walk.vz * dt; if (Math.abs(dx) + Math.abs(dz) < 1e-5) return;
@@ -608,23 +624,23 @@ const typing = (e) => e.metaKey || e.ctrlKey || e.altKey || (e.target.closest &&
 /* A browser is not always told that a key was let go: on a Mac, never while Cmd is
    down (so, every screenshot). Cmd stops you, and so does a held key that falls quiet */
 const held = { code: '', at: 0, rep: false, known: new Set() }, allUp = () => { keys.clear(); held.code = ''; };
-addEventListener('keydown', (e) => {
+const keyDown = (e) => {
   if (e.metaKey || e.key === 'Meta') return allUp(); if (!S.stage || TOUCH || typing(e)) return;
   if (WALK[e.code]) { keys.add(e.code); held.code = e.code; held.at = performance.now(); held.rep = e.repeat; if (e.repeat) held.known.add(e.code); } else { held.code = ''; if (e.code.startsWith('Shift')) keys.add(e.code); } /* a second key ends the first one's repeats */
-});
-addEventListener('keyup', (e) => { if (e.metaKey || e.key === 'Meta') return allUp(); keys.delete(e.code); if (held.code === e.code) held.code = ''; }); ['blur', 'pagehide', 'contextmenu'].forEach((n) => addEventListener(n, allUp)); document.addEventListener('visibilitychange', allUp);
+}, keyUp = (e) => { if (e.metaKey || e.key === 'Meta') return allUp(); keys.delete(e.code); if (held.code === e.code) held.code = ''; };
+addEventListener('keydown', keyDown); addEventListener('keyup', keyUp); ['blur', 'pagehide', 'contextmenu'].forEach((n) => addEventListener(n, allUp)); document.addEventListener('visibilitychange', allUp);
 const quiet = () => { if (held.code && performance.now() - held.at > (held.rep ? 700 : held.known.has(held.code) ? 2600 : Infinity)) { keys.delete(held.code); held.code = ''; } };
 
 /* where the eye should be, before any move between places is mixed in */
 function wantPose(p, q) {
-  const o = POSE[S.stage], k = S.stage === 4 || S.stage === 5 ? Math.max(smooth(clamp(walk.far / 0.7)), S.up || 0) : smooth(clamp(walk.far / 0.7)); p.set(o.p.x + walk.x, o.p.y + (1.62 - o.p.y) * k + walk.y, o.p.z + walk.z); eul.set(clamp(o.pitch * (1 - k) + look.pitch + gyro.pitch, -1.5, 1.5), o.yaw + look.yaw + gyro.yaw, 0); q.setFromEuler(eul);
+  const o = spot(), k = S.stage === 4 || S.stage === 5 ? Math.max(smooth(clamp(walk.far / 0.7)), S.up || 0) : smooth(clamp(walk.far / 0.7)); p.set(o.p.x + walk.x, o.p.y + (1.62 - o.p.y) * k + walk.y, o.p.z + walk.z); eul.set(clamp(o.pitch * (1 - k) + look.pitch + gyro.pitch, -1.5, 1.5), o.yaw + look.yaw + gyro.yaw, 0); q.setFromEuler(eul);
 }
 const travel = (sec) => { from = { p: camera.position.clone(), q: camera.quaternion.clone() }; tt = 0; tl = CALM ? 0.01 : sec; };
 
-function go(n) {
-  const was = S.stage; if (n === was) return;
-  if (was === 0) { S.going = true; app.classList.add('entering'); setTimeout(() => app.classList.remove('entering'), CALM ? 50 : 1250); }
-  const f0 = walk.far, same = was >= 4 && n >= 4; if (!same) { stand(); S.up = 0; travel(was === 0 ? 0.01 : n >= 4 && was < 4 ? 1.5 : 1.1 + Math.min(0.9, f0 * 0.08)); }
+function go(n, own) {
+  const was = S.stage; if (EMBED && !own) return hook.to(was === 5 && n === 4 ? STOPS.held : STOPS[n]); if (n === was) return;
+  if (was === 0 && !EMBED) { S.going = true; app.classList.add('entering'); setTimeout(() => app.classList.remove('entering'), CALM ? 50 : 1250); }
+  const f0 = walk.far, same = EMBED || (was >= 4 && n >= 4); if (!same) { stand(); S.up = 0; travel(was === 0 ? 0.01 : n >= 4 && was < 4 ? 1.5 : 1.1 + Math.min(0.9, f0 * 0.08)); }
   if (!same) { look.yaw = look.pitch = look.tx = look.ty = 0; recentre(); }
   S.stage = n; app.dataset.stage = n;
   if (n === 5) { if (!S.heldTo) grab(true); orbit.tr = item.r * 1.2; orbit.ty = 0; orbit.tp = 0; }
@@ -640,6 +656,7 @@ function grab(on) {
 const flick = () => item.tap();
 /* picked up from wherever you are standing: same spot, same view, now with it in your hand */
 function take() {
+  if (EMBED) { if (S.stage === 4) grab(true); hook.to(STOPS.held); return; }
   if (S.stage < 4) { const o = POSE[S.stage], n = POSE[4], X = o.p.x + walk.x, Z = o.p.z + walk.z, far = walk.far, y = walk.y, yaw = o.yaw + look.yaw, pt = camera.rotation.reorder('YXZ').x - gyro.pitch; go(4); tt = 1; walk.x = X - n.p.x; walk.z = Z - n.p.z; walk.y = y; walk.far = Math.hypot(walk.x, walk.z) || far; S.up = 1; look.yaw = look.tx = yaw; look.pitch = look.ty = pt; }
   grab(true);
 }
@@ -681,8 +698,8 @@ ui.addEventListener('click', (e) => { if (ui.dataset.drag) { e.stopPropagation()
 app.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; ptr.x = e.clientX; ptr.y = e.clientY; ptr.seen = true; });
 addEventListener('pointerdown', () => { ptr.down = true; }, true); ['pointerup', 'pointercancel', 'blur'].forEach((n) => addEventListener(n, () => { ptr.down = false; }, true));
 document.addEventListener('pointerleave', () => { ptr.seen = false; });
-canvas.addEventListener('wheel', (e) => { if (S.heldTo) { e.preventDefault(); zoom(Math.exp(clamp(e.deltaY, -80, 80) * 0.0025)); } }, { passive: false });
-canvas.addEventListener('keydown', (e) => { const k = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 30], ArrowDown: [0, -30] }[e.key]; if (k) { e.preventDefault(); ptr.grip = !!S.heldTo; turn(...k); } else if (e.key === '+' || e.key === '=') zoom(0.85); else if (e.key === '-') zoom(1.18); else if (e.key === 'Enter' && S.stage === 4) S.heldTo ? flick() : take(); });
+canvas.addEventListener('wheel', (e) => { if (S.heldTo && !EMBED) { e.preventDefault(); zoom(Math.exp(clamp(e.deltaY, -80, 80) * 0.0025)); } }, { passive: false });
+canvas.addEventListener('keydown', (e) => { const k = !EMBED && { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 30], ArrowDown: [0, -30] }[e.key]; if (k) { e.preventDefault(); ptr.grip = !!S.heldTo; turn(...k); } else if (e.key === '+' || e.key === '=') zoom(0.85); else if (e.key === '-') zoom(1.18); else if (e.key === 'Enter' && S.stage === 4) S.heldTo ? flick() : take(); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 /* moving the phone: read where its back is pointing, as a turn from where you began */
@@ -706,6 +723,7 @@ const mBtn = $('#motion'); let tipT = 0;
 function motionUI(msg) { mBtn.setAttribute('aria-pressed', gyro.on); app.classList.toggle('tilt', gyro.on); mBtn.querySelector('span').textContent = gyro.on ? 'Motion on' : 'Move phone to look'; if (msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => t.classList.remove('on'), 3200); } }
 mBtn.addEventListener('click', () => motion(!gyro.on)); if (TOUCH) app.classList.add('touch');
 
+if (EMBED) await breathe();
 /* ------------------------------------------------------------ interface */
 const TOOLS = { THREE, V, at, box, rbox, merge, mesh, plain, inst, people, clay, glow, canvasTex, rnd, clamp, damp, noiseT, LOW, CALM, TOUCH, HELD, TZ, TY, beep: (...a) => { if (!audio) startAudio(); if (audio) { audio.c.resume(); audio.beep(...a); } }, root: () => root, track: (m, env = 1) => { m.userData.env = env; roomMats.push(m); return m; } };
 const SESSIONS = [
@@ -768,11 +786,11 @@ document.addEventListener('visibilitychange', () => { if (audio) document.hidden
 /* the panel hangs in the room: turn your head and it stays where it was */
 const rel = new THREE.Quaternion(), anchor = new THREE.Quaternion(), rm = new THREE.Matrix4(); let uiShown = true, lastT = '';
 function placeUI() {
-  const o = POSE[S.stage], n = S.stage; let t = 'none', away = false;
+  const o = POSE[S.stage], n = S.stage, O = spot(), wx = walk.x + O.p.x - o.p.x, wz = walk.z + O.p.z - o.p.z, far = Math.hypot(wx, wz); let t = 'none', away = false;
   if (n >= 1 && n <= 3) {
-    eul.set(o.pitch, o.yaw, 0); anchor.setFromEuler(eul); eul.set(clamp(o.pitch + look.pitch + gyro.pitch, -1.5, 1.5), o.yaw + look.yaw + gyro.yaw, 0); rel.setFromEuler(eul).invert().multiply(anchor);
-    const ang = 2 * Math.acos(Math.min(1, Math.abs(rel.w))); away = ang > 0.62 || walk.far > 0.9;
-    if (ang > 0.0015 || walk.far > 0.001) { const e = rm.makeRotationFromQuaternion(rel).elements, P = H / 2 / Math.tan((camera.fov * Math.PI) / 360), f = (x) => x.toFixed(5), DEEP = 2.1; v1.set(walk.x, walk.y, walk.z); q1.copy(anchor).invert(); const past = -v1.applyQuaternion(q1).z; v1.applyQuaternion(rel); const g = P / DEEP, mid = -e[8] * P - v1.x * g, dep = e[10] * P + v1.z * g, side = Math.atan2(Math.abs(mid), dep); t = past > DEEP - 0.45 || dep < P * 0.2 || side > 1.25 ? 'hide' : `perspective(${P.toFixed(1)}px) translateZ(${P.toFixed(1)}px) matrix3d(${f(e[0])},${f(-e[1])},${f(e[2])},0,${f(-e[4])},${f(e[5])},${f(-e[6])},0,${f(e[8])},${f(-e[9])},${f(e[10])},0,${f(-v1.x * g)},${f(v1.y * g)},${f(-v1.z * g)},1) translateZ(${(-P).toFixed(1)}px)`; }
+    eul.set(o.pitch, o.yaw, 0); anchor.setFromEuler(eul); eul.set(clamp(O.pitch + look.pitch + gyro.pitch, -1.5, 1.5), O.yaw + look.yaw + gyro.yaw, 0); rel.setFromEuler(eul).invert().multiply(anchor);
+    const ang = 2 * Math.acos(Math.min(1, Math.abs(rel.w))); away = Math.hypot(look.yaw + gyro.yaw, look.pitch + gyro.pitch) > 0.62 || walk.far > 0.9;
+    if (ang > 0.0015 || far > 0.001) { const e = rm.makeRotationFromQuaternion(rel).elements, P = H / 2 / Math.tan((camera.fov * Math.PI) / 360), f = (x) => x.toFixed(5), DEEP = 2.1; v1.set(wx, walk.y + O.p.y - o.p.y, wz); q1.copy(anchor).invert(); const past = -v1.applyQuaternion(q1).z; v1.applyQuaternion(rel); const g = P / DEEP, mid = -e[8] * P - v1.x * g, dep = e[10] * P + v1.z * g, side = Math.atan2(Math.abs(mid), dep); t = past > DEEP - 0.45 || dep < P * 0.2 || side > 1.25 ? 'hide' : `perspective(${P.toFixed(1)}px) translateZ(${P.toFixed(1)}px) matrix3d(${f(e[0])},${f(-e[1])},${f(e[2])},0,${f(-e[4])},${f(e[5])},${f(-e[6])},0,${f(e[8])},${f(-e[9])},${f(e[10])},0,${f(-v1.x * g)},${f(v1.y * g)},${f(-v1.z * g)},1) translateZ(${(-P).toFixed(1)}px)`; }
   } else if (n === 4) away = walk.far > 0.9 || Math.hypot(look.yaw + gyro.yaw, look.pitch + gyro.pitch) > 0.75;
   const show = t !== 'hide'; if (show !== uiShown) { uiShown = show; ui.style.visibility = show ? '' : 'hidden'; ui.classList.toggle('gone', !show); }
   if (show && t !== lastT) { ui.style.transform = t; lastT = t; }
@@ -807,6 +825,28 @@ function lure(T, dt) {
   tag.classList.toggle('on', show); tag.inert = !show;
 }
 
+/* --------------------------------------------------- the tour, by scrolling
+   trip.to is how far down the chapter the page is, 0 to 1. The headset and every turn
+   of the head follow it exactly, both ways; each stretch of it also has its own state,
+   set once on the way in, so what you change by hand stays until you scroll on. */
+const trip = { to: 0, p: 0, zone: -1, pin: 0 }, STOPS = { 1: 0.2, 2: 0.385, 3: 0.57, 4: 0.735, held: 0.815, 5: 0.905 };
+const ZONES = [[0.125, 0], [0.3, 1], [0.48, 2], [0.665, 3], [0.765, 4], [0.862, 4, 1], [0.94, 5, 1], [2, 5, 1, 1]], TURNS = [[0.255, 0.345, 1, 2], [0.43, 0.53, 2, 3], [0.615, 0.705, 3, 4]];
+let hook = { to() {}, frame() {} }, playing = false;
+function tour(dt) {
+  trip.p = Math.abs(trip.to - trip.p) < 0.00005 ? trip.to : damp(trip.p, trip.to, 9, dt); const p = trip.p; S.intro = clamp((p - 0.015) / 0.125);
+  let a = p < TURNS[0][1] ? 1 : p < TURNS[1][1] ? 2 : p < TURNS[2][1] ? 3 : 4, b = a, k = 0; TURNS.forEach(([x, y, m, n]) => { if (p > x && p < y) { a = m; b = n; k = smooth((p - x) / (y - x)); } });
+  const A = POSE[a], B = POSE[b]; tourAt.p = (tourAt.p || V(0, 0, 0)).lerpVectors(A.p, B.p, k); tourAt.yaw = mix(A.yaw, B.yaw, k); tourAt.pitch = mix(A.pitch, B.pitch, k);
+  const z = ZONES.findIndex(([end]) => p < end);
+  if (z !== trip.zone) {
+    const [, n, hold = 0, dim = 0] = ZONES[z], was = trip.zone; trip.zone = z; if (n !== S.stage) go(n, true); if (hold !== S.heldTo) grab(!!hold);
+    if (dim || was === 7) { S.darkTo = dim; sets(); }
+  }
+  /* wandered off, or looking away? scrolling on brings you back to the tour */
+  if (walk.ix || walk.iz || touches.size || ptr.down) trip.pin = trip.to;
+  if (Math.abs(trip.to - trip.pin) > 0.006) { if (walk.far > 0.02) { travel(0.7); stand(); } const f = Math.exp(-4 * dt); look.tx *= f; look.ty *= f; }
+  hook.frame(p, S.stage, z);
+}
+
 /* ---------------------------------------------------------------- frame */
 let last = 0, slow = 0, shown = -1, sunOn = -1, raf = 0;
 const c2 = new THREE.Color(), mix = (a, b, k) => a + (b - a) * k;
@@ -823,7 +863,7 @@ function wire(w) { // point the lamps and the reflections at a world
   key.position.set(...w.key[0]); key.target.position.set(...w.key[1]); key.angle = w.key[2]; sunOn = -1; light(S.dark); sunOn = S.dark; reshadow();
 }
 function frame(now) {
-  raf = requestAnimationFrame(frame); const raw = (now - last) / 1000, dt = Math.min(0.05, raw || 0.016); last = now; const T = now / 1000;
+  raf = EMBED && !playing ? 0 : requestAnimationFrame(frame); const raw = (now - last) / 1000, dt = Math.min(0.05, raw || 0.016); last = now; const T = now / 1000;
   /* a device that cannot keep up gets a slightly softer picture, never a slower one */
   if (S.stage && raw < 0.25) { slow = slow * 0.96 + (raw > 0.0215 ? 1 : 0) * 0.04; if (slow > 0.6 && quality > 0.5) { quality *= 0.84; slow = 0; size(); } }
 
@@ -832,14 +872,15 @@ function frame(now) {
   S.fill = clamp(S.fill + Math.sign(S.fillTo - S.fill) * dt / 2.2, 0, 1); if (Math.abs(S.fillTo - S.fill) < 0.01) S.fill = S.fillTo; S.dark = damp(S.dark, S.darkTo, 3, dt); S.blur = damp(S.blur, S.blurTo, 3.5, dt);
   const h0 = S.held; S.held = clamp(S.held + (S.heldTo ? dt : -dt) / (CALM ? 0.05 : S.heldTo ? 0.36 : 0.45)); S.up = damp(S.up || 0, S.heldTo ? 1 : walk.far > 0.3 ? S.up || 0 : 0, 4, dt); crowdU.uT.value = CALM ? 0 : T; crowdU.uFill.value = S.fill; 
 
+  if (EMBED) tour(dt);
   /* camera */
-  step(dt); if (S.stage && world.ground && !TOUCH) { const o = POSE[S.stage]; walk.y = damp(walk.y, world.ground(o.p.x + walk.x, o.p.z + walk.z) ?? 0, 10, dt); }
+  step(dt); if (S.stage && world.ground && !TOUCH) { const o = spot(); walk.y = damp(walk.y, world.ground(o.p.x + walk.x, o.p.z + walk.z) ?? 0, 10, dt); }
   wantPose(cp, cq); if (tt < 1) { tt = Math.min(1, tt + dt / tl); const k = inOut(tt); camera.position.lerpVectors(from.p, cp, k); camera.quaternion.slerpQuaternions(from.q, cq, k); } else { camera.position.copy(cp); camera.quaternion.copy(cq); }
   const sh = S.stage === 5 ? 1 : 0; S.sh = damp(S.sh || 0, sh, 5, dt); const nar = W / H < 0.9, ox = nar ? 0 : -0.2 * W * S.sh, oy = nar ? 0.24 * H * S.sh : 0;
   if (S.sh > 0.001) camera.setViewOffset(W, H, ox, oy, W, H); else if (camera.view) camera.clearViewOffset();
 
   /* stepping through the lens: the headset is a real object and the eye moves through it */
-  if (S.going) { S.intro = Math.min(1, S.intro + dt / (CALM ? 0.1 : 1.7)); if (S.intro >= 1) S.going = false; }
+  if (S.going && !EMBED) { S.intro = Math.min(1, S.intro + dt / (CALM ? 0.1 : 1.7)); if (S.intro >= 1) S.going = false; }
   quest.visible = S.intro < 1;
   if (quest.visible) { const k = inOut(S.intro), z0 = nar ? 0.34 : 0.3; quest.position.set(-LENS * smooth(clamp(k * 1.5)), (nar ? 0.006 : 0.004) * (1 - k), -z0 + k * (z0 + 0.075)); const mx = ptr.seen ? (ptr.x / W) * 2 - 1 : Math.sin(T * 0.7) * 0.5, my = ptr.seen ? (ptr.y / H) * 2 - 1 : Math.cos(T * 0.5) * 0.4; S.mx = damp(S.mx || 0, CALM ? 0 : mx, 5, dt); S.my = damp(S.my || 0, CALM ? 0 : my, 5, dt); quest.rotation.set(S.my * 0.16 * (1 - k), S.mx * 0.26 * (1 - k), 0); }
 
@@ -875,10 +916,14 @@ function frame(now) {
   if (S.stage >= 4) S.secs = Math.max(0, S.secs - dt); const s = Math.ceil(S.secs); if (s !== shown) { shown = s; $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 }
 
+if (EMBED) await breathe();
 /* ---------------------------------------------------------------- begin */
-size(); wire(hallWorld); itemLayer(0); if (!TOUCH) survey(hallWorld); $$('.panel').forEach((p) => { p.inert = true; });
+size(); wire(hallWorld); itemLayer(0); if (!TOUCH && !EMBED) survey(hallWorld); if (EMBED) await breathe(); $$('.panel').forEach((p) => { p.inert = true; });
 const enter = $('#enter'), enter2 = $('#enter2'); let open = false;
-function ready() { if (open) return; open = true; enter.disabled = false; enter.textContent = TOUCH ? 'Look by moving my phone' : 'Step inside'; if (TOUCH) enter2.hidden = false; raf = requestAnimationFrame(frame); }
+function ready() { if (open) return; open = true; enter.disabled = false; enter.textContent = TOUCH ? 'Look by moving my phone' : 'Step inside'; if (TOUCH) enter2.hidden = false; if (!EMBED) { raf = requestAnimationFrame(frame); return; }
+  try { sessionStorage.removeItem('room:again'); } catch (e) { /* private mode */ }
+  window.FURYROOM = { stops: STOPS, keyDown, keyUp, allUp, set hook(h) { hook = h; }, scroll(p, jump) { trip.to = p; if (jump) trip.p = trip.pin = p; }, play(on) { if (on === playing) return; playing = on; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } if (!on) { allUp(); if (audio) audio.c.suspend(); } else if (audio) audio.c.resume(); } };
+}
 const begin = (m) => { try { sessionStorage.removeItem('room:again'); } catch (e) { /* private mode */ } if (m) motion(true); go(1); };
 enter.addEventListener('click', () => begin(TOUCH)); enter2.addEventListener('click', () => begin(false));
 document.fonts && document.fonts.load('600 20px Sora').catch(() => {});
@@ -895,9 +940,9 @@ async function warm() {
   await Promise.race([Promise.all([one, two]), new Promise((f) => setTimeout(f, 5000))]);
 }
 (async () => {
-  await warm(); if (open) return;
+  await warm(); if (open) return; if (EMBED && !TOUCH) await survey(hallWorld); if (EMBED) await breathe();
   camera.position.set(0, 1.5, 0); renderer.render(scene, camera);
-  itemLayer(0); camera.layers.set(0); renderer.setRenderTarget(rtRoom); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.clear();
+  if (EMBED) await breathe(); itemLayer(0); camera.layers.set(0); renderer.setRenderTarget(rtRoom); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.clear();
   if (renderer.debug.checkShaderErrors) console.log('built', b0 | 0, 'shaders', (performance.now() - b0) | 0); ready();
 })().catch(ready);
 if (location.hash === '#debug') window.ROOM = { S, go, grab, look, orbit, walk, keys, camera, renderer, mic, gyro, scene, setWorld, get item() { return item; }, get world() { return world; }, get quality() { return quality; } };
