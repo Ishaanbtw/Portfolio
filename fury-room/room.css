@@ -34,6 +34,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 
 /* panels: one glass sheet, its contents lifted off it in real depth */
 .ui { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; display: grid; place-items: center; }
+.panel, .panel * { touch-action: none; }
 .panel { --tx: 0deg; --ty: 0deg; grid-area: 1/1; position: relative; display: flex; flex-direction: column; align-items: center; width: min(820px, 92vw, 118vh); padding: clamp(18px, 4.4vh, 46px) clamp(16px, 5vw, 76px) clamp(18px, 4vh, 42px); margin-bottom: 9vh;
   background: var(--glass); border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.35), 0 40px 90px -20px rgba(16,24,46,.6);
   transform-style: preserve-3d; transform: perspective(1100px) translateZ(-420px) rotateX(-12deg); opacity: 0; visibility: hidden; transition: transform .75s var(--ease), opacity .4s, visibility 0s .75s; }
@@ -102,7 +103,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 .tools button:has(svg) { padding: 0; }
 @media (hover: hover) { .tools button:hover { background: var(--pink); } }
 
-.laser { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.laser { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #beam { fill: #ff2b4f; } #dot { fill: #fff; stroke: var(--pink); stroke-width: 3; }
 .fail { position: absolute; inset: auto 20px 20px; text-align: center; }
 

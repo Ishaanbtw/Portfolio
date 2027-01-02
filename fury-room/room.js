@@ -24,8 +24,14 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 214
 
 /* ------------------------------------------------------------- renderer */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { $('#fail').hidden = false; $('#enter').hidden = true; throw e; }
+/* phones sometimes take the graphics away, at the start or when memory is short:
+   the page then opens itself again, twice at most, before it gives up */
+function again(e) {
+  let n = 9; try { n = +sessionStorage.getItem('room:again') || 0; sessionStorage.setItem('room:again', n + 1); } catch (x) { /* private mode */ }
+  if (n < 2) setTimeout(() => location.reload(), 900); else { $('#fail').hidden = false; $('.intro div').hidden = true; } if (e) throw e;
+}
+canvas.addEventListener('webglcontextlost', () => again());
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { again(e); }
 renderer.autoClear = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1;
@@ -568,6 +574,13 @@ const lift = (e) => {
   if (moved < 9) { const h = pick(e.clientX, e.clientY); if (h === 'mic') { if (S.stage !== 4) go(4); grab(true); } else if (h === 'switch') flick(); } else if (!S.heldTo && !CALM) { look.tx += vx * 9; look.ty = clamp(look.ty + vy * 5, -1.45 - POSE[S.stage].pitch, 1.45 - POSE[S.stage].pitch); }
 };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+/* a drag that starts on a panel turns your head too; only a clean tap presses */
+let hold = null;
+ui.addEventListener('pointerdown', (e) => { if (S.stage && S.stage < 5) hold = { id: e.pointerId, x: e.clientX, y: e.clientY, go: false }; });
+addEventListener('pointermove', (e) => { if (!hold || e.pointerId !== hold.id) return; const dx = e.clientX - hold.x, dy = e.clientY - hold.y; if (!hold.go && Math.hypot(dx, dy) < 9) return; hold.go = true; hold.x = e.clientX; hold.y = e.clientY; turn(dx, dy); });
+const letGo = (e) => { if (hold && e.pointerId === hold.id) { const was = hold.go; hold = null; if (was) { ui.dataset.drag = 1; setTimeout(() => delete ui.dataset.drag, 60); } } };
+addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
+ui.addEventListener('click', (e) => { if (ui.dataset.drag) { e.stopPropagation(); e.preventDefault(); } }, true);
 app.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; ptr.x = e.clientX; ptr.y = e.clientY; ptr.seen = true; });
 document.addEventListener('pointerleave', () => { ptr.seen = false; });
 canvas.addEventListener('wheel', (e) => { if (S.heldTo) { e.preventDefault(); zoom(Math.exp(clamp(e.deltaY, -80, 80) * 0.0025)); } }, { passive: false });
@@ -703,7 +716,7 @@ function frame(now) {
 size(); micLayer(0); micParts.lay = 0; reshadow(); $$('.panel').forEach((p) => { p.inert = true; });
 const enter = $('#enter'), enter2 = $('#enter2'); let open = false;
 function ready() { if (open) return; open = true; enter.disabled = false; enter.textContent = TOUCH ? 'Look by moving my phone' : 'Step inside'; if (TOUCH) enter2.hidden = false; raf = requestAnimationFrame(frame); }
-const begin = (m) => { if (m) motion(true); go(1); };
+const begin = (m) => { try { sessionStorage.removeItem('room:again'); } catch (e) { /* private mode */ } if (m) motion(true); go(1); };
 enter.addEventListener('click', () => begin(TOUCH)); enter2.addEventListener('click', () => begin(false));
 document.fonts && document.fonts.load('600 20px Sora').catch(() => {});
 /* shaders are prepared before the first picture, so nothing stalls later */
